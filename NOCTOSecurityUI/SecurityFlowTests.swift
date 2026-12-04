@@ -10,17 +10,26 @@ final class SecurityFlowTests: XCTestCase {
         let venue = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'venue-row-'")).firstMatch
         XCTAssertTrue(venue.waitForExistence(timeout: 10))
         venue.tap()
-        let add = app.buttons["Добави в любими"]
+        let add = app.buttons["detail-favorite"]
         XCTAssertTrue(add.waitForExistence(timeout: 10))
+        XCTAssertEqual(add.label, "Добави в любими")
         add.tap()
-        XCTAssertTrue(app.buttons["Премахни от любими"].exists)
+        XCTAssertEqual(add.label, "Премахни от любими")
         app.terminate()
         app.launch()
+        XCTAssertTrue(favoritesTab.waitForExistence(timeout: 20))
         favoritesTab.tap()
-        let remove = app.buttons["Премахни от любими"].firstMatch
+        let saved = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'favorite-row-'")).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 10))
+        saved.tap()
+        let remove = app.buttons["detail-favorite"]
         XCTAssertTrue(remove.waitForExistence(timeout: 10))
-        // Scroll cards may group child controls into the enclosing navigation link.
+        XCTAssertEqual(remove.label, "Премахни от любими")
         remove.tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(favoritesTab.waitForExistence(timeout: 20))
+        favoritesTab.tap()
         XCTAssertTrue(app.staticTexts["Няма запазени места"].waitForExistence(timeout: 10))
         app.tabBars.buttons["Карта"].tap()
         XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 15))

@@ -37,6 +37,7 @@ struct FavoritesView: View {
                                         }
                                     )
                                 }
+                                .accessibilityIdentifier("favorite-row-\(venue.id.uuidString)")
                                 .buttonStyle(.plain)
                                 .padding(.horizontal, 16)
                             }

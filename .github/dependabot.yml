@@ -13,3 +13,8 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+
+  - package-ecosystem: "gomod"
+    directory: "/scripts/security/tools"
+    schedule:
+      interval: "weekly"

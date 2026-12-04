@@ -36,8 +36,9 @@ jobs:
       - name: Check distribution signing availability without exposing identities
         run: |
           security find-identity -v -p codesigning | awk '/valid identities found/ {print "Available signing identities:", $1}'
-      - name: Check headless privacy report support
+      - name: Check Organizer accessibility and headless privacy report support
         run: |
+          swift -e 'import ApplicationServices; print("Organizer accessibility granted:", AXIsProcessTrusted())'
           xcodebuild -help > "$RUNNER_TEMP/xcode-help.txt" 2>&1
           python3 -c 'from pathlib import Path; import os; print("Privacy report CLI listed:", "privacy report" in (Path(os.environ["RUNNER_TEMP"]) / "xcode-help.txt").read_text().lower())'
 
@@ -64,7 +65,10 @@ jobs:
         with:
           languages: swift
           build-mode: manual
-      - run: xcodebuild -quiet -project NOCTO.xcodeproj -scheme NOCTO -configuration Release -destination 'generic/platform=iOS Simulator' -disableAutomaticPackageResolution build
+      - name: Trace one device architecture, including the embedded extension
+        run: |
+          xcodebuild -project NOCTO.xcodeproj -scheme NOCTO -configuration Release -destination 'generic/platform=iOS' \
+            -disableAutomaticPackageResolution ARCHS=arm64 CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build
       - uses: github/codeql-action/analyze@bf58c2ac1f8060aa73f1225f461c80391348076a
         with:
           upload: never
