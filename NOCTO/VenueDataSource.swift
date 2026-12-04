@@ -47,8 +47,7 @@ protocol VenueNetworkClient {
 final class CatalogueHTTPClient: NSObject, VenueNetworkClient, URLSessionTaskDelegate {
     private let session: URLSession
 
-    override init() {
-        let config = URLSessionConfiguration.ephemeral
+    init(configuration config: URLSessionConfiguration = .ephemeral) {
         config.httpShouldSetCookies = false
         config.urlCredentialStorage = nil
         config.urlCache = nil

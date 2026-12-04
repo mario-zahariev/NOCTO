@@ -5,7 +5,7 @@ public enum VenueRepositoryCoreError: Error, Equatable {
     case noValidVenues
 }
 
-public struct VenueRepositoryCore {
+public struct VenueRepositoryCore: Sendable {
     // The bundled catalogue is a few KiB; leave room for a city-scale catalogue.
     public static let maximumBytes = 1_048_576
     public static let maximumRecords = 4096

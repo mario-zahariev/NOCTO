@@ -78,7 +78,8 @@ jobs:
               raise SystemExit("Missing Swift SARIF")
           for path in files:
               for run in json.loads(path.read_text())["runs"]:
-                  if not run["tool"]["driver"].get("rules"):
+                  components = [run["tool"]["driver"], *run["tool"].get("extensions", [])]
+                  if not any(component.get("rules") for component in components):
                       raise SystemExit("Empty rule inventory")
                   findings = [r for r in run.get("results", []) if r.get("kind", "fail") == "fail"]
                   print("Swift results requiring review:", len(findings))

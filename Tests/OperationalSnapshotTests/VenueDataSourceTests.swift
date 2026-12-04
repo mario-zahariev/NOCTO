@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+import os
 @testable import NOCTOAppLogic
 import NOCTOCore
 
@@ -298,14 +299,16 @@ private struct StubLocalRepository: VenueRepositoryProtocol {
 
 private final class ThreadCapturingLocalRepository: VenueRepositoryProtocol {
     private let result: Result<[Venue], LocalVenueRepositoryError>
-    private(set) var didLoadOnMainThread: Bool?
+    private let threadObservation = OSAllocatedUnfairLock<Bool?>(initialState: nil)
+
+    var didLoadOnMainThread: Bool? { threadObservation.withLock { $0 } }
 
     init(result: Result<[Venue], LocalVenueRepositoryError>) {
         self.result = result
     }
 
     func loadVenues() throws -> [Venue] {
-        didLoadOnMainThread = Thread.isMainThread
+        threadObservation.withLock { $0 = Thread.isMainThread }
         return try result.get()
     }
 }
@@ -354,5 +357,43 @@ extension VenueDataSourceTests {
             _ = try await RemoteVenueDataSource(url: url, networkClient: client).loadVenues()
         }
         XCTAssertTrue(client.requestedURLs.isEmpty)
+    }
+}
+
+private final class FixtureURLProtocol: URLProtocol {
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+
+    override func startLoading() {
+        guard let url = request.url else { return }
+        let limit = VenueRepositoryCore.maximumBytes
+        let largeHeader = url.lastPathComponent == "header"
+        let largeBody = url.lastPathComponent == "stream"
+        let status = url.lastPathComponent == "offline" ? 503 : 200
+        let headers = largeHeader ? ["Content-Length": String(limit + 1)] : [:]
+        guard let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers) else { return }
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: largeBody ? Data(repeating: 32, count: limit + 1) : Data("ok".utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+}
+
+extension VenueDataSourceTests {
+    func testRealTransportWithIsolatedURLProtocol() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [FixtureURLProtocol.self]
+        let client = CatalogueHTTPClient(configuration: config)
+        let base = try XCTUnwrap(URL(string: "https://catalog.test"))
+        let (body, _) = try await client.data(from: base.appendingPathComponent("small"))
+        XCTAssertEqual(String(decoding: body, as: UTF8.self), "ok")
+        for path in ["header", "stream"] {
+            await assertVenueDataSourceError(.invalidResponse) {
+                _ = try await client.data(from: base.appendingPathComponent(path))
+            }
+        }
+        await assertVenueDataSourceError(.nonSuccessStatus(503)) {
+            _ = try await client.data(from: base.appendingPathComponent("offline"))
+        }
     }
 }
