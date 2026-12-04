@@ -1,0 +1,70 @@
+name: iOS simulator checks
+on:
+  push:
+    branches: [nocto-build-inventory-20261204]
+    paths: ['.github/workflows/nocto-simulator-check.yml']
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 72590e0d61c64b3978d19dcc337ecbe74c29c127
+          persist-credentials: false
+      - name: Select toolchain
+        run: |
+          if [ -d /Applications/Xcode_26.6.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+          fi
+          xcodebuild -version
+      - name: Exercise favorite persistence in an isolated preferences domain
+        run: |
+          cp NOCTO/FavoritesManager.swift "$RUNNER_TEMP/FavoritesManager.swift"
+          cat > "$RUNNER_TEMP/main.swift" <<'SWIFT'
+          import Foundation
+          @MainActor func checkFavorites() {
+              let suite = "NOCTO.audit." + UUID().uuidString
+              let defaults = UserDefaults(suiteName: suite)!
+              defer { defaults.removePersistentDomain(forName: suite) }
+              let id = UUID()
+              let key = "com.nocto.favoriteVenueIDs"
+              defaults.set([id.uuidString, "invalid", id.uuidString], forKey: key)
+              let manager = FavoritesManager(defaults: defaults)
+              precondition(manager.favoriteIDs == [id])
+              manager.toggle(id)
+              precondition(defaults.stringArray(forKey: key) == [])
+              manager.toggle(id)
+              precondition(defaults.stringArray(forKey: key) == [id.uuidString])
+              precondition(FavoritesManager(defaults: defaults).favoriteIDs == [id])
+              print("FAVORITES_CHECK passed")
+          }
+          MainActor.assumeIsolated { checkFavorites() }
+          SWIFT
+          swiftc "$RUNNER_TEMP/FavoritesManager.swift" "$RUNNER_TEMP/main.swift" -o "$RUNNER_TEMP/preferences-check"
+          "$RUNNER_TEMP/preferences-check"
+      - name: Launch Release on a fresh simulator and relaunch with location revoked
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devices=[d for rt,ds in json.load(sys.stdin)["devices"].items() if ".iOS-" in rt for d in ds if d["name"].startswith("iPhone")]; print(next((d for d in devices if d["name"]=="iPhone 17"),devices[0])["udid"])')
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcodebuild -quiet -project NOCTO.xcodeproj -scheme NOCTO -configuration Release -destination "id=$device" -derivedDataPath "$RUNNER_TEMP/derived" -disableAutomaticPackageResolution build
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator/NOCTO.app"
+          id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          xcrun simctl install "$device" "$app"
+          xcrun simctl privacy "$device" grant location "$id"
+          xcrun simctl location "$device" set 42.6977,23.3219
+          for state in granted revoked; do
+            if [ "$state" = revoked ]; then
+              xcrun simctl privacy "$device" revoke location "$id"
+            fi
+            output=$(xcrun simctl launch "$device" "$id")
+            pid=$(echo "$output" | awk 'END {print $NF}')
+            sleep 7
+            ps -p "$pid" -o comm= | grep -F 'NOCTO.app/NOCTO' > /dev/null
+            echo "RELEASE_LAUNCH $state passed"
+            xcrun simctl terminate "$device" "$id"
+          done
