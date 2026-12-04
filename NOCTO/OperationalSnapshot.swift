@@ -270,7 +270,7 @@ extension OperationalSnapshot {
                 fieldScore(venue.imageName) +
                 fieldScore(venue.description) +
                 fieldScore(venue.address) +
-                fieldScore(venue.workingHours) +
+                (Venue.hourMinuteTuple(from: venue.workingHours, at: 0) == nil ? 0 : 1) +
                 (venue.isValid ? 1 : 0)
         }
 

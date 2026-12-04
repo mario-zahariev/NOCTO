@@ -44,7 +44,57 @@ protocol VenueNetworkClient {
     func data(from url: URL) async throws -> (Data, URLResponse)
 }
 
-extension URLSession: VenueNetworkClient {}
+final class CatalogueHTTPClient: NSObject, VenueNetworkClient, URLSessionTaskDelegate {
+    private let session: URLSession
+
+    override init() {
+        let config = URLSessionConfiguration.ephemeral
+        config.httpShouldSetCookies = false
+        config.urlCredentialStorage = nil
+        config.urlCache = nil
+        config.timeoutIntervalForRequest = 15
+        config.timeoutIntervalForResource = 30
+        session = URLSession(configuration: config)
+        super.init()
+    }
+
+    static func permits(_ url: URL) -> Bool {
+        url.scheme?.lowercased() == "https" && url.host?.isEmpty == false && url.user == nil && url.password == nil
+    }
+
+    static func permitsRedirect(from original: URL, to destination: URL) -> Bool {
+        permits(original) && permits(destination) &&
+            original.host?.lowercased() == destination.host?.lowercased() &&
+            (original.port ?? 443) == (destination.port ?? 443)
+    }
+
+    func urlSession(
+        _ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+        newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void
+    ) {
+        guard let original = task.originalRequest?.url, let next = request.url,
+              Self.permitsRedirect(from: original, to: next) else {
+            completionHandler(nil)
+            return
+        }
+        completionHandler(request)
+    }
+
+    func data(from url: URL) async throws -> (Data, URLResponse) {
+        guard Self.permits(url) else { throw VenueDataSourceError.invalidResponse }
+        let (bytes, response) = try await session.bytes(for: URLRequest(url: url), delegate: self)
+        defer { bytes.task.cancel() }
+        guard let http = response as? HTTPURLResponse else { throw VenueDataSourceError.invalidResponse }
+        guard (200..<300).contains(http.statusCode) else { throw VenueDataSourceError.nonSuccessStatus(http.statusCode) }
+        guard http.expectedContentLength <= VenueRepositoryCore.maximumBytes else { throw VenueDataSourceError.invalidResponse }
+        var body = Data()
+        for try await byte in bytes {
+            guard body.count < VenueRepositoryCore.maximumBytes else { throw VenueDataSourceError.invalidResponse }
+            body.append(byte)
+        }
+        return (body, response)
+    }
+}
 
 struct LocalVenueDataSource: VenueDataSource {
     private let repository: any VenueRepositoryProtocol
@@ -83,7 +133,7 @@ struct RemoteVenueDataSource: VenueDataSource {
 
     init(
         url: URL,
-        networkClient: any VenueNetworkClient = URLSession.shared,
+        networkClient: any VenueNetworkClient = CatalogueHTTPClient(),
         decoder: VenueRepositoryCore = VenueRepositoryCore()
     ) {
         self.url = url
@@ -97,14 +147,17 @@ struct RemoteVenueDataSource: VenueDataSource {
 
         do {
             try Task.checkCancellation()
+            guard CatalogueHTTPClient.permits(url) else { throw VenueDataSourceError.invalidResponse }
             (data, response) = try await networkClient.data(from: url)
             try Task.checkCancellation()
         } catch let error as URLError where error.code == .cancelled {
             throw CancellationError()
         } catch let error as CancellationError {
             throw error
+        } catch let error as VenueDataSourceError {
+            throw error
         } catch {
-            throw VenueDataSourceError.networkFailure(error.localizedDescription)
+            throw VenueDataSourceError.networkFailure("Провери връзката си.")
         }
 
         guard let httpResponse = response as? HTTPURLResponse else {

@@ -337,3 +337,22 @@ private final class StubNetworkClient: VenueNetworkClient {
         return try result.get()
     }
 }
+
+extension VenueDataSourceTests {
+    func testRemoteOriginPolicy() throws {
+        let origin = try XCTUnwrap(URL(string: "https://example.test/venues"))
+        for candidate in ["http://example.test/", "https://elsewhere.test/", "https://example.test:8443/", "https://user@example.test/"] {
+            XCTAssertFalse(CatalogueHTTPClient.permitsRedirect(from: origin, to: try XCTUnwrap(URL(string: candidate))))
+        }
+        XCTAssertTrue(CatalogueHTTPClient.permitsRedirect(from: origin, to: try XCTUnwrap(URL(string: "https://EXAMPLE.test:443/new"))))
+    }
+
+    func testInsecureURLRejectedBeforeRequest() async throws {
+        let client = StubNetworkClient(result: .failure(URLError(.unsupportedURL)))
+        let url = try XCTUnwrap(URL(string: "http://example.test/venues"))
+        await assertVenueDataSourceError(.invalidResponse) {
+            _ = try await RemoteVenueDataSource(url: url, networkClient: client).loadVenues()
+        }
+        XCTAssertTrue(client.requestedURLs.isEmpty)
+    }
+}

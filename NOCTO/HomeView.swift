@@ -35,6 +35,7 @@ struct HomeView: View {
                                 }
                             )
                         }
+                        .accessibilityIdentifier("venue-row-\(venue.id.uuidString)")
                         .buttonStyle(.plain)
                         .padding(.horizontal, 16)
                     }

@@ -68,3 +68,17 @@ extension VenueRepositoryCoreTests {
         }
     }
 }
+
+extension VenueRepositoryCoreTests {
+    func testDecoderRejectsExcessBytesAndRecords() throws {
+        let decoder = VenueRepositoryCore()
+        let huge = Data(repeating: 32, count: VenueRepositoryCore.maximumBytes + 1)
+        XCTAssertThrowsError(try decoder.decode(from: huge))
+        let rows = (0...VenueRepositoryCore.maximumRecords).map { _ in
+            Venue(id: UUID(), name: "Test", type: .bar, latitude: 42, longitude: 23)
+        }
+        let data = try JSONEncoder().encode(rows)
+        XCTAssertLessThanOrEqual(data.count, VenueRepositoryCore.maximumBytes)
+        XCTAssertThrowsError(try decoder.decode(from: data))
+    }
+}

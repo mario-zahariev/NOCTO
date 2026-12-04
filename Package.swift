@@ -38,6 +38,7 @@ let package = Package(
                 "NoctoLiveActivityHandler.swift",
                 "NoctoTheme.swift",
                 "ParallaxCard.swift",
+                "PrivacyInfo.xcprivacy",
                 "ProfileView.swift",
                 "Venue.swift",
                 "VenueCard.swift",

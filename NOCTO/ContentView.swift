@@ -76,7 +76,9 @@ struct ContentView: View {
 
         }
         .onChange(of: scenePhase, initial: true) { _, newPhase in
+            if newPhase == .background { locationManager.clearLocation() }
             guard newPhase == .active, !isLoading else { return }
+            locationManager.refreshAuthorization()
             Task {
                 if #available(iOS 16.1, *) {
                     await NoctoLiveActivityHandler.shared.sync(with: snapshot)
