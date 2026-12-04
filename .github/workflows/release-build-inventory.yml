@@ -1,0 +1,45 @@
+name: Release build inventory
+on:
+  push:
+    branches: [nocto-build-inventory-20261204]
+    paths: ['.github/workflows/release-build-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 72590e0d61c64b3978d19dcc337ecbe74c29c127
+          persist-credentials: false
+      - name: Select toolchain
+        run: |
+          if [ -d /Applications/Xcode_26.6.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+          fi
+          xcodebuild -version
+      - name: Build unsigned device archive
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -project NOCTO.xcodeproj -scheme NOCTO -configuration Release -destination 'generic/platform=iOS' -disableAutomaticPackageResolution -archivePath "$RUNNER_TEMP/NOCTO.xcarchive" CODE_SIGNING_ALLOWED=NO archive
+      - name: Inspect packaged resources
+        run: |
+          python3 - <<'PY'
+          import json, os, plistlib
+          from pathlib import Path
+          app = Path(os.environ["RUNNER_TEMP"]) / "NOCTO.xcarchive/Products/Applications/NOCTO.app"
+          bundles = [app, *sorted(app.rglob("*.appex"))]
+          for bundle in bundles:
+              info = plistlib.loads((bundle / "Info.plist").read_bytes())
+              ats = info.get("NSAppTransportSecurity", {})
+              print("BUNDLE", bundle.name, "version", info.get("CFBundleShortVersionString"), "build", info.get("CFBundleVersion"))
+              print("CONFIG", "arbitraryLoads", ats.get("NSAllowsArbitraryLoads", False), "exceptionDomains", len(ats.get("NSExceptionDomains", {})), "ATS_keys", sorted(ats))
+              print("USAGE_KEYS", [key for key in info if key.endswith("UsageDescription")])
+          print("MANIFESTS", [str(p.relative_to(app)) for p in app.rglob("*.xcprivacy")])
+          print("GOOGLE_PLIST_COUNT", len(list(app.rglob("GoogleService-Info.plist"))))
+          print("CATALOG_ENTRIES", len(json.loads((app / "venues.json").read_bytes())))
+          PY
+      - name: Run existing model and repository tests
+        run: swift test --disable-automatic-resolution
