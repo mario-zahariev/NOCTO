@@ -20,7 +20,7 @@ public enum LocalVenueRepositoryError: LocalizedError, Equatable {
     }
 }
 
-public protocol VenueRepositoryProtocol {
+public protocol VenueRepositoryProtocol: Sendable {
     func loadVenues() throws -> [Venue]
 }
 

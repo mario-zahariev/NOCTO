@@ -163,6 +163,7 @@ private struct VenueDetailHero: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
+                .accessibilityIdentifier("detail-favorite")
             }
 
             Text(venue.name)

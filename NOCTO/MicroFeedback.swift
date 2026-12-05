@@ -40,3 +40,13 @@ private extension EnvironmentValues {
         set { self[ScrollInteractionActiveKey.self] = newValue }
     }
 }
+
+struct CardPressStyle: ButtonStyle {
+    @Environment(\.isScrollInteractionActive) private var isScrolling
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !isScrolling ? 0.985 : 1)
+            .animation(.easeOut(duration: 0.1), value: configuration.isPressed && !isScrolling)
+    }
+}
