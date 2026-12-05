@@ -62,3 +62,30 @@ extension ScreenSnapshotTests {
         XCTAssertEqual(FavoritesManager(defaults: defaults).favoriteIDs, [id])
     }
 }
+
+private final class TestLocationProvider: CLLocationManager {
+    var testStatus: CLAuthorizationStatus = .authorizedWhenInUse
+    override var authorizationStatus: CLAuthorizationStatus { testStatus }
+    override func requestLocation() {}
+}
+
+extension ScreenSnapshotTests {
+    func testRegrantAndForegroundRequireNewLocation() {
+        let provider = TestLocationProvider()
+        let model = LocationManager(manager: provider)
+        let location = CLLocation(coordinate: .init(latitude: 42, longitude: 23), altitude: 0,
+                                  horizontalAccuracy: 10, verticalAccuracy: 0, timestamp: Date())
+        model.receive(location)
+        XCTAssertEqual(model.lastKnownLocation?.latitude, 42)
+        provider.testStatus = .denied
+        model.enterForeground()
+        XCTAssertNil(model.lastKnownLocation)
+        provider.testStatus = .authorizedWhenInUse
+        model.enterForeground()
+        XCTAssertNil(model.lastKnownLocation)
+        model.enterBackground()
+        model.receive(location)
+        model.enterForeground()
+        XCTAssertNil(model.lastKnownLocation)
+    }
+}

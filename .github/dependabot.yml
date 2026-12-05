@@ -18,3 +18,5 @@ updates:
     directory: "/scripts/security/tools"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7

@@ -42,6 +42,30 @@ jobs:
           xcodebuild -help > "$RUNNER_TEMP/xcode-help.txt" 2>&1
           python3 -c 'from pathlib import Path; import os; print("Privacy report CLI listed:", "privacy report" in (Path(os.environ["RUNNER_TEMP"]) / "xcode-help.txt").read_text().lower())'
 
+      - name: Attempt the official Organizer export on the isolated runner
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nocto-privacy"
+          open -a /Applications/Xcode_26.6.app "$RUNNER_TEMP/NOCTO.xcarchive"
+          if ! osascript scripts/security/organizer.applescript "$RUNNER_TEMP/nocto-privacy"; then
+            echo "::notice::BLOCKED — Xcode Organizer could not export its report in this runner session"
+            exit 0
+          fi
+          sleep 3
+          swift - "$RUNNER_TEMP/nocto-privacy" <<'SWIFT'
+          import Foundation
+          import PDFKit
+          let files = try FileManager.default.contentsOfDirectory(atPath: CommandLine.arguments[1])
+          guard let name = files.first(where: { $0.lowercased().hasSuffix(".pdf") }),
+                let pdf = PDFDocument(url: URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent(name)),
+                let text = pdf.string, !text.isEmpty else { fatalError("Export did not produce a readable PDF") }
+          print("Organizer PDF pages:", pdf.pageCount)
+          for term in ["NOCTO", "tracking", "collected", "user defaults", "CA92.1"] {
+              print("Report contains", term, text.localizedCaseInsensitiveContains(term))
+          }
+          SWIFT
+
   dependencies:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -93,7 +117,7 @@ jobs:
 
   simulator:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

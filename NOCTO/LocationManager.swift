@@ -7,7 +7,7 @@ final class LocationManager: NSObject, ObservableObject {
     @Published private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
     @Published private var sample: CLLocation?
     private static let lifetime: TimeInterval = 300
-    private let manager = CLLocationManager()
+    private let manager: CLLocationManager
     private var inBackground = false
     private var expiration: Task<Void, Never>?
 
@@ -20,7 +20,8 @@ final class LocationManager: NSObject, ObservableObject {
         manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways
     }
 
-    override init() {
+    init(manager: CLLocationManager = CLLocationManager()) {
+        self.manager = manager
         super.init()
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
@@ -67,7 +68,7 @@ final class LocationManager: NSObject, ObservableObject {
             CLLocationCoordinate2DIsValid(location.coordinate)
     }
 
-    private func receive(_ location: CLLocation) {
+    func receive(_ location: CLLocation) {
         guard !inBackground, isAuthorized, Self.isFresh(location) else { return }
         if let sample, sample.timestamp > location.timestamp { return }
         expiration?.cancel()

@@ -22,23 +22,19 @@ struct FavoritesView: View {
                     ScrollView {
                         LazyVStack(spacing: 14) {
                             ForEach(favoriteVenues) { venue in
-                                NavigationLink {
-                                    VenueDetailView(venue: venue, favorites: favorites)
-                                } label: {
-                                    VenueCard(
-                                        venue: venue,
-                                        isFavorite: true,
-                                        badge: VenueSignalResolver.badge(for: venue),
-                                        onToggleFavorite: {
-                                            withAnimation {
-                                                favorites.toggle(venue.id)
-                                            }
-                                            Haptics.tap()
+                                VenueCard(
+                                    venue: venue,
+                                    favorites: favorites,
+                                    rowIdentifier: "favorite-row-\(venue.id.uuidString)",
+                                    isFavorite: true,
+                                    badge: VenueSignalResolver.badge(for: venue),
+                                    onToggleFavorite: {
+                                        withAnimation {
+                                            favorites.toggle(venue.id)
                                         }
-                                    )
-                                }
-                                .accessibilityIdentifier("favorite-row-\(venue.id.uuidString)")
-                                .buttonStyle(.plain)
+                                        Haptics.tap()
+                                    }
+                                )
                                 .padding(.horizontal, 16)
                             }
                         }

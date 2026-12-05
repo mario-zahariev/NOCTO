@@ -101,7 +101,15 @@ jobs:
           SEMGREP_SEND_METRICS: "off"
         run: |
           # Select the native frontend. The Python CLI pulls in unrelated MCP and OAuth libraries.
-          "$RUNNER_TEMP/osemgrep" scan --experimental --config=p/ci --error --metrics=off --json . > "$RUNNER_TEMP/semgrep-results.json"
+          result="$RUNNER_TEMP/semgrep-results.json"
+          status=0
+          "$RUNNER_TEMP/osemgrep" scan --experimental --config=p/ci --error --metrics=off --json . > "$result" || status=$?
+          python3 - "$result" <<'PYTHON'
+          import json, sys
+          for finding in json.load(open(sys.argv[1]))["results"]:
+              print(f"{finding['check_id']} {finding['path']}:{finding['start']['line']}")
+          PYTHON
+          exit "$status"
 
   iOS-build-smoke:
     runs-on: macos-26
