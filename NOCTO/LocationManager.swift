@@ -9,6 +9,7 @@ final class LocationManager: NSObject, ObservableObject {
     private static let lifetime: TimeInterval = 300
     private let manager: CLLocationManager
     private var inBackground = false
+    private var earliestSampleDate = Date.distantPast
     private var expiration: Task<Void, Never>?
 
     var lastKnownLocation: CLLocationCoordinate2D? {
@@ -42,12 +43,17 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func enterForeground() {
+        if inBackground { earliestSampleDate = Date() }
         inBackground = false
         refreshAuthorization()
     }
 
     private func refreshAuthorization() {
+        let previous = authorizationStatus
         authorizationStatus = manager.authorizationStatus
+        if isAuthorized && previous != .authorizedWhenInUse && previous != .authorizedAlways {
+            earliestSampleDate = Date()
+        }
         if isAuthorized && !inBackground {
             if let sample, !Self.isFresh(sample) { clearLocation() }
             manager.requestLocation()
@@ -69,7 +75,7 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func receive(_ location: CLLocation) {
-        guard !inBackground, isAuthorized, Self.isFresh(location) else { return }
+        guard !inBackground, isAuthorized, location.timestamp >= earliestSampleDate, Self.isFresh(location) else { return }
         if let sample, sample.timestamp > location.timestamp { return }
         expiration?.cancel()
         sample = location

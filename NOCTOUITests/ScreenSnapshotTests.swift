@@ -83,9 +83,16 @@ extension ScreenSnapshotTests {
         provider.testStatus = .authorizedWhenInUse
         model.enterForeground()
         XCTAssertNil(model.lastKnownLocation)
+        model.receive(location)
+        XCTAssertNil(model.lastKnownLocation)
+        let current = CLLocation(coordinate: location.coordinate, altitude: 0, horizontalAccuracy: 10,
+                                 verticalAccuracy: 0, timestamp: Date())
+        model.receive(current)
+        XCTAssertEqual(model.lastKnownLocation?.latitude, 42)
         model.enterBackground()
         model.receive(location)
         model.enterForeground()
+        model.receive(current)
         XCTAssertNil(model.lastKnownLocation)
     }
 }

@@ -47,7 +47,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/nocto-privacy"
-          open -a /Applications/Xcode_26.6.app "$RUNNER_TEMP/NOCTO.xcarchive"
+          archive_dir="$HOME/Library/Developer/Xcode/Archives/$(date +%F)"
+          mkdir -p "$archive_dir"
+          ditto "$RUNNER_TEMP/NOCTO.xcarchive" "$archive_dir/NOCTO.xcarchive"
+          open -a /Applications/Xcode_26.6.app "$archive_dir/NOCTO.xcarchive"
           if ! osascript scripts/security/organizer.applescript "$RUNNER_TEMP/nocto-privacy"; then
             echo "::notice::BLOCKED — Xcode Organizer could not export its report in this runner session"
             exit 0
