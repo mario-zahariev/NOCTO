@@ -111,7 +111,7 @@ final class NoctoLiveActivityHandler {
                 pushType: nil
             )
         } catch {
-            Self.logger.error("Activity.request failed: \(error.localizedDescription, privacy: .public)")
+            Self.logger.error("Activity.request failed: \(error.localizedDescription, privacy: .private)")
             activity = nil
         }
     }

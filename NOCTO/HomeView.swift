@@ -22,20 +22,17 @@ struct HomeView: View {
                         .padding(.horizontal, 16)
 
                     ForEach(venues) { venue in
-                        NavigationLink {
-                            VenueDetailView(venue: venue, favorites: favorites)
-                        } label: {
-                            VenueCard(
-                                venue: venue,
-                                isFavorite: favorites.isFavorite(venue.id),
-                                badge: VenueSignalResolver.badge(for: venue),
-                                onToggleFavorite: {
-                                    favorites.toggle(venue.id)
-                                    Haptics.tap()
-                                }
-                            )
-                        }
-                        .buttonStyle(.plain)
+                        VenueCard(
+                            venue: venue,
+                            favorites: favorites,
+                            rowIdentifier: "venue-row-\(venue.id.uuidString)",
+                            isFavorite: favorites.isFavorite(venue.id),
+                            badge: VenueSignalResolver.badge(for: venue),
+                            onToggleFavorite: {
+                                favorites.toggle(venue.id)
+                                Haptics.tap()
+                            }
+                        )
                         .padding(.horizontal, 16)
                     }
                 }

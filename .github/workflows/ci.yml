@@ -69,22 +69,18 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Install Gitleaks
+      - name: Build and verify the pinned history scanner
+        working-directory: scripts/security/tools
         env:
-          GITLEAKS_VERSION: "8.28.0"
+          GOTOOLCHAIN: go1.27.4
+          CGO_ENABLED: "0"
         run: |
-          GITLEAKS_ASSET="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          curl --proto '=https' --proto-redir '=https' -sSfL -o "${GITLEAKS_ASSET}" \
-            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${GITLEAKS_ASSET}"
-          curl --proto '=https' --proto-redir '=https' -sSfL -o gitleaks_checksums.txt \
-            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
-          grep " ${GITLEAKS_ASSET}$" gitleaks_checksums.txt | sha256sum -c -
-          tar -xzf "${GITLEAKS_ASSET}" gitleaks
-          sudo mv gitleaks /usr/local/bin/gitleaks
-          gitleaks version
+          go mod verify
+          go build -mod=readonly -trimpath -o "$RUNNER_TEMP/gitleaks" github.com/zricethezav/gitleaks/v8
+          go tool govulncheck -mode binary "$RUNNER_TEMP/gitleaks"
 
-      - name: Run Gitleaks
-        run: gitleaks detect --source . --redact --no-banner --verbose
+      - name: Scan the complete Git history
+        run: '"$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner .'
 
   semgrep-oss-scan:
     name: semgrep-oss/scan
@@ -95,14 +91,25 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Semgrep
+      - name: Install pinned native Semgrep scanner
         run: |
-          python3 -m pip install --only-binary :all: --no-cache-dir semgrep==1.167.0
+          python3 -m pip install --only-binary=:all: --no-deps --require-hashes --target "$RUNNER_TEMP/semgrep" -r .github/semgrep-wheel.txt
+          ln -s "$RUNNER_TEMP/semgrep/semgrep/bin/semgrep-core" "$RUNNER_TEMP/osemgrep"
 
       - name: Run Semgrep OSS scan
         env:
           SEMGREP_SEND_METRICS: "off"
-        run: semgrep scan --config=p/ci --error --metrics=off .
+        run: |
+          # Select the native frontend. The Python CLI pulls in unrelated MCP and OAuth libraries.
+          result="$RUNNER_TEMP/semgrep-results.json"
+          status=0
+          "$RUNNER_TEMP/osemgrep" scan --experimental --config=p/ci --error --metrics=off --json . > "$result" || status=$?
+          python3 - "$result" <<'PYTHON'
+          import json, sys
+          for finding in json.load(open(sys.argv[1]))["results"]:
+              print(f"{finding['check_id']} {finding['path']}:{finding['start']['line']}")
+          PYTHON
+          exit "$status"
 
   iOS-build-smoke:
     runs-on: macos-26

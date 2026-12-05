@@ -3,11 +3,41 @@ import NOCTOCore
 
 struct VenueCard: View {
     let venue: Venue
+    @ObservedObject var favorites: FavoritesManager
+    let rowIdentifier: String
     let isFavorite: Bool
     let badge: NOCTOVenueBadge?
     let onToggleFavorite: () -> Void
 
     var body: some View {
+        ZStack(alignment: .topTrailing) {
+            NavigationLink {
+                VenueDetailView(venue: venue, favorites: favorites)
+            } label: {
+                content.contentShape(Rectangle())
+            }
+            .buttonStyle(CardPressStyle())
+            .accessibilityIdentifier(rowIdentifier)
+
+            favoriteButton.padding(16)
+        }
+    }
+
+    private var favoriteButton: some View {
+        Button(action: onToggleFavorite) {
+            Image(systemName: isFavorite ? "heart.fill" : "heart")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(isFavorite ? NoctoTheme.accent : NoctoTheme.textSecondary)
+                .frame(width: 32, height: 32)
+                .background(NoctoTheme.cardBorder.opacity(0.36))
+                .clipShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
+        .accessibilityIdentifier("favorite-toggle-\(venue.id.uuidString)")
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center) {
                 Text(venue.type.cardLabel)
@@ -20,16 +50,7 @@ struct VenueCard: View {
 
                 Spacer(minLength: 8)
 
-                Button(action: onToggleFavorite) {
-                    Image(systemName: isFavorite ? "heart.fill" : "heart")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(isFavorite ? NoctoTheme.accent : NoctoTheme.textSecondary)
-                        .frame(width: 32, height: 32)
-                        .background(NoctoTheme.cardBorder.opacity(0.36))
-                        .clipShape(Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
+                Color.clear.frame(width: 32, height: 32).accessibilityHidden(true)
             }
 
             Text(venue.name)
@@ -69,7 +90,6 @@ struct VenueCard: View {
             RoundedRectangle(cornerRadius: 16)
                 .stroke(NoctoTheme.cardBorder, lineWidth: 1)
         )
-        .microFeedback()
     }
 
     private func venueBadge(

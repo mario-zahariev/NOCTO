@@ -1,0 +1,2 @@
+# Linux x86_64 wheel; CI uses its native OSS scanner only.
+semgrep==1.188.0 --hash=sha256:3f735055464fd2d3737b479d4e965d47e93803c59c872678efce552e84c69d9f
