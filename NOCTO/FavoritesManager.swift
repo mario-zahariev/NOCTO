@@ -21,6 +21,10 @@ final class FavoritesManager: ObservableObject {
         favoriteIDs.contains(venueID)
     }
 
+    func favoriteVenues(in venues: [Venue]) -> [Venue] {
+        venues.filter { favoriteIDs.contains($0.id) }
+    }
+
     func toggle(_ venueID: UUID) {
         if favoriteIDs.contains(venueID) {
             favoriteIDs.remove(venueID)

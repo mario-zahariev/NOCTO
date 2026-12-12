@@ -48,7 +48,7 @@ struct ContentView: View {
                     }
 
                     ProfileView(
-                        favoritesCount: favorites.favoriteIDs.count,
+                        favoritesCount: favorites.favoriteVenues(in: venues).count,
                         snapshot: snapshot,
                         venues: venues,
                         favorites: favorites

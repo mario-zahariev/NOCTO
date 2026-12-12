@@ -28,6 +28,8 @@ struct VenueCard: View {
                         .frame(width: 32, height: 32)
                         .background(NoctoTheme.cardBorder.opacity(0.36))
                         .clipShape(Circle())
+                        .frame(minWidth: venue.editorial == nil ? 32 : 44, minHeight: venue.editorial == nil ? 32 : 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")

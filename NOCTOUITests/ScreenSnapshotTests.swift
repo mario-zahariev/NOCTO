@@ -10,11 +10,15 @@ final class ScreenSnapshotTests: SnapshotTestCase {
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
         let venueID = VisualFixtures.venueIDs[0]
-        FavoritesManager(defaults: defaults).toggle(venueID)
+        let retiredID = try XCTUnwrap(UUID(uuidString: "F5E4C3B2-A1D0-4F2E-8C7B-1A2B3C4D5E6F"))
+        let initialFavorites = FavoritesManager(defaults: defaults)
+        initialFavorites.toggle(venueID)
+        initialFavorites.toggle(retiredID)
 
-        // Build the same snapshot with a newly restored favorites store.
+        // Keep the retired identifier on disk, but never count it as a displayed place.
         let favorites = FavoritesManager(defaults: defaults)
-        XCTAssertEqual(favorites.favoriteIDs, [venueID])
+        XCTAssertEqual(favorites.favoriteIDs, [venueID, retiredID])
+        XCTAssertEqual(favorites.favoriteVenues(in: VisualFixtures.venues).map(\.id), [venueID])
 
         let view = HomeView(venues: VisualFixtures.venues, favorites: favorites)
         assertSnapshot(of: view, named: "home_view", viewport: .iPhone16Pro)
@@ -41,3 +45,4 @@ final class ScreenSnapshotTests: SnapshotTestCase {
         assertSnapshot(of: view, named: "profile_view", viewport: .iPhone16Pro)
     }
 }
+

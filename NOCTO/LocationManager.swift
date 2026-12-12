@@ -8,6 +8,8 @@ final class LocationManager: NSObject, ObservableObject {
     @Published private(set) var lastKnownLocation: CLLocationCoordinate2D?
 
     private let manager = CLLocationManager()
+    private var hasRequestedAccess = false
+    private var hasRequestedLocationForCurrentAuthorization = false
 
     override init() {
         super.init()
@@ -17,23 +19,32 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func requestAccess() {
-        if authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways {
-            manager.requestLocation()
-            return
+        guard !hasRequestedAccess else { return }
+        hasRequestedAccess = true
+        refreshAuthorization()
+        if authorizationStatus == .notDetermined {
+            manager.requestWhenInUseAuthorization()
         }
-        manager.requestWhenInUseAuthorization()
+    }
+
+    private func refreshAuthorization() {
+        authorizationStatus = manager.authorizationStatus
+        switch authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways:
+            guard hasRequestedAccess, !hasRequestedLocationForCurrentAuthorization else { return }
+            hasRequestedLocationForCurrentAuthorization = true
+            manager.requestLocation()
+        default:
+            hasRequestedLocationForCurrentAuthorization = false
+            lastKnownLocation = nil
+        }
     }
 }
 
 extension LocationManager: CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         Task { @MainActor in
-            authorizationStatus = manager.authorizationStatus
-            if authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways {
-                self.manager.requestLocation()
-            } else {
-                lastKnownLocation = nil
-            }
+            refreshAuthorization()
         }
     }
 

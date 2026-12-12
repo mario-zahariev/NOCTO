@@ -166,6 +166,8 @@ private struct VenueDetailHero: View {
                         .frame(width: 42, height: 42)
                         .background(NoctoTheme.cardBorder.opacity(0.36))
                         .clipShape(Circle())
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")

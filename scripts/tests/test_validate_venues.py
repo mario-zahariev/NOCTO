@@ -62,6 +62,22 @@ class VenueValidationTests(unittest.TestCase):
             validator.validate_entry(row, index)
         validator.validate_catalogue_links(self.payload)
 
+    def test_editorial_release_requires_exactly_50_rows(self):
+        for rows in (self.payload[:-1], [*self.payload, self.payload[0]]):
+            with contextlib.redirect_stderr(io.StringIO()) as stderr, self.assertRaises(SystemExit):
+                validator.validate_catalogue_links(rows)
+            self.assertIn("must contain exactly 50 records", stderr.getvalue())
+
+    def test_reserve_index_rejects_duplicates_omissions_and_selected_ids(self):
+        review = json.loads(validator.EDITORIAL_PATH.read_text())["records"]
+        index = {x["id"]: x for x in review}
+        reserve = json.loads(validator.RESERVE_PATH.read_text())
+        active = next(x for x in review if x["state"] == "selected")
+        fake = {key: active[key] for key in ("id", "name", "state")}
+        for rows in (reserve[:-1], [*reserve, reserve[0]], [*reserve, fake]):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                validator.validate_reserve_index(rows, index)
+
     def test_editorial_rejects_reassuring_legacy_data_and_fake_photo(self):
         editorial = self.payload[0]
         for edit in (dict(workingHours="23:00-05:00"), dict(imageName="a_different_venue"),
