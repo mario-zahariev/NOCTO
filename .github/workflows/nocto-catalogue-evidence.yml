@@ -1,0 +1,57 @@
+name: NOCTO catalogue visual evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/nocto-catalogue-evidence.yml'
+      - 'NOCTOCatalogueEvidence/**'
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.event.pull_request.number == 81 && github.event.pull_request.head.ref == 'nocto-1.0-editorial-catalog'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Capture the production views in an installed simulator build
+        shell: bash
+        env:
+          TZ: Europe/Sofia
+          LC_ALL: en_US.UTF-8
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+          dir="$RUNNER_TEMP/nocto-catalogue-evidence"
+          mkdir -p "$dir"
+          uid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(x["udid"] for x in json.load(sys.stdin)["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-26-5"] if x["name"]=="iPhone 17"))')"
+          xcrun simctl boot "$uid" || xcrun simctl bootstatus "$uid" -b
+          xcrun simctl bootstatus "$uid" -b
+          xcrun simctl ui "$uid" appearance dark
+          xcrun simctl status_bar "$uid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState unplugged --batteryLevel 100
+          common=(-project NOCTO.xcodeproj -scheme NOCTOCatalogueEvidence -destination "id=$uid" -derivedDataPath "$RUNNER_TEMP/nocto-evidence-build" -parallel-testing-enabled NO -disableAutomaticPackageResolution)
+          xcodebuild -quiet "${common[@]}" build-for-testing
+          xcrun simctl install "$uid" "$RUNNER_TEMP/nocto-evidence-build/Build/Products/Debug-iphonesimulator/NOCTO.app"
+          xcrun simctl privacy "$uid" revoke location com.mario.NOCTO
+          nc="$(python3 -c 'import json; d=json.load(open("venues.json")); assert len(d)==55; print(len(d))')"
+          printf 'PR: 81\nApp source commit: %s\nCatalogue count: %s\nDevice: iPhone 17 simulator, iOS 26.5\nLocation: denied\n' "$(git rev-parse HEAD)" "$nc" > "$dir/provenance.txt"
+          git rev-parse HEAD:NOCTO HEAD:Sources HEAD:venues.json >> "$dir/provenance.txt"
+          xcodebuild "${common[@]}" -resultBundlePath "$RUNNER_TEMP/nocto-evidence.xcresult" test-without-building
+      - name: Export unedited simulator captures
+        if: always()
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/nocto-catalogue-evidence"
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/nocto-evidence.xcresult" > "$dir/test-summary.json"
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/nocto-evidence.xcresult" --output-path "$dir"
+      - name: Upload PR review evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nocto-catalogue-real-simulator
+          path: ${{ runner.temp }}/nocto-catalogue-evidence/
+          if-no-files-found: error
+          retention-days: 7
