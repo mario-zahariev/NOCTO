@@ -54,81 +54,15 @@ struct VenueDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    @ViewBuilder
     private var legacySections: some View {
-        VenueDetailSection(title: "Защо сега") {
-            Text(venue.whyNowCopy)
-                .font(.body)
-                .foregroundStyle(NoctoTheme.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-
-        VenueDetailSection(title: "План за вечерта") {
-            VStack(spacing: 14) {
-                VenueDetailRow(
-                    icon: "waveform.path.ecg",
-                    title: "Сигнал",
-                    value: venue.signalLabel,
-                    tint: NoctoTheme.accent
-                )
-                VenueDetailRow(
-                    icon: "clock",
-                    title: "Работно време",
-                    value: venue.timeWindowLabel,
-                    tint: NoctoTheme.ultraviolet
-                )
-                VenueDetailRow(
-                    icon: "sparkles",
-                    title: "Вайб",
-                    value: venue.type.vibeLabel,
-                    tint: NoctoTheme.accent
-                )
-            }
-        }
-
         VenueDetailSection(title: "Локация") {
-            VStack(alignment: .leading, spacing: 14) {
-                Map(position: $cameraPosition) {
-                    Marker(venue.name, coordinate: venue.coordinate)
-                        .tint(NoctoTheme.accent)
-                }
-                .frame(height: 230)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14)
-                        .stroke(NoctoTheme.cardBorder, lineWidth: 1)
-                )
-
-                VenueDetailRow(
-                    icon: "mappin.and.ellipse",
-                    title: "Адрес",
-                    value: venue.address,
-                    tint: NoctoTheme.accent
-                )
-            }
-        }
-
-        VenueDetailSection(title: "Сигнален контекст") {
-            VStack(spacing: 14) {
-                VenueDetailRow(
-                    icon: "tag",
-                    title: "Тип",
-                    value: venue.type.detailLabel,
-                    tint: NoctoTheme.ultraviolet
-                )
-                VenueDetailRow(
-                    icon: "checkmark.seal",
-                    title: "Основа",
-                    value: venue.isValid ? "Валидиран локален запис" : "Запис за проверка",
-                    tint: NoctoTheme.accent
-                )
-                VenueDetailRow(
-                    icon: "moon.stars",
-                    title: "Ритъм",
-                    value: venue.rhythmLabel,
-                    tint: NoctoTheme.ultraviolet
-                )
-            }
+            VenueDetailRow(icon: "mappin.and.ellipse", title: "Адрес", value: venue.address, tint: NoctoTheme.accent)
+            VenueDetailRow(
+                icon: "clock",
+                title: "Работно време",
+                value: venue.workingHours.isEmpty ? "Не е потвърдено" : venue.workingHours,
+                tint: NoctoTheme.ultraviolet
+            )
         }
     }
 
@@ -140,7 +74,7 @@ struct VenueDetailView: View {
             Text(editorial.schedule.status.label)
                 .foregroundStyle(NoctoTheme.textSecondary)
             if editorial.schedule.status == .weekly {
-                ForEach(VenueEditorial.Schedule.Day.allCases, id: \.self) { day in
+                ForEach(VenueSchedule.Day.allCases, id: \.self) { day in
                     let range = editorial.schedule.days.first(where: { $0.day == day })?.display
                     VenueDetailRow(
                         icon: "clock",
@@ -378,69 +312,6 @@ private struct VenueDetailPill: View {
         .padding(.vertical, 6)
         .background(tint.opacity(0.14))
         .clipShape(Capsule())
-    }
-}
-
-private extension Venue {
-    var timeWindowLabel: String {
-        guard let openingTime, let closingTime else {
-            return workingHours.isEmpty ? "Няма работно време" : workingHours
-        }
-
-        return "\(openingTime) - \(closingTime)"
-    }
-
-    var rhythmLabel: String {
-        guard let opening = Self.hourMinuteTuple(from: workingHours, at: 0),
-              let closing = Self.hourMinuteTuple(from: workingHours, at: 1)
-        else {
-            return type.rhythmFallback
-        }
-
-        let closesNextDay = closing.h < opening.h ||
-            (closing.h == opening.h && closing.m <= opening.m)
-
-        if closing.h < 3 || (closesNextDay && closing.h >= 5) {
-            return "Късен прозорец"
-        }
-
-        if opening.h >= 22 {
-            return "След тъмно"
-        }
-
-        return type.rhythmFallback
-    }
-
-    var whyNowCopy: String {
-        switch VenueSignalResolver.badge(for: self) {
-        case .closesAt(let time):
-            return "По-силен избор за ранната част на вечерта. " +
-                "Локалният график затваря около \(time), затова решението трябва да е навреме."
-        case .startsAt(let time):
-            return "Сигналът започва около \(time). " +
-                "Мястото има повече смисъл след началото на вечерния прозорец."
-        case .lateWave:
-            return "Клубен формат с късна вълна. " +
-                "Подходящо е, когато вечерта вече е набрала темпо и търсиш по-висока енергия."
-        case .quietPick:
-            return "По-тих избор спрямо късните клубни места. " +
-                "Подходящо е, ако искаш по-контролирана вечер без излишен шум."
-        case .none:
-            return type.whyNowFallback
-        }
-    }
-
-    private var openingTime: String? {
-        normalizedTime(at: 0)
-    }
-
-    private var closingTime: String? {
-        normalizedTime(at: 1)
-    }
-
-    private func normalizedTime(at index: Int) -> String? {
-        guard let tuple = Self.hourMinuteTuple(from: workingHours, at: index) else { return nil }
-        return String(format: "%02d:%02d", tuple.h, tuple.m)
     }
 }
 

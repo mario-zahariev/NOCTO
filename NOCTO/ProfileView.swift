@@ -1,4 +1,5 @@
 import SwiftUI
+import NOCTOCore
 
 struct ProfileView: View {
     let favoritesCount: Int

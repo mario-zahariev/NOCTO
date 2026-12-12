@@ -6,7 +6,7 @@ struct VenueCard: View {
     let isFavorite: Bool
     let badge: NOCTOVenueBadge?
     let onToggleFavorite: () -> Void
-    var detailFavorites: FavoritesManager? = nil
+    var detailFavorites: FavoritesManager?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
