@@ -70,7 +70,6 @@ public struct VenueSchedule: Codable, Equatable {
     }
 }
 
-
 public struct VenueEditorial: Codable, Equatable {
     public enum Pin: String, Codable {
         case venue, area, hidden
