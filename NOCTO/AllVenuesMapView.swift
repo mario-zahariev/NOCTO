@@ -15,9 +15,9 @@ struct AllVenuesMapView: View {
     var body: some View {
         NavigationStack {
             Map(position: $cameraPosition) {
-                ForEach(venues) { venue in
-                    Marker(venue.name, coordinate: venue.coordinate)
-                        .tint(NoctoTheme.accent)
+                ForEach(venues.filter(\.isMapVisible)) { venue in
+                    let title = venue.editorial?.pin == .area ? "\(venue.name) · ориентир" : venue.name
+                    Marker(title, coordinate: venue.coordinate).tint(NoctoTheme.accent)
                 }
             }
             .navigationTitle("Карта")

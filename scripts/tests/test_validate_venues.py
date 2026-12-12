@@ -14,7 +14,9 @@ spec.loader.exec_module(validator)
 
 class VenueValidationTests(unittest.TestCase):
     def setUp(self):
-        self.entry = json.loads((ROOT / "venues.json").read_text())[0]
+        self.payload = json.loads((ROOT / "venues.json").read_text())
+        self.entry = dict(self.payload[0], imageName="fixture", workingHours="22:00-04:00")
+        self.entry.pop("editorial", None)
 
     def assert_invalid(self, **changes):
         entry = copy.deepcopy(self.entry)
@@ -54,6 +56,55 @@ class VenueValidationTests(unittest.TestCase):
                     validator.main()
             finally:
                 validator.VENUES_PATH = original
+
+    def test_selected_catalogue_matches_editorial_and_photo_registers(self):
+        for index, row in enumerate(self.payload):
+            validator.validate_entry(row, index)
+        validator.validate_catalogue_links(self.payload)
+
+    def test_editorial_rejects_reassuring_legacy_data_and_fake_photo(self):
+        editorial = self.payload[0]
+        for edit in (dict(workingHours="23:00-05:00"), dict(imageName="a_different_venue"),
+                     dict(latitude=0), dict(longitude=True)):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                validator.validate_entry(dict(editorial, **edit), 0)
+
+    def test_weekly_source_and_after_midnight(self):
+        row = copy.deepcopy(next(x for x in self.payload if x["editorial"]["schedule"]["status"] == "weekly"))
+        schedule = row["editorial"]["schedule"]
+        schedule["days"] = [{"day":"fri","opens":"23:00","closes":"06:00"},{"day":"sun"}]
+        validator.validate_entry(row, 0)
+        duplicate = dict(schedule["days"][0])
+        schedule["days"].append(duplicate)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            validator.validate_entry(row, 0)
+        schedule["days"].pop()
+        for start, end in [("24:00","06:00"),("23:00","23:00"),("23:00","06:60")]:
+            schedule["days"][0].update(opens=start, closes=end)
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                validator.validate_entry(row, 0)
+
+    def test_conflict_cannot_supply_weekly_times(self):
+        current = copy.deepcopy(next(x for x in self.payload if x["editorial"]["schedule"]["status"] == "conflicting"))
+        current["editorial"]["schedule"]["days"] = [{"day":"fri","opens":"23:00","closes":"04:00"}]
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            validator.validate_entry(current, 0)
+
+    def test_published_names_cannot_steal_retired_favorites(self):
+        current = {x["id"].lower(): x["name"] for x in self.payload}
+        old = json.loads(validator.EDITORIAL_PATH.read_text())["previousIdentities"]
+        old_ids = {x["id"].lower() for x in old}
+        self.assertEqual(
+            {current[i] for i in old_ids & current.keys()},
+            {"Bedroom Club", "Yalta Club", "Tell Me", "Бар Петък", "Sense Rooftop Bar", "Carrusel Club"}
+        )
+
+    def test_credentials_and_fake_asset_authority_are_not_supported(self):
+        current = copy.deepcopy(self.payload[0])
+        for url in ("http://example.org", "https://user@example.org", "https://%61.example.org"):
+            current["editorial"]["sourceURL"] = url
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                validator.validate_entry(current, 0)
 
 
 if __name__ == "__main__":

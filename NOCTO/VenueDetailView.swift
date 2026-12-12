@@ -1,6 +1,7 @@
 import SwiftUI
 import NOCTOCore
 import MapKit
+import UIKit
 
 struct VenueDetailView: View {
     let venue: Venue
@@ -39,79 +40,10 @@ struct VenueDetailView: View {
                     onToggleFavorite: toggleFavorite
                 )
 
-                VenueDetailSection(title: "Защо сега") {
-                    Text(venue.whyNowCopy)
-                        .font(.body)
-                        .foregroundStyle(NoctoTheme.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                VenueDetailSection(title: "План за вечерта") {
-                    VStack(spacing: 14) {
-                        VenueDetailRow(
-                            icon: "waveform.path.ecg",
-                            title: "Сигнал",
-                            value: venue.signalLabel,
-                            tint: NoctoTheme.accent
-                        )
-                        VenueDetailRow(
-                            icon: "clock",
-                            title: "Работно време",
-                            value: venue.timeWindowLabel,
-                            tint: NoctoTheme.ultraviolet
-                        )
-                        VenueDetailRow(
-                            icon: "sparkles",
-                            title: "Вайб",
-                            value: venue.type.vibeLabel,
-                            tint: NoctoTheme.accent
-                        )
-                    }
-                }
-
-                VenueDetailSection(title: "Локация") {
-                    VStack(alignment: .leading, spacing: 14) {
-                        Map(position: $cameraPosition) {
-                            Marker(venue.name, coordinate: venue.coordinate)
-                                .tint(NoctoTheme.accent)
-                        }
-                        .frame(height: 230)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(NoctoTheme.cardBorder, lineWidth: 1)
-                        )
-
-                        VenueDetailRow(
-                            icon: "mappin.and.ellipse",
-                            title: "Адрес",
-                            value: venue.address,
-                            tint: NoctoTheme.accent
-                        )
-                    }
-                }
-
-                VenueDetailSection(title: "Сигнален контекст") {
-                    VStack(spacing: 14) {
-                        VenueDetailRow(
-                            icon: "tag",
-                            title: "Тип",
-                            value: venue.type.detailLabel,
-                            tint: NoctoTheme.ultraviolet
-                        )
-                        VenueDetailRow(
-                            icon: "checkmark.seal",
-                            title: "Основа",
-                            value: venue.isValid ? "Валидиран локален запис" : "Запис за проверка",
-                            tint: NoctoTheme.accent
-                        )
-                        VenueDetailRow(
-                            icon: "moon.stars",
-                            title: "Ритъм",
-                            value: venue.rhythmLabel,
-                            tint: NoctoTheme.ultraviolet
-                        )
-                    }
+                if let editorial = venue.editorial {
+                    editorialSections(editorial)
+                } else {
+                    legacySections
                 }
             }
             .padding(.horizontal, 16)
@@ -120,6 +52,146 @@ struct VenueDetailView: View {
         .background(NoctoTheme.background.ignoresSafeArea())
         .navigationTitle(venue.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder
+    private var legacySections: some View {
+        VenueDetailSection(title: "Защо сега") {
+            Text(venue.whyNowCopy)
+                .font(.body)
+                .foregroundStyle(NoctoTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+
+        VenueDetailSection(title: "План за вечерта") {
+            VStack(spacing: 14) {
+                VenueDetailRow(
+                    icon: "waveform.path.ecg",
+                    title: "Сигнал",
+                    value: venue.signalLabel,
+                    tint: NoctoTheme.accent
+                )
+                VenueDetailRow(
+                    icon: "clock",
+                    title: "Работно време",
+                    value: venue.timeWindowLabel,
+                    tint: NoctoTheme.ultraviolet
+                )
+                VenueDetailRow(
+                    icon: "sparkles",
+                    title: "Вайб",
+                    value: venue.type.vibeLabel,
+                    tint: NoctoTheme.accent
+                )
+            }
+        }
+
+        VenueDetailSection(title: "Локация") {
+            VStack(alignment: .leading, spacing: 14) {
+                Map(position: $cameraPosition) {
+                    Marker(venue.name, coordinate: venue.coordinate)
+                        .tint(NoctoTheme.accent)
+                }
+                .frame(height: 230)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(NoctoTheme.cardBorder, lineWidth: 1)
+                )
+
+                VenueDetailRow(
+                    icon: "mappin.and.ellipse",
+                    title: "Адрес",
+                    value: venue.address,
+                    tint: NoctoTheme.accent
+                )
+            }
+        }
+
+        VenueDetailSection(title: "Сигнален контекст") {
+            VStack(spacing: 14) {
+                VenueDetailRow(
+                    icon: "tag",
+                    title: "Тип",
+                    value: venue.type.detailLabel,
+                    tint: NoctoTheme.ultraviolet
+                )
+                VenueDetailRow(
+                    icon: "checkmark.seal",
+                    title: "Основа",
+                    value: venue.isValid ? "Валидиран локален запис" : "Запис за проверка",
+                    tint: NoctoTheme.accent
+                )
+                VenueDetailRow(
+                    icon: "moon.stars",
+                    title: "Ритъм",
+                    value: venue.rhythmLabel,
+                    tint: NoctoTheme.ultraviolet
+                )
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func editorialSections(_ editorial: VenueEditorial) -> some View {
+        VenueDetailSection(title: "По програма") {
+            Text(editorial.music)
+                .foregroundStyle(NoctoTheme.textPrimary)
+            Text(editorial.schedule.status.label)
+                .foregroundStyle(NoctoTheme.textSecondary)
+            if editorial.schedule.status == .weekly {
+                ForEach(VenueEditorial.Schedule.Day.allCases, id: \.self) { day in
+                    let range = editorial.schedule.days.first(where: { $0.day == day })?.display
+                    VenueDetailRow(
+                        icon: "clock",
+                        title: day.shortLabel,
+                        value: range ?? "Не е потвърдено",
+                        tint: NoctoTheme.ultraviolet
+                    )
+                }
+            }
+            if let source = editorial.source {
+                Link("Източник и актуална програма", destination: source)
+            }
+            if let scheduleSource = editorial.scheduleSource, scheduleSource != editorial.source {
+                Link("Източник за работното време", destination: scheduleSource)
+            }
+        }
+
+        VenueDetailSection(title: "Локация") {
+            if venue.isMapVisible {
+                Map(position: $cameraPosition) {
+                    Marker(venue.name, coordinate: venue.coordinate).tint(NoctoTheme.accent)
+                }
+                .frame(height: 230)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            VenueDetailRow(icon: "mappin.and.ellipse", title: editorial.area, value: venue.address, tint: NoctoTheme.accent)
+            if editorial.pin != .venue {
+                Text("Точният вход не е потвърден.")
+                    .foregroundStyle(NoctoTheme.textSecondary)
+            }
+            if let hint = editorial.entranceHint {
+                Text(hint).font(.footnote).foregroundStyle(NoctoTheme.textSecondary)
+            }
+            if editorial.pin == .venue {
+                Button("Отвори маршрут") {
+                    let item = MKMapItem(placemark: MKPlacemark(coordinate: venue.coordinate))
+                    item.name = venue.name
+                    _ = item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
+                }
+            } else if let url = addressSearchURL {
+                Link("Потърси адреса в Карти", destination: url)
+            }
+        }
+    }
+
+    private var addressSearchURL: URL? {
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = "maps.apple.com"
+        components.queryItems = [URLQueryItem(name: "q", value: "\(venue.name), \(venue.address)")]
+        return components.url
     }
 
     private func toggleFavorite() {
@@ -165,6 +237,10 @@ private struct VenueDetailHero: View {
                 .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
             }
 
+            if let editorial = venue.editorial {
+                VenueEditorialImage(venue: venue, editorial: editorial)
+            }
+
             Text(venue.name)
                 .font(.largeTitle.weight(.bold))
                 .foregroundStyle(NoctoTheme.textPrimary)
@@ -175,11 +251,13 @@ private struct VenueDetailHero: View {
                 .foregroundStyle(NoctoTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            VenueDetailPill(
-                icon: "waveform.path.ecg",
-                text: venue.signalLabel,
-                tint: NoctoTheme.accent
-            )
+            if venue.editorial == nil {
+                VenueDetailPill(
+                    icon: "waveform.path.ecg",
+                    text: venue.signalLabel,
+                    tint: NoctoTheme.accent
+                )
+            }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -190,6 +268,41 @@ private struct VenueDetailHero: View {
                 .stroke(NoctoTheme.cardBorder, lineWidth: 1)
         )
         .microFeedback()
+    }
+}
+
+private struct VenueEditorialImage: View {
+    let venue: Venue
+    let editorial: VenueEditorial
+
+    var body: some View {
+        Group {
+            if editorial.photo == .licensed, let image = UIImage(named: venue.imageName) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .accessibilityLabel("Фотография на \(venue.name)")
+            } else {
+                ZStack(alignment: .bottomLeading) {
+                    LinearGradient(
+                        colors: [NoctoTheme.background, NoctoTheme.ultraviolet.opacity(0.35), NoctoTheme.card],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    Image(systemName: "moon.stars")
+                        .foregroundStyle(NoctoTheme.accent.opacity(0.6))
+                        .font(.largeTitle)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .accessibilityHidden(true)
+                    Text("Графика на NOCTO · без потвърдена снимка")
+                        .font(.caption)
+                        .foregroundStyle(NoctoTheme.textPrimary)
+                        .padding(12)
+                }
+                .frame(minHeight: 140)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 }
 

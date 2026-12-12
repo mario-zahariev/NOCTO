@@ -42,8 +42,10 @@ struct ContentView: View {
                     FavoritesView(venues: venues, favorites: favorites)
                         .tabItem { Label("Любими", systemImage: "heart") }
 
-                    NightPulseView(snapshot: snapshot)
-                        .tabItem { Label("Пулс", systemImage: "waveform.path.ecg") }
+                    if !hasEditorialCatalogue {
+                        NightPulseView(snapshot: snapshot)
+                            .tabItem { Label("Пулс", systemImage: "waveform.path.ecg") }
+                    }
 
                     ProfileView(
                         favoritesCount: favorites.favoriteIDs.count,
@@ -79,7 +81,10 @@ struct ContentView: View {
             guard newPhase == .active, !isLoading else { return }
             Task {
                 if #available(iOS 16.1, *) {
-                    await NoctoLiveActivityHandler.shared.sync(with: snapshot)
+                    await NoctoLiveActivityHandler.shared.sync(
+                        with: snapshot,
+                        catalogueOnly: hasEditorialCatalogue
+                    )
                 }
             }
         }
@@ -87,11 +92,18 @@ struct ContentView: View {
             guard loading == false, scenePhase == .active else { return }
             Task {
                 if #available(iOS 16.1, *) {
-                    await NoctoLiveActivityHandler.shared.sync(with: snapshot)
+                    await NoctoLiveActivityHandler.shared.sync(
+                        with: snapshot,
+                        catalogueOnly: hasEditorialCatalogue
+                    )
                 }
             }
         }
         .preferredColorScheme(.dark)
+    }
+
+    private var hasEditorialCatalogue: Bool {
+        venues.contains { $0.editorial != nil }
     }
 
     private var displayedVenues: [Venue] {
@@ -99,7 +111,9 @@ struct ContentView: View {
             return venues
         }
 
-        return ProximityRanker.rank(venues: venues, from: location).map(\.venue)
+        let visible = venues.filter(\.isMapVisible)
+        let ranked = ProximityRanker.rank(venues: visible, from: location).map(\.venue)
+        return ranked + venues.filter { !$0.isMapVisible }
     }
 
     private var snapshot: OperationalSnapshot {

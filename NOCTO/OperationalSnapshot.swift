@@ -34,6 +34,7 @@ enum NOCTOVenueBadge: Equatable {
 
 enum VenueSignalResolver {
     static func badge(for venue: Venue) -> NOCTOVenueBadge? {
+        guard venue.editorial == nil else { return nil }
         guard
             let opening = Venue.hourMinuteTuple(from: venue.workingHours, at: 0),
             let closing = Venue.hourMinuteTuple(from: venue.workingHours, at: 1)

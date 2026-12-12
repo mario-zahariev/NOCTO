@@ -22,21 +22,35 @@ struct HomeView: View {
                         .padding(.horizontal, 16)
 
                     ForEach(venues) { venue in
-                        NavigationLink {
-                            VenueDetailView(venue: venue, favorites: favorites)
-                        } label: {
+                        if venue.editorial != nil {
                             VenueCard(
                                 venue: venue,
                                 isFavorite: favorites.isFavorite(venue.id),
-                                badge: VenueSignalResolver.badge(for: venue),
+                                badge: nil,
                                 onToggleFavorite: {
                                     favorites.toggle(venue.id)
                                     Haptics.tap()
-                                }
+                                },
+                                detailFavorites: favorites
                             )
+                            .padding(.horizontal, 16)
+                        } else {
+                            NavigationLink {
+                                VenueDetailView(venue: venue, favorites: favorites)
+                            } label: {
+                                VenueCard(
+                                    venue: venue,
+                                    isFavorite: favorites.isFavorite(venue.id),
+                                    badge: VenueSignalResolver.badge(for: venue),
+                                    onToggleFavorite: {
+                                        favorites.toggle(venue.id)
+                                        Haptics.tap()
+                                    }
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .padding(.horizontal, 16)
                         }
-                        .buttonStyle(.plain)
-                        .padding(.horizontal, 16)
                     }
                 }
                 .padding(.vertical, 10)

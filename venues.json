@@ -1,134 +1,1639 @@
 [
   {
-    "id": "A8E1F9E4-3C2A-4F3E-9B7D-123456789ABC",
-    "name": "Bedroom Premium",
-    "imageName": "bedroom",
+    "id": "40fb42f5-05c4-5111-bc87-3900eb5d9665",
+    "name": "Illuzion",
+    "imageName": "",
     "type": "club",
-    "description": "Премиум клубно преживяване с фокус върху house и melodic nights.",
-    "latitude": 42.6977,
-    "longitude": 23.3219,
-    "address": "бул. Витоша 12, София",
-    "workingHours": "22:00-06:00"
+    "description": "Голямата сцена на Студентски, където една вечер е попфолк, а следващата може да е 2BONA.",
+    "latitude": 42.649331,
+    "longitude": 23.3443286,
+    "address": "ул. „Атанас Манчев“ 18, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://coyotegroup.org/venues/illuzion-club/",
+      "area": "Студентски град",
+      "music": "Попфолк, балкански поп, отделни hip-hop участия",
+      "pin": "area",
+      "photo": "fallback"
+    }
   },
   {
-    "id": "F5E4C3B2-A1D0-4F2E-8C7B-1A2B3C4D5E6F",
-    "name": "EXE Club",
-    "imageName": "exe",
+    "id": "637b2483-ebf7-51f2-83aa-b05fd7b77090",
+    "name": "Masquerade Student City",
+    "imageName": "",
     "type": "club",
-    "description": "Underground сцена, късни сетове и силен weekend поток.",
-    "latitude": 42.6939,
-    "longitude": 23.3242,
-    "address": "ул. Раковски 113, София",
-    "workingHours": "23:00-06:00"
+    "description": "Клуб 33 има ново име, но сцената още събира големите балкански участия.",
+    "latitude": 42.6491194,
+    "longitude": 23.3449971,
+    "address": "ул. „Атанас Манчев“ 1, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.tera-reserve.com/events/2563",
+      "area": "Студентски град",
+      "music": "Попфолк, балкански поп",
+      "pin": "area",
+      "photo": "fallback"
+    }
   },
   {
-    "id": "7C6B5A49-3817-46F5-A4B3-2C1D0E9F8A7B",
-    "name": "Carrusel Club",
-    "imageName": "carrusel",
+    "id": "799d2f4a-e949-5d2d-be18-bbebd420a8d1",
+    "name": "Club Eleven",
+    "imageName": "",
     "type": "club",
-    "description": "Луксозен club формат с VIP зони и комерсиални hit вечери.",
-    "latitude": 42.6961,
-    "longitude": 23.3264,
-    "address": "ул. Позитано 8, София",
-    "workingHours": "22:30-05:30"
+    "description": "Съседен на големите студентски клубове, с програма, която води с изпълнителите, не с декора.",
+    "latitude": 42.6495242,
+    "longitude": 23.3435267,
+    "address": "ул. „Атанас Манчев“ 1А, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "23:00",
+            "closes": "06:00"
+          },
+          {
+            "day": "tue",
+            "opens": "23:00",
+            "closes": "06:00"
+          },
+          {
+            "day": "wed",
+            "opens": "23:00",
+            "closes": "06:00"
+          },
+          {
+            "day": "thu",
+            "opens": "23:00",
+            "closes": "06:00"
+          },
+          {
+            "day": "fri",
+            "opens": "23:00",
+            "closes": "06:00"
+          },
+          {
+            "day": "sat",
+            "opens": "23:00",
+            "closes": "06:00"
+          },
+          {
+            "day": "sun",
+            "opens": "23:00",
+            "closes": "06:00"
+          }
+        ]
+      },
+      "sourceURL": "https://elevensofia.com/",
+      "area": "Студентски град",
+      "music": "Попфолк, балкански поп",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://elevensofia.com/",
+      "entranceHint": "Операторът посочва №1А, отделно от Club 33 на №1."
+    }
   },
   {
-    "id": "19F2A3B4-C5D6-47E8-91A2-B3C4D5E6F708",
-    "name": "Bar Friday",
-    "imageName": "barfriday",
-    "type": "bar",
-    "description": "Cocktail бар с по-тих early-evening пик и social crowd.",
-    "latitude": 42.6992,
-    "longitude": 23.3198,
-    "address": "ул. Шишман 24, София",
-    "workingHours": "18:00-02:00"
+    "id": "00ca334d-77a9-5e18-bf35-c8bcbfd0cfab",
+    "name": "Club Conte",
+    "imageName": "",
+    "type": "club",
+    "description": "За компания, която иска да започне на маса и да остане за балканския сет.",
+    "latitude": 42.65385,
+    "longitude": 23.34469,
+    "address": "ул. „Йордан Йосифов“ 4, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://digitalmenu.gesto.bg/bg/about/conte",
+      "area": "Студентски град",
+      "music": "Балкански commercial, DJ",
+      "pin": "venue",
+      "photo": "fallback",
+      "entranceHint": "Номер 4 според дигиталното меню и афиша; №8А е GIO Restoclub."
+    }
   },
   {
-    "id": "A1B2C3D4-E5F6-4789-A0B1-C2D3E4F5A607",
-    "name": "One More Bar",
-    "imageName": "onemore",
-    "type": "bar",
-    "description": "Централна бар локация с стабилен weekday трафик.",
-    "latitude": 42.6948,
-    "longitude": 23.3226,
-    "address": "ул. Цар Иван Шишман 12, София",
-    "workingHours": "17:00-02:00"
+    "id": "ce1efef3-c469-5f8e-b02a-c11285ff69b6",
+    "name": "Mazzo Club & Restaurant",
+    "imageName": "",
+    "type": "club",
+    "description": "Край Зимния дворец вечерята и клубната програма са две части на едно излизане.",
+    "latitude": 42.6442631,
+    "longitude": 23.3427892,
+    "address": "Зимен дворец на спорта, ул. „Акад. Борис Стефанов“, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.mazzo.bg/",
+      "area": "Студентски град",
+      "music": "Попфолк, балкански DJ вечери",
+      "pin": "area",
+      "photo": "fallback"
+    }
   },
   {
-    "id": "B0A9C8D7-E6F5-4321-9A8B-7C6D5E4F3A21",
-    "name": "Social Club Sofia",
-    "imageName": "socialclub",
-    "type": "lounge",
-    "description": "Lounge атмосфера с deep/organic селекция и premium service.",
-    "latitude": 42.7006,
-    "longitude": 23.3301,
-    "address": "бул. Евлоги и Христо Георгиеви 45, София",
-    "workingHours": "20:00-03:00"
+    "id": "a53b8c50-c343-54ac-aba7-b921965c367a",
+    "name": "House of Illuzion",
+    "imageName": "",
+    "type": "club",
+    "description": "Централният адрес на Illuzion е отделна сцена; името не е упътване към Студентски град.",
+    "latitude": 42.6936769,
+    "longitude": 23.331592,
+    "address": "пл. „Народно събрание“ 10, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.tera-reserve.com/events/2344",
+      "area": "Център",
+      "music": "Попфолк, балкански поп",
+      "pin": "area",
+      "photo": "fallback"
+    }
   },
   {
-    "id": "C1D2E3F4-A5B6-4789-90AB-CDEF12345678",
-    "name": "Tell Me Bar",
-    "imageName": "tellme",
-    "type": "bar",
-    "description": "Craft коктейли и градска публика в центъра.",
-    "latitude": 42.6971,
-    "longitude": 23.3295,
-    "address": "ул. Ангел Кънчев 28, София",
-    "workingHours": "18:00-01:30"
+    "id": "ab4dc2bc-a65e-5d1b-80ec-c4cdb2b3c285",
+    "name": "Masquerade Center",
+    "imageName": "",
+    "type": "club",
+    "description": "Централната Masquerade е избор за късна балканска програма без преход до Студентски град.",
+    "latitude": 42.6953194,
+    "longitude": 23.3222189,
+    "address": "ул. „Цар Калоян“ 3, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.tera-reserve.com/en/events/2320",
+      "area": "Център",
+      "music": "Попфолк, балкански поп",
+      "pin": "area",
+      "photo": "fallback"
+    }
   },
   {
-    "id": "D9E8F7A6-B5C4-4321-ABCD-EF0123456789",
-    "name": "Terminal 1",
-    "imageName": "terminal1",
+    "id": "26a05641-bf39-5f18-9fe8-cec9698b0635",
+    "name": "Megami Club",
+    "imageName": "",
+    "type": "club",
+    "description": "Голям формат за групово излизане, когато афишът е причината да си там.",
+    "latitude": 42.6722315,
+    "longitude": 23.3176335,
+    "address": "бул. „Джеймс Баучер“ 100, хотел Marinela, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://hotel-marinela.com/bg/dining/megami-club/",
+      "area": "Лозенец",
+      "music": "Попфолк, балкански commercial",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "fe00a208-e760-55b6-a8ac-477a22426d3b",
+    "name": "BIAD Premium Club",
+    "imageName": "",
+    "type": "club",
+    "description": "Градски клубен адрес с балканска програма, за който проверката на конкретната вечер си струва.",
+    "latitude": 42.6927399,
+    "longitude": 23.3263109,
+    "address": "ул. „Ген. Йосиф В. Гурко“ 16, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.tera-reserve.com/events/2578",
+      "area": "Център",
+      "music": "Попфолк, балкански commercial",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "4a09b3b4-4f1c-55ba-93db-7925449ddbd6",
+    "name": "C’est La Vie",
+    "imageName": "",
+    "type": "club",
+    "description": "Причина да излезеш от центъра за конкретен балкански афиш, не просто за пореден клуб.",
+    "latitude": 42.6383355,
+    "longitude": 23.3110039,
+    "address": "бул. „Черни връх“ 226, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://cestlavieclub.bg/en/",
+      "area": "Драгалевци",
+      "music": "Попфолк, комерсиални участия",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "bb27ff3a-8343-58b5-9bc4-8169b1ec64d8",
+    "name": "AURA by Bamboo RestoClub",
+    "imageName": "",
+    "type": "club",
+    "description": "Ресторантът и клубът делят адрес, но афишът определя коя вечер има смисъл да го избереш.",
+    "latitude": 42.6849006,
+    "longitude": 23.3189771,
+    "address": "бул. „България“ 1, НДК–Пилоните, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "10:00",
+            "closes": "03:00"
+          },
+          {
+            "day": "tue",
+            "opens": "10:00",
+            "closes": "03:00"
+          },
+          {
+            "day": "wed",
+            "opens": "10:00",
+            "closes": "03:00"
+          },
+          {
+            "day": "thu",
+            "opens": "10:00",
+            "closes": "03:00"
+          },
+          {
+            "day": "fri",
+            "opens": "10:00",
+            "closes": "03:00"
+          },
+          {
+            "day": "sat",
+            "opens": "10:00",
+            "closes": "03:00"
+          },
+          {
+            "day": "sun",
+            "opens": "10:00",
+            "closes": "03:00"
+          }
+        ]
+      },
+      "sourceURL": "https://bambooclubs.bg/aura/",
+      "area": "НДК / широк център",
+      "music": "Попфолк, commercial, програма по вечери",
+      "pin": "hidden",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://bambooclubs.bg/aura/"
+    }
+  },
+  {
+    "id": "f8a2a711-119b-5d5d-9e8b-f80e746b0f9f",
+    "name": "Joy Station",
+    "imageName": "",
     "type": "event",
-    "description": "Live и event локация с ротация по жанрове.",
-    "latitude": 42.6856,
-    "longitude": 23.3184,
-    "address": "ул. Ангел Кънчев 1, София",
-    "workingHours": "21:00-04:00"
+    "description": "Студентски град извън клубния шаблон: избираш артист и отиваш за сцената.",
+    "latitude": 42.65439,
+    "longitude": 23.34743,
+    "address": "ул. „Акад. Стефан Младенов“ 3, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "12:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "tue",
+            "opens": "12:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "wed",
+            "opens": "12:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "thu",
+            "opens": "12:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "fri",
+            "opens": "12:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "sat",
+            "opens": "10:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "sun",
+            "opens": "10:00",
+            "closes": "00:00"
+          }
+        ]
+      },
+      "sourceURL": "https://www.joystation.bg/",
+      "area": "Студентски град",
+      "music": "Концерти, жанр по афиш",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://www.joystation.bg/"
+    }
   },
   {
-    "id": "E7F6A5B4-C3D2-4E1F-9A8B-0C1D2E3F4A5B",
-    "name": "PM Club",
-    "imageName": "pmclub",
-    "type": "club",
-    "description": "Mainstream dance формат с висок weekend пик.",
-    "latitude": 42.7003,
-    "longitude": 23.3221,
-    "address": "бул. България 1, София",
-    "workingHours": "23:00-06:00"
-  },
-  {
-    "id": "F1E2D3C4-B5A6-4789-90AB-C1D2E3F4A5B6",
-    "name": "V Bar",
-    "imageName": "vbar",
+    "id": "19f8b337-e68d-5914-adfd-7909941357a2",
+    "name": "Story Bar & Dinner",
+    "imageName": "",
     "type": "lounge",
-    "description": "Lounge + terrace с по-висок early-night retention.",
-    "latitude": 42.6927,
-    "longitude": 23.3169,
-    "address": "бул. Патриарх Евтимий 16, София",
-    "workingHours": "19:00-03:00"
+    "description": "Срещата преди клуба има собствено място, без да се налага всички да продължат нанякъде.",
+    "latitude": 42.65197,
+    "longitude": 23.34384,
+    "address": "ул. „8-ми декември“ 22, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "tue",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "wed",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "thu",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "fri",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "sat",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "sun",
+            "opens": "10:00",
+            "closes": "02:00"
+          }
+        ]
+      },
+      "sourceURL": "https://www.storybardinner.com/",
+      "area": "Студентски град",
+      "music": "Партита по програма; без постоянен жанр",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://www.storybardinner.com/"
+    }
   },
   {
-    "id": "0A1B2C3D-4E5F-4678-9ABC-DEF012345678",
-    "name": "Yalta Club",
-    "imageName": "yalta",
+    "id": "a8e1f9e4-3c2a-4f3e-9b7d-123456789abc",
+    "name": "Bedroom Club",
+    "imageName": "",
     "type": "club",
-    "description": "Класическа electronic сцена с дълбок нощен цикъл.",
-    "latitude": 42.6941,
-    "longitude": 23.3237,
-    "address": "бул. Цар Освободител 20, София",
-    "workingHours": "23:00-06:00"
+    "description": "Запази името, смени адреса: новият Bedroom е клуб за вечер, избрана по DJ афиша.",
+    "latitude": 42.6927773,
+    "longitude": 23.3278586,
+    "address": "ул. „Иван Вазов“ 12, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://coyotegroup.org/venues/bedroom-club/",
+      "area": "Център",
+      "music": "House и електронна музика по програма",
+      "pin": "hidden",
+      "photo": "fallback",
+      "entranceHint": "На общ адрес с The 1 и Tell Me. Преместването е потвърдено; входът и етажът не са удостоверени."
+    }
   },
   {
-    "id": "1234ABCD-5678-4EF0-9ABC-DEF123456789",
+    "id": "82639d45-aad6-5d2c-afe0-37716c207c57",
+    "name": "CLWD",
+    "imageName": "",
+    "type": "club",
+    "description": "Същият клубен адрес има ново име и собствен календар; отиваш за сет, не за стария етикет.",
+    "latitude": 42.6940126,
+    "longitude": 23.3363717,
+    "address": "ул. „Шипка“ 6, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "thu",
+            "opens": "22:30",
+            "closes": "06:00"
+          },
+          {
+            "day": "fri",
+            "opens": "22:30",
+            "closes": "06:00"
+          },
+          {
+            "day": "sat",
+            "opens": "23:00",
+            "closes": "06:00"
+          }
+        ]
+      },
+      "sourceURL": "https://www.clwd-space.com/contact",
+      "area": "Център",
+      "music": "House, techno, електронна музика по програмата",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://www.clwd-space.com/contact",
+      "entranceHint": "Адресът е „Шипка“ 6. Пинът е за обекта, не за вход на тротоара."
+    }
+  },
+  {
+    "id": "0a1b2c3d-4e5f-4678-9abc-def012345678",
+    "name": "Yalta Club",
+    "imageName": "",
+    "type": "club",
+    "description": "Когато изборът ти за вечерта започва от името на DJ, не от адреса.",
+    "latitude": 42.693468,
+    "longitude": 23.334146,
+    "address": "бул. „Цар Освободител“ 20, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://ra.co/events/2591504",
+      "area": "Център",
+      "music": "House, tech house, techno",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "d5e28882-0c86-57a8-825a-f1f6a4c5b56b",
+    "name": "КУПЕ",
+    "imageName": "",
+    "type": "club",
+    "description": "Подлез, който сменя жанра по-бързо от декора: от hard rave до darkwave.",
+    "latitude": 42.693033,
+    "longitude": 23.328751,
+    "address": "ул. „Славянска“ 8, подлез при „6 септември“, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://linktr.ee/kupe.sofia",
+      "area": "Център",
+      "music": "Hard techno, breakbeat, darkwave по афиш",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "a1cef3f6-1233-54e4-8094-c30786c02417",
+    "name": "Backstage Sofia",
+    "imageName": "",
+    "type": "club",
+    "description": "Малък дансинг за хора, които предпочитат цял винилов сет пред поредния хит.",
+    "latitude": 42.683855,
+    "longitude": 23.33421,
+    "address": "бул. „Драган Цанков“ 8, вход откъм ул. „Добри Войников“ 1, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://ra.co/events/2585602",
+      "area": "Лозенец",
+      "music": "Vinyl house, minimal, местни електронни лейбъли",
+      "pin": "hidden",
+      "photo": "fallback",
+      "entranceHint": "Комплексът е на „Драган Цанков“ 8. Има вторична следа за подход откъм „Добри Войников“ 1; пинът на Swingin’ Hall не е собствен вход."
+    }
+  },
+  {
+    "id": "680dd626-4b39-5095-864f-baa7218a3edc",
+    "name": "Club Mesmeric",
+    "imageName": "",
+    "type": "club",
+    "description": "Място за бавен вход в дълъг сет, когато нощта няма нужда от бърз припев.",
+    "latitude": 42.686238,
+    "longitude": 23.321397,
+    "address": "ул. „Фритьоф Нансен“ 25, подлез, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://ra.co/events/2604425",
+      "area": "Център",
+      "music": "Minimal, ambient, techno",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "6f5de168-b50c-54ef-acdb-051c9b80c8c9",
+    "name": "NUTONE",
+    "imageName": "",
+    "type": "club",
+    "description": "Стадионът над теб, компактен techno дансинг под него. Проверяваш сектора, преди да тръгнеш.",
+    "latitude": 42.686912,
+    "longitude": 23.336196,
+    "address": "Национален стадион „Васил Левски“, сектор V, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://ra.co/events/2589379",
+      "area": "Борисова градина",
+      "music": "Underground techno",
+      "pin": "hidden",
+      "photo": "fallback",
+      "entranceHint": "Стадион „Васил Левски“, сектор V; следвай указанията на организатора за събитието."
+    }
+  },
+  {
+    "id": "c1d2e3f4-a5b6-4789-90ab-cdef12345678",
+    "name": "Tell Me",
+    "imageName": "",
+    "type": "bar",
+    "description": "Коктейлът е начало; малкият дансинг е причината да не си тръгнеш след него.",
+    "latitude": 42.692739,
+    "longitude": 23.327891,
+    "address": "ул. „Иван Вазов“ 12, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://ra.co/events/2604269",
+      "area": "Център",
+      "music": "Експериментална електроника, DJ, малък дансинг",
+      "pin": "hidden",
+      "photo": "fallback",
+      "entranceHint": "Общ адрес с Bedroom: „Иван Вазов“ 12. Отделна програма; точният вход остава за проверка."
+    }
+  },
+  {
+    "id": "19f2a3b4-c5d6-47e8-91a2-b3c4d5e6f708",
+    "name": "Бар Петък",
+    "imageName": "",
+    "type": "bar",
+    "description": "Вечерта може да започне с куиз и да завърши на дансинга.",
+    "latitude": 42.6926229,
+    "longitude": 23.3276801,
+    "address": "ул. „Ген. Йосиф В. Гурко“ 21, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://barfriday.bg/",
+      "area": "Център",
+      "music": "Hip-hop, funk, DJ, лайв и куизове",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "1234abcd-5678-4ef0-9abc-def123456789",
     "name": "Sense Rooftop Bar",
-    "imageName": "sense",
+    "imageName": "",
+    "type": "bar",
+    "description": "София се подрежда в кадър около кубетата, докато вечерта още тепърва започва.",
+    "latitude": 42.6942441,
+    "longitude": 23.331403,
+    "address": "бул. „Цар Освободител“ 16, покривен етаж, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "10:00",
+            "closes": "01:00"
+          },
+          {
+            "day": "tue",
+            "opens": "10:00",
+            "closes": "01:00"
+          },
+          {
+            "day": "wed",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "thu",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "fri",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "sat",
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "sun",
+            "opens": "10:00",
+            "closes": "01:00"
+          }
+        ]
+      },
+      "sourceURL": "https://sensehotel.com/en/rooftop-bar.html",
+      "area": "Център",
+      "music": "Rooftop коктейли; не е утвърден постоянен жанр",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://sensehotel.com/en/rooftop-bar.html"
+    }
+  },
+  {
+    "id": "1721851f-4f77-52ed-8f64-8d16f46e4c56",
+    "name": "Ozone Skybar & Lounge",
+    "imageName": "",
+    "type": "bar",
+    "description": "Панорама, която в петък и събота минава от коктейли към клубен хаус.",
+    "latitude": 42.6823989,
+    "longitude": 23.3147446,
+    "address": "бул. „Витоша“ 89Б, ет. 29, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "18:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "tue",
+            "opens": "18:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "wed",
+            "opens": "18:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "thu",
+            "opens": "18:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "fri",
+            "opens": "11:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "sat",
+            "opens": "11:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "sun",
+            "opens": "11:00",
+            "closes": "02:00"
+          }
+        ]
+      },
+      "sourceURL": "https://grandhotelmillenniumsofia.bg/restaurants-and-bars/ozone-sky-bar-lounge-sofia/",
+      "area": "НДК / широк център",
+      "music": "Коктейли, house DJ петък/събота",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://grandhotelmillenniumsofia.bg/restaurants-and-bars/ozone-sky-bar-lounge-sofia/"
+    }
+  },
+  {
+    "id": "aef35b40-f710-5df9-994d-b9b58cb662a6",
+    "name": "SODA",
+    "imageName": "",
+    "type": "bar",
+    "description": "Под Моста на влюбените неделният коктейл си има собствен дансинг.",
+    "latitude": 42.68334,
+    "longitude": 23.31985,
+    "address": "бул. „България“ 2, под Моста на влюбените, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://bilet.bg/en/events/soda-sundays-x-silver-ivanov-9375",
+      "area": "НДК / широк център",
+      "music": "House и електронни DJ",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "20b543f0-59c1-5d8f-80ed-3c727bb85849",
+    "name": "3 oz. Bar",
+    "imageName": "",
+    "type": "bar",
+    "description": "Описваш какво ти се пие, вместо да търсиш готов отговор в менюто.",
+    "latitude": 42.6862393,
+    "longitude": 23.3220622,
+    "address": "бул. „Васил Левски“ 3, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://3ozbar.com/contact-us/",
+      "area": "Център",
+      "music": "Коктейли по вкус; funk, hip-hop и jazz като фон",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "90c7f4e0-1283-5715-a2af-90c1e5e1126e",
+    "name": "Sputnik Cocktail Bar",
+    "imageName": "",
+    "type": "bar",
+    "description": "Балкански вкусове във футуристична орбита на крачка от парка.",
+    "latitude": 42.69829,
+    "longitude": 23.3422,
+    "address": "бул. „Янко Сакъзов“ 17, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://sputnikcocktailbar.com/en/contact-us/",
+      "area": "Оборище",
+      "music": "Коктейли, музикален жанр непотвърден",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "4a1344d4-5a0c-51d5-9038-bc2229bc181e",
+    "name": "5L Speakeasy Bar",
+    "imageName": "",
+    "type": "bar",
+    "description": "Входът е част от играта; зад него коктейлът си заслужава търсенето.",
+    "latitude": 42.69161,
+    "longitude": 23.3303,
+    "address": "ул. „Цар Иван Шишман“ 15, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://liquidmarket.bg/events/liquid-market-sofia-2026/",
+      "area": "Център",
+      "music": "Speakeasy коктейли; жанр непотвърден",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "62e21af2-d633-5f13-93b5-a671d32ebbcf",
+    "name": "Umbrella Bar Sofia",
+    "imageName": "",
+    "type": "bar",
+    "description": "Подходящ старт, когато искате маса и музика, без още да сте избрали клуб.",
+    "latitude": 42.6518401,
+    "longitude": 23.3468734,
+    "address": "ул. „8-ми декември“ 25, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://umbrellabarsofia.com/",
+      "area": "Студентски град",
+      "music": "Бар, клубни формати по програма",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "b475d63e-da62-5ed1-839f-c97c4e3ad899",
+    "name": "SugarClub",
+    "imageName": "",
+    "type": "club",
+    "description": "Когато жанрът е условие, тук хип-хопът не е само един трак между два хита.",
+    "latitude": 42.698435,
+    "longitude": 23.319236,
+    "address": "ул. „Княз Борис I“ 121, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://sugarclub.eu/",
+      "area": "Център",
+      "music": "Hip-hop, R&B, reggaeton",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "5410a128-2909-5d17-9466-c4dad9d51f48",
+    "name": "Pink Balloon",
+    "imageName": "",
+    "type": "club",
+    "description": "Един и същ адрес може да започне в шест или след полунощ. Афишът е разликата.",
+    "latitude": 42.694983,
+    "longitude": 23.3237003,
+    "address": "ул. „Леге“ 2, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "fri",
+            "opens": "23:00",
+            "closes": "06:00"
+          },
+          {
+            "day": "sat",
+            "opens": "23:00",
+            "closes": "06:00"
+          }
+        ]
+      },
+      "sourceURL": "https://coyotegroup.org/venues/pink-balloon/",
+      "area": "Център",
+      "music": "Pop, urban, DJ, тематични вечери",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://coyotegroup.org/venues/pink-balloon/"
+    }
+  },
+  {
+    "id": "4020e44d-2115-5d3e-8cce-4be903d2a863",
+    "name": "Culture Beat Club",
+    "imageName": "",
+    "type": "club",
+    "description": "Носталгията по 2000-те тук е конкретна програма, не етикет за целия клуб.",
+    "latitude": 42.684585,
+    "longitude": 23.319399,
+    "address": "НДК, пл. „България“ 1, ет. 2, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://culturebeatclub.com/",
+      "area": "НДК / широк център",
+      "music": "Hip-hop, 2000s R&B и pop според афиша",
+      "pin": "hidden",
+      "photo": "fallback",
+      "entranceHint": "НДК, ет. 2, откъм Hilton според програмата. Точното стълбище не е потвърдено."
+    }
+  },
+  {
+    "id": "4177ab8d-469e-5967-802f-902d37355dad",
+    "name": "Клуб Строежа",
+    "imageName": "",
+    "type": "event",
+    "description": "От български рап до вечери, в които всички знаят припева. Афишът сменя публиката.",
+    "latitude": 42.691763,
+    "longitude": 23.32532,
+    "address": "ул. „Георги С. Раковски“ 116, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://stroeja.com/en",
+      "area": "Център",
+      "music": "Българска алтернатива, ретро, rap/R&B, DJ",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "7c6b5a49-3817-46f5-a4b3-2c1d0e9f8a7b",
+    "name": "Carrusel Club",
+    "imageName": "",
+    "type": "club",
+    "description": "За компания с различни плейлисти, стига първо да е съгласна за конкретната вечер.",
+    "latitude": 42.692468,
+    "longitude": 23.326298,
+    "address": "ул. „Георги С. Раковски“ 108, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://carruselclub.com/",
+      "area": "Център",
+      "music": "Hip-hop, pop, dance, house по програма",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "bbd8e989-a511-58fa-add9-d1042823564e",
+    "name": "Малката Текила София",
+    "imageName": "",
+    "type": "club",
+    "description": "На стария адрес има нова сцена, където интимният лайв е по-важен от размера на залата.",
+    "latitude": 42.693119,
+    "longitude": 23.322518,
+    "address": "ул. „Ангел Кънчев“ 1, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://ra.co/events/2567082",
+      "area": "Център",
+      "music": "Хип-хоп, лайв и различни DJ формати",
+      "pin": "hidden",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "f557a8cf-c032-5be7-bc42-df182cae9f03",
+    "name": "Топлоцентрала · Бар-сцена",
+    "imageName": "",
+    "type": "bar",
+    "description": "Бивша топлоцентрала, в която вечерта може да започне с бийтбокс и да продължи с разговор на бара.",
+    "latitude": 42.67992,
+    "longitude": 23.3155,
+    "address": "ул. „Емил Берсински“ 5, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://toplocentrala.bg/contact",
+      "area": "Южен парк II / Триадица",
+      "music": "Бийтбокс, DJ, независими изкуства",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "432d0d97-fbcb-5446-aebd-809b00fbf876",
+    "name": "Low Key Records",
+    "imageName": "",
     "type": "other",
-    "description": "Rooftop формат с premium city view и коктейлно меню.",
-    "latitude": 42.6933,
-    "longitude": 23.3324,
-    "address": "бул. Цар Освободител 16, София",
-    "workingHours": "18:30-01:00"
+    "description": "Плочи и сесии за слушане, преди вечерта изобщо да стане клубна.",
+    "latitude": 42.699056,
+    "longitude": 23.327096,
+    "address": "ул. „Бачо Киро“ 10, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://ra.co/events/2595227",
+      "area": "Център",
+      "music": "Techno, electro, ambient, listening sessions",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "ee752a1b-f6b9-5d9c-8893-821b8c67af66",
+    "name": "The Steps",
+    "imageName": "",
+    "type": "bar",
+    "description": "Среща за коктейл, която може да завърши с прожекция или drag номер. Общността води програмата.",
+    "latitude": 42.6978494,
+    "longitude": 23.3170275,
+    "address": "ул. „Братя Миладинови“ 12, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "09:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "tue",
+            "opens": "09:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "wed",
+            "opens": "09:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "thu",
+            "opens": "09:00",
+            "closes": "00:00"
+          },
+          {
+            "day": "fri",
+            "opens": "09:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "sat",
+            "opens": "09:00",
+            "closes": "02:00"
+          }
+        ]
+      },
+      "sourceURL": "https://thesteps.bg/en/contact/",
+      "area": "Център",
+      "music": "Drag, cabaret, прожекции, бар и общностна програма",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://thesteps.bg/en/contact/"
+    }
+  },
+  {
+    "id": "32dcbd4b-fbf2-5fca-b31c-e4e03b536da5",
+    "name": "Club Asylum",
+    "imageName": "",
+    "type": "club",
+    "description": "Куиър клуб с различна публика и звук всяка вечер. Първо избери събитие, после виж условията на входа.",
+    "latitude": 42.694571,
+    "longitude": 23.321926,
+    "address": "ул. „Христо Белчев“ 1, в безистена, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://asylumsofia.com/bg/events/",
+      "area": "Център",
+      "music": "Queer club, goth, pop и други формати по вечер",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "6cc59add-6fc5-5b7e-9069-568561c1f11d",
+    "name": "Club Barcode",
+    "imageName": "",
+    "type": "club",
+    "description": "От разговор на канапето до попфолк на дансинга. Малък централен клуб с ясно куиър присъствие.",
+    "latitude": 42.69574,
+    "longitude": 23.31838,
+    "address": "ул. „Княз Борис I“ 95, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.gayout.com/europe/bulgaria/sofia/events/let-s-celebrate-nye-2026-12-31",
+      "area": "Център",
+      "music": "Попфолк, dance и drag по афиш",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "fc606ece-bccb-5b66-8bf5-868fa8c42b1c",
+    "name": "Клуб Паве",
+    "imageName": "",
+    "type": "event",
+    "description": "Под градската библиотека: една вечер синтезатори, друга вечер група на живо.",
+    "latitude": 42.6917327,
+    "longitude": 23.3239905,
+    "address": "пл. „Славейков“ 4, под Столична библиотека, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.clubpavesofia.com/en",
+      "area": "Център",
+      "music": "Live, alternative, електроника, swing",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "ffca17f8-6d6f-52ea-956e-eb1e436ea771",
+    "name": "Mixtape 5",
+    "imageName": "",
+    "type": "event",
+    "description": "Под НДК, където една и съща сцена може да е за пънк, тежки китари или танцова вечер.",
+    "latitude": 42.6831176,
+    "longitude": 23.3211175,
+    "address": "бул. „България“ 1, подлез „Галерия“ при НДК, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://mixtape5.com/",
+      "area": "НДК / широк център",
+      "music": "Пънк, рок, алтернатива, hip-hop и електроника по афиш",
+      "pin": "area",
+      "photo": "fallback",
+      "entranceHint": "Подлез „Галерия“ при НДК, откъм Моста на влюбените. Не е подлезът с фонтаните."
+    }
+  },
+  {
+    "id": "e640e6ca-c71d-5aa6-86fc-8b90f9dde520",
+    "name": "Sofia Live Club",
+    "imageName": "",
+    "type": "event",
+    "description": "Вечер за концерт, не за фон: от Остава до джаз и соул на сцената под НДК.",
+    "latitude": 42.68533,
+    "longitude": 23.31902,
+    "address": "пл. „България“ 1, подлез на НДК, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://sofialiveclub.com/",
+      "area": "НДК / широк център",
+      "music": "Jazz, soul, indie и българска сцена",
+      "pin": "area",
+      "photo": "fallback",
+      "entranceHint": "НДК, подлезът с фонтаните. Отличава се от подлез „Галерия“. Точното стълбище не е потвърдено."
+    }
+  },
+  {
+    "id": "a3b9032f-d5ac-5a69-ad19-2f4fd66e12a6",
+    "name": "Thin Red Line Bar",
+    "imageName": "",
+    "type": "event",
+    "description": "Плочи, тежки китари и клубни концерти в Зона Б-5. Алтернатива на маршрута само през центъра.",
+    "latitude": 42.6969452,
+    "longitude": 23.3052006,
+    "address": "ул. „Партений Нишавски“ 10, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.go-sofia.com/en/venues/tanka-cherrvena-linia",
+      "area": "Зона Б-5",
+      "music": "Алтернативен рок, metalcore, винил и лайв",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "b30ad393-8b33-5b34-afe4-3348eadc90c1",
+    "name": "Бар Безкрай",
+    "imageName": "",
+    "type": "club",
+    "description": "На Попа: студентска вечер, бас сет или концерт. Място за среща, която не е длъжна да приключи рано.",
+    "latitude": 42.6879601,
+    "longitude": 23.3283901,
+    "address": "бул. „Патриарх Евтимий“ 1, при кино „Одеон“, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://onhuddle.co/event/jivko-filip-students-day-8-dec-179575",
+      "area": "Център",
+      "music": "Hip-hop, bass, акустични вечери и куизове",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "498304e7-efd7-55af-a82a-2c2690dd3cae",
+    "name": "The Cocktail Bar",
+    "imageName": "",
+    "type": "bar",
+    "description": "Среща до градинката, която лесно се превръща в първата спирка на вечерта.",
+    "latitude": 42.692279,
+    "longitude": 23.322422,
+    "address": "ул. „Ангел Кънчев“ 9А, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon",
+            "opens": "19:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "tue",
+            "opens": "19:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "wed",
+            "opens": "19:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "thu",
+            "opens": "19:00",
+            "closes": "02:00"
+          },
+          {
+            "day": "fri",
+            "opens": "19:00",
+            "closes": "04:00"
+          },
+          {
+            "day": "sat",
+            "opens": "19:00",
+            "closes": "04:00"
+          }
+        ]
+      },
+      "sourceURL": "https://thecocktailbar.bg/",
+      "area": "Център",
+      "music": "Cocktail bar, DJ по програма",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://thecocktailbar.bg/frontpage/f-a-q/"
+    }
+  },
+  {
+    "id": "57a36fd5-bfca-57e4-9097-79eae57b8ccb",
+    "name": "V.Bar",
+    "imageName": "",
+    "type": "bar",
+    "description": "Градски бар, в който аперитивът на „Паренсов“ може да прерасне в дълга вечер.",
+    "latitude": 42.689932,
+    "longitude": 23.328579,
+    "address": "ул. „Ген. Паренсов“ 13, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://vbar.bg/",
+      "area": "Център",
+      "music": "Коктейли и social формат; музика по програма",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "e5fb5ba9-2fdc-512d-9b13-f960aff1f8e5",
+    "name": "MagicBar Sofia",
+    "imageName": "",
+    "type": "bar",
+    "description": "Коктейл бар, който за една вечер сменя светлините на малък театър и джаз салон.",
+    "latitude": 42.70091,
+    "longitude": 23.31311,
+    "address": "ул. „Отец Паисий“ 51, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://magicbar.bg/",
+      "area": "Западен център / край Зона Б-5",
+      "music": "Magic, stand-up, кабаре и джаз",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "8995d221-c48c-5d00-94e7-df76a06d1a86",
+    "name": "Elerium Social Club",
+    "imageName": "",
+    "type": "bar",
+    "description": "Клуб за срещи, които не се нуждаят от една и съща тема: шах, куиз, диско и коктейли.",
+    "latitude": 42.70055,
+    "longitude": 23.33216,
+    "address": "ул. „Дунав“ 25, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://table-x.com/venues/elerium-social-club",
+      "area": "Северен център",
+      "music": "Disco, куизове, шах и социални събития",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "879fb045-a037-57c9-ae25-1e4d856402b3",
+    "name": "Rooftop59",
+    "imageName": "",
+    "type": "bar",
+    "description": "От деветия етаж Хиподрума звучи ту като R&B, ту като диско, според това кой държи пулта.",
+    "latitude": 42.6813489,
+    "longitude": 23.290106,
+    "address": "бул. „Цар Борис III“ 59, ет. 9, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "conflicting",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://kitchen59.bg/rooftop-bar/",
+      "area": "Хиподрума",
+      "music": "R&B, disco/funk и house в серии по програма",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "f40246a9-7be3-5629-831b-6d515f559ec2",
+    "name": "Чистилището",
+    "imageName": "",
+    "type": "event",
+    "description": "Индустриална нощ в Орландовци. Идваш по събитие, не по предполагаемо работно време.",
+    "latitude": 42.7084363,
+    "longitude": 23.332861,
+    "address": "ул. „Индустриална“ 7, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "events",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://www.thepurgatory.net/kontakt",
+      "area": "Орландовци",
+      "music": "Електроника, DJ, големи продукции по афиш",
+      "pin": "area",
+      "photo": "fallback"
+    }
+  },
+  {
+    "id": "df9e5ca3-f696-52aa-83ac-2cacd3a39b16",
+    "name": "In The Mood Jazz Club",
+    "imageName": "",
+    "type": "event",
+    "description": "Джаз от първия ред и кино на втория етаж. Вечер около музиката, не музика като фон.",
+    "latitude": 42.6970014,
+    "longitude": 23.3141638,
+    "address": "ул. „Позитано“ 52, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "mon"
+          },
+          {
+            "day": "tue",
+            "opens": "18:00",
+            "closes": "01:00"
+          },
+          {
+            "day": "wed",
+            "opens": "18:00",
+            "closes": "01:00"
+          },
+          {
+            "day": "thu",
+            "opens": "18:00",
+            "closes": "01:00"
+          },
+          {
+            "day": "fri",
+            "opens": "18:00",
+            "closes": "01:00"
+          },
+          {
+            "day": "sat",
+            "opens": "18:00",
+            "closes": "01:00"
+          },
+          {
+            "day": "sun"
+          }
+        ]
+      },
+      "sourceURL": "https://inthemood.bg/",
+      "area": "Възраждане / западен център",
+      "music": "Jazz, акустични лайвове, прожекции",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://inthemood.bg/"
+    }
+  },
+  {
+    "id": "bb6f16c0-001f-5706-b3fc-9285fbc3b618",
+    "name": "Club Essence",
+    "imageName": "",
+    "type": "club",
+    "description": "Малък клуб с куиър история и ясно място за жени, които търсят своята вечер.",
+    "latitude": 42.69705,
+    "longitude": 23.31824,
+    "address": "бул. „Александър Стамболийски“ 29, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "weekly",
+        "timeZone": "Europe/Sofia",
+        "days": [
+          {
+            "day": "fri",
+            "opens": "22:30",
+            "closes": "04:00"
+          },
+          {
+            "day": "sat",
+            "opens": "22:30",
+            "closes": "04:00"
+          }
+        ]
+      },
+      "sourceURL": "https://www.findglocal.com/BG/Sofia/146820362087764/Club-Essence",
+      "area": "Център",
+      "music": "Queer club с лесбийски/sapphic фокус; жанр по вечер",
+      "pin": "area",
+      "photo": "fallback",
+      "scheduleSourceURL": "https://www.findglocal.com/BG/Sofia/146820362087764/Club-Essence"
+    }
+  },
+  {
+    "id": "ad474f94-f539-572c-a557-5dac61b1199b",
+    "name": "Sky Lounge Sofia",
+    "imageName": "",
+    "type": "bar",
+    "description": "По-спокойна точка за събиране в Студентски, когато компанията още не е решила накъде.",
+    "latitude": 42.65083,
+    "longitude": 23.34054,
+    "address": "ул. „Проф. Александър Фол“ 2, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://skylounge.bg/",
+      "area": "Студентски град",
+      "music": "Балкански партита по програма",
+      "pin": "area",
+      "photo": "fallback",
+      "entranceHint": "Потвърдена балканска програма; event lounge, не rooftop клуб. Часовете са по вторични източници."
+    }
+  },
+  {
+    "id": "da98af39-87e1-50f2-8dd4-62a114b58a21",
+    "name": "FOMO the club",
+    "imageName": "",
+    "type": "club",
+    "description": "Малък клубен избор до „Рила“ за вечери, в които попът и R&B не са в отделни стаи.",
+    "latitude": 42.695408,
+    "longitude": 23.323128,
+    "address": "ул. „Позитано“ 6, София",
+    "workingHours": "",
+    "editorial": {
+      "schedule": {
+        "status": "unknown",
+        "timeZone": "Europe/Sofia",
+        "days": []
+      },
+      "sourceURL": "https://bilet.bg/en/venues/fomo-the-club-507",
+      "area": "Център",
+      "music": "Pop, hip-hop, R&B по афиш",
+      "pin": "area",
+      "photo": "fallback",
+      "entranceHint": "Вход по „Позитано“ до главния вход на хотел „Рила“ според Fest Team. Пощенският адрес на хотела не е втори клуб."
+    }
   }
 ]

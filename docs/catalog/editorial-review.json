@@ -1,0 +1,4192 @@
+{
+  "checkedOn": "2026-12-12",
+  "catalogue": "NOCTO 1.0",
+  "records": [
+    {
+      "id": "40fb42f5-05c4-5111-bc87-3900eb5d9665",
+      "slug": "illuzion",
+      "name": "Illuzion",
+      "type": "club",
+      "description": "Голямата сцена на Студентски, където една вечер е попфолк, а следващата може да е 2BONA.",
+      "address": "ул. „Атанас Манчев“ 18, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Illusion"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.649331,
+        "longitude": 23.3443286,
+        "source": "https://www.tera-reserve.com/venues/illusion",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://coyotegroup.org/venues/illuzion-club/",
+        "area": "Студентски град",
+        "music": "Попфолк, балкански поп, отделни hip-hop участия",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Оператор: 23:00–05:00; TERA: 23:00–06:00. Не показваме точен час като консенсус.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2542",
+          "date": "2026-12-10",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-02",
+          "url": "https://www.tera-reserve.com/events/2430"
+        },
+        "audienceProxy": "Студентски контекст и актуални изпълнители",
+        "pricePosition": {
+          "value": "€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/illusion"
+        },
+        "exampleAdmission": {
+          "text": "13.12: свободен вход само за 2BONA https://www.tera-reserve.com/events/2585",
+          "source": "https://www.tera-reserve.com/events/2585",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2542": "публичен сигнал за дейност",
+        "https://coyotegroup.org/venues/illuzion-club/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/illusion": "географски ориентир; виж точността",
+        "https://www.instagram.com/club.illuzion/": "социален профил или hub",
+        "https://www.facebook.com/clubilluzion/": "социален профил или hub",
+        "https://www.tera-reserve.com/events/2585": "условия/вход за конкретно събитие",
+        "https://www.tera-reserve.com/events/2430": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "637b2483-ebf7-51f2-83aa-b05fd7b77090",
+      "slug": "masq-student",
+      "name": "Masquerade Student City",
+      "type": "club",
+      "description": "Клуб 33 има ново име, но сцената още събира големите балкански участия.",
+      "address": "ул. „Атанас Манчев“ 1, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Club 33",
+        "Masquerade"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6491194,
+        "longitude": 23.3449971,
+        "source": "https://www.tera-reserve.com/venues/club-33",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.tera-reserve.com/events/2563",
+        "area": "Студентски град",
+        "music": "Попфолк, балкански поп",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Отделен от Masquerade Center",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2563",
+          "date": "2026-12-11",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Участия на Азис и Диона; районен студентски контекст",
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/club-33"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2563": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/club-33": "географски ориентир; виж точността",
+        "https://www.instagram.com/masquerade.sofia/": "социален профил или hub",
+        "https://www.facebook.com/masquerade.sofia/photos": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "799d2f4a-e949-5d2d-be18-bbebd420a8d1",
+      "slug": "eleven",
+      "name": "Club Eleven",
+      "type": "club",
+      "description": "Съседен на големите студентски клубове, с програма, която води с изпълнителите, не с декора.",
+      "address": "ул. „Атанас Манчев“ 1А, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Planeta by Eleven"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6495242,
+        "longitude": 23.3435267,
+        "source": "https://www.tera-reserve.com/venues/club-eleven-sofia",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "23:00",
+              "closes": "06:00"
+            },
+            {
+              "day": "tue",
+              "opens": "23:00",
+              "closes": "06:00"
+            },
+            {
+              "day": "wed",
+              "opens": "23:00",
+              "closes": "06:00"
+            },
+            {
+              "day": "thu",
+              "opens": "23:00",
+              "closes": "06:00"
+            },
+            {
+              "day": "fri",
+              "opens": "23:00",
+              "closes": "06:00"
+            },
+            {
+              "day": "sat",
+              "opens": "23:00",
+              "closes": "06:00"
+            },
+            {
+              "day": "sun",
+              "opens": "23:00",
+              "closes": "06:00"
+            }
+          ]
+        },
+        "sourceURL": "https://elevensofia.com/",
+        "area": "Студентски град",
+        "music": "Попфолк, балкански поп",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://elevensofia.com/",
+        "entranceHint": "Операторът посочва №1А, отделно от Club 33 на №1."
+      },
+      "notes": "Операторът посочва №1А, отделно от Club 33 на №1.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2577",
+          "date": "2026-12-11",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Студентски район; актуална програма",
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/club-eleven-sofia"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2577": "публичен сигнал за дейност",
+        "https://elevensofia.com/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/club-eleven-sofia": "географски ориентир; виж точността",
+        "https://www.instagram.com/eleven_club_sofia/": "социален профил или hub",
+        "https://kude.bg/obekti/eleven-club-sofia/": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "00ca334d-77a9-5e18-bf35-c8bcbfd0cfab",
+      "slug": "conte",
+      "name": "Club Conte",
+      "type": "club",
+      "description": "За компания, която иска да започне на маса и да остане за балканския сет.",
+      "address": "ул. „Йордан Йосифов“ 4, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.65385,
+        "longitude": 23.34469,
+        "source": "https://digitalmenu.gesto.bg/bg/about/conte",
+        "precision": "точка в Навигирай на операторското меню; не геодезична проверка"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://digitalmenu.gesto.bg/bg/about/conte",
+        "area": "Студентски град",
+        "music": "Балкански commercial, DJ",
+        "pin": "venue",
+        "photo": "fallback",
+        "entranceHint": "Номер 4 според дигиталното меню и афиша; №8А е GIO Restoclub."
+      },
+      "notes": "Номер 4 според дигиталното меню и афиша; №8А е GIO Restoclub.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2544",
+          "date": "2026-12-11",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-08",
+          "url": "https://www.tera-reserve.com/events/2284"
+        },
+        "audienceProxy": "Студентски район; няма данни за възрастовия състав",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2544": "публичен сигнал за дейност",
+        "https://digitalmenu.gesto.bg/bg/about/conte": "географски ориентир; виж точността",
+        "https://www.tera-reserve.com/venues/club-conte": "контекст/каталог/програма",
+        "https://www.facebook.com/clubconte": "подкрепящ източник / бележка",
+        "https://www.tera-reserve.com/sofia/nightlife": "проверка при повторния одит",
+        "https://www.tera-reserve.com/events/2284": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "ce1efef3-c469-5f8e-b02a-c11285ff69b6",
+      "slug": "mazzo",
+      "name": "Mazzo Club & Restaurant",
+      "type": "club",
+      "description": "Край Зимния дворец вечерята и клубната програма са две части на едно излизане.",
+      "address": "Зимен дворец на спорта, ул. „Акад. Борис Стефанов“, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6442631,
+        "longitude": 23.3427892,
+        "source": "https://www.tera-reserve.com/events/2517",
+        "precision": "точка в линка на конкретно събитие"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.mazzo.bg/",
+        "area": "Студентски град",
+        "music": "Попфолк, балкански DJ вечери",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2517",
+          "date": "2026-12-10",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Студентска седмица и концертна програма",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2517": "географски ориентир; виж точността",
+        "https://www.mazzo.bg/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/mazzo-club-restaurant": "контекст/каталог/програма"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "a53b8c50-c343-54ac-aba7-b921965c367a",
+      "slug": "house-illuzion",
+      "name": "House of Illuzion",
+      "type": "club",
+      "description": "Централният адрес на Illuzion е отделна сцена; името не е упътване към Студентски град.",
+      "address": "пл. „Народно събрание“ 10, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6936769,
+        "longitude": 23.331592,
+        "source": "https://www.tera-reserve.com/venues/house-of-illuzion",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.tera-reserve.com/events/2344",
+        "area": "Център",
+        "music": "Попфолк, балкански поп",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Програмни изключения извън публикувания седмичен график",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2344",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/house-of-illuzion"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2344": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/house-of-illuzion": "географски ориентир; виж точността",
+        "https://www.instagram.com/houseofilluzion/": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "ab4dc2bc-a65e-5d1b-80ec-c4cdb2b3c285",
+      "slug": "masq-center",
+      "name": "Masquerade Center",
+      "type": "club",
+      "description": "Централната Masquerade е избор за късна балканска програма без преход до Студентски град.",
+      "address": "ул. „Цар Калоян“ 3, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Aureum"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6953194,
+        "longitude": 23.3222189,
+        "source": "https://www.tera-reserve.com/venues/aureum",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.tera-reserve.com/en/events/2320",
+        "area": "Център",
+        "music": "Попфолк, балкански поп",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Бъдещ афиш, не доказателство за проведено събитие; профилът съдържа и Dec 18 програма",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/en/events/2320",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/aureum"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/en/events/2320": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/aureum": "географски ориентир; виж точността"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "26a05641-bf39-5f18-9fe8-cec9698b0635",
+      "slug": "megami",
+      "name": "Megami Club",
+      "type": "club",
+      "description": "Голям формат за групово излизане, когато афишът е причината да си там.",
+      "address": "бул. „Джеймс Баучер“ 100, хотел Marinela, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6722315,
+        "longitude": 23.3176335,
+        "source": "https://www.tera-reserve.com/venues/megami-club",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://hotel-marinela.com/bg/dining/megami-club/",
+        "area": "Лозенец",
+        "music": "Попфолк, балкански commercial",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2597",
+          "date": "2026-12-17",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-08",
+          "url": "https://www.tera-reserve.com/events/2055"
+        },
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/megami-club"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2597": "публичен сигнал за дейност",
+        "https://hotel-marinela.com/bg/dining/megami-club/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/megami-club": "географски ориентир; виж точността",
+        "https://www.instagram.com/megamiclub/": "социален профил или hub",
+        "https://www.facebook.com/photo.php?fbid=1514817790675492&set=pb.100064418572790.-2207520000&type=3": "социален профил или hub",
+        "https://www.tera-reserve.com/events/2055": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "fe00a208-e760-55b6-a8ac-477a22426d3b",
+      "slug": "biad",
+      "name": "BIAD Premium Club",
+      "type": "club",
+      "description": "Градски клубен адрес с балканска програма, за който проверката на конкретната вечер си струва.",
+      "address": "ул. „Ген. Йосиф В. Гурко“ 16, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6927399,
+        "longitude": 23.3263109,
+        "source": "https://www.tera-reserve.com/venues/biad-premium-club",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.tera-reserve.com/events/2578",
+        "area": "Център",
+        "music": "Попфолк, балкански commercial",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2578",
+          "date": "2026-12-11",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/biad-premium-club"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2578": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/biad-premium-club": "географски ориентир; виж точността",
+        "https://www.facebook.com/clubbiad/": "подкрепящ източник / бележка",
+        "https://www.instagram.com/club_biad/": "социален профил или hub",
+        "https://www.facebook.com/clubbiad/photos": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "4a09b3b4-4f1c-55ba-93db-7925449ddbd6",
+      "slug": "cestlavie",
+      "name": "C’est La Vie",
+      "type": "club",
+      "description": "Причина да излезеш от центъра за конкретен балкански афиш, не просто за пореден клуб.",
+      "address": "бул. „Черни връх“ 226, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6383355,
+        "longitude": 23.3110039,
+        "source": "https://www.tera-reserve.com/events/2520",
+        "precision": "билетна карта, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://cestlavieclub.bg/en/",
+        "area": "Драгалевци",
+        "music": "Попфолк, комерсиални участия",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2520",
+          "date": "2026-12-14",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-08",
+          "url": "https://www.tera-reserve.com/events/2388"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2520": "географски ориентир; виж точността",
+        "https://cestlavieclub.bg/en/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/c-est-la-vie-club": "контекст/каталог/програма",
+        "https://www.tera-reserve.com/events/2388": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "bb27ff3a-8343-58b5-9bc4-8169b1ec64d8",
+      "slug": "aura",
+      "name": "AURA by Bamboo RestoClub",
+      "type": "club",
+      "description": "Ресторантът и клубът делят адрес, но афишът определя коя вечер има смисъл да го избереш.",
+      "address": "бул. „България“ 1, НДК–Пилоните, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6849006,
+        "longitude": 23.3189771,
+        "source": "https://www.tera-reserve.com/events/2556",
+        "precision": "билетна карта; вход към Пилоните за проверка"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "10:00",
+              "closes": "03:00"
+            },
+            {
+              "day": "tue",
+              "opens": "10:00",
+              "closes": "03:00"
+            },
+            {
+              "day": "wed",
+              "opens": "10:00",
+              "closes": "03:00"
+            },
+            {
+              "day": "thu",
+              "opens": "10:00",
+              "closes": "03:00"
+            },
+            {
+              "day": "fri",
+              "opens": "10:00",
+              "closes": "03:00"
+            },
+            {
+              "day": "sat",
+              "opens": "10:00",
+              "closes": "03:00"
+            },
+            {
+              "day": "sun",
+              "opens": "10:00",
+              "closes": "03:00"
+            }
+          ]
+        },
+        "sourceURL": "https://bambooclubs.bg/aura/",
+        "area": "НДК / широк център",
+        "music": "Попфолк, commercial, програма по вечери",
+        "pin": "hidden",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://bambooclubs.bg/aura/"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2556",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-11",
+          "url": "https://www.tera-reserve.com/events/2548"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2556": "географски ориентир; виж точността",
+        "https://bambooclubs.bg/aura/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/aura-by-bamboo": "контекст/каталог/програма",
+        "https://www.instagram.com/aura.by.bamboo/": "социален профил или hub",
+        "https://www.facebook.com/aura.by.bamboo": "социален профил или hub",
+        "https://www.tera-reserve.com/events/2548": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "f8a2a711-119b-5d5d-9e8b-f80e746b0f9f",
+      "slug": "joy",
+      "name": "Joy Station",
+      "type": "event",
+      "description": "Студентски град извън клубния шаблон: избираш артист и отиваш за сцената.",
+      "address": "ул. „Акад. Стефан Младенов“ 3, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.65439,
+        "longitude": 23.34743,
+        "source": "https://bulgaria.worldplaces.me/places-in-sofia/45605839-joy-station.html",
+        "precision": "директория; вход за проверка"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "12:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "tue",
+              "opens": "12:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "wed",
+              "opens": "12:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "thu",
+              "opens": "12:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "fri",
+              "opens": "12:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "sat",
+              "opens": "10:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "sun",
+              "opens": "10:00",
+              "closes": "00:00"
+            }
+          ]
+        },
+        "sourceURL": "https://www.joystation.bg/",
+        "area": "Студентски град",
+        "music": "Концерти, жанр по афиш",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://www.joystation.bg/"
+      },
+      "notes": "Часове на комплекса, не начало на концерт",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.joystation.bg/",
+          "date": "2026-12-22",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-06",
+          "url": "https://www.joystation.bg/en/events/one-day-fest-s-osem-grupi-i-rozhdenik-tazi-zima-v-sofia/"
+        },
+        "audienceProxy": "Студентски район; концертна публика",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.joystation.bg/": "връзка в приложението",
+        "https://www.joystation.bg/contacts/": "контекст/каталог/програма",
+        "https://bulgaria.worldplaces.me/places-in-sofia/45605839-joy-station.html": "географски ориентир; виж точността",
+        "https://www.joystation.bg/en/events/one-day-fest-s-osem-grupi-i-rozhdenik-tazi-zima-v-sofia/": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "19f8b337-e68d-5914-adfd-7909941357a2",
+      "slug": "story",
+      "name": "Story Bar & Dinner",
+      "type": "lounge",
+      "description": "Срещата преди клуба има собствено място, без да се налага всички да продължат нанякъде.",
+      "address": "ул. „8-ми декември“ 22, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.65197,
+        "longitude": 23.34384,
+        "source": "https://mapcarta.com/38962822",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "tue",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "wed",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "thu",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "fri",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sat",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sun",
+              "opens": "10:00",
+              "closes": "02:00"
+            }
+          ]
+        },
+        "sourceURL": "https://www.storybardinner.com/",
+        "area": "Студентски град",
+        "music": "Партита по програма; без постоянен жанр",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://www.storybardinner.com/"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/bg/events/6be4d739-2d19-46f1-95ca-294f41fc7a32/studentsko-parti-story-bar-dinner",
+          "date": "2026-12-08",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Датирано студентско парти",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://table-x.com/bg/events/6be4d739-2d19-46f1-95ca-294f41fc7a32/studentsko-parti-story-bar-dinner": "публичен сигнал за дейност",
+        "https://www.storybardinner.com/": "връзка в приложението",
+        "https://mapcarta.com/38962822": "географски ориентир; виж точността",
+        "https://www.instagram.com/storybaranddinner": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "a8e1f9e4-3c2a-4f3e-9b7d-123456789abc",
+      "slug": "bedroom",
+      "name": "Bedroom Club",
+      "type": "club",
+      "description": "Запази името, смени адреса: новият Bedroom е клуб за вечер, избрана по DJ афиша.",
+      "address": "ул. „Иван Вазов“ 12, София",
+      "state": "selected",
+      "identityPolicy": "reuse_verified_legacy",
+      "aliases": [
+        "Bedroom Premium"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6927773,
+        "longitude": 23.3278586,
+        "source": "https://www.tera-reserve.com/venues/bedroom-club",
+        "precision": "общ адрес на няколко пространства; вход за проверка"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://coyotegroup.org/venues/bedroom-club/",
+        "area": "Център",
+        "music": "House и електронна музика по програма",
+        "pin": "hidden",
+        "photo": "fallback",
+        "entranceHint": "На общ адрес с The 1 и Tell Me. Преместването е потвърдено; входът и етажът не са удостоверени."
+      },
+      "notes": "На общ адрес с The 1 и Tell Me. Преместването е потвърдено; входът и етажът не са удостоверени.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://coyotegroup.org/events/bedroom-club-12-12-2026/",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-04",
+          "url": "https://coyotegroup.org/bg/events/bedroom-club-04-12-2026/"
+        },
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/bedroom-club"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://coyotegroup.org/events/bedroom-club-12-12-2026/": "публичен сигнал за дейност",
+        "https://coyotegroup.org/venues/bedroom-club/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/bedroom-club": "географски ориентир; виж точността",
+        "https://www.facebook.com/coyoteglobal": "социален профил или hub",
+        "https://instagram.com/": "социален профил или hub",
+        "https://www.facebook.com/bedroomclub/": "социален профил или hub",
+        "https://www.instagram.com/bedroomclubsofia/": "социален профил или hub",
+        "https://coyotegroup.org/bedroom-club-opens-its-20th-anniversary-season/": "проверка при повторния одит",
+        "https://coyotegroup.org/bg/venues/the-1-exclusive/": "проверка при повторния одит",
+        "https://coyotegroup.org/bg/events/bedroom-club-04-12-2026/": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "82639d45-aad6-5d2c-afe0-37716c207c57",
+      "slug": "clwd",
+      "name": "CLWD",
+      "type": "club",
+      "description": "Същият клубен адрес има ново име и собствен календар; отиваш за сет, не за стария етикет.",
+      "address": "ул. „Шипка“ 6, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new_pending_identity_review",
+      "aliases": [
+        "бивш EXE Club"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6940126,
+        "longitude": 23.3363717,
+        "source": "https://www.tera-reserve.com/venues/clwd",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "thu",
+              "opens": "22:30",
+              "closes": "06:00"
+            },
+            {
+              "day": "fri",
+              "opens": "22:30",
+              "closes": "06:00"
+            },
+            {
+              "day": "sat",
+              "opens": "23:00",
+              "closes": "06:00"
+            }
+          ]
+        },
+        "sourceURL": "https://www.clwd-space.com/contact",
+        "area": "Център",
+        "music": "House, techno, електронна музика по програмата",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://www.clwd-space.com/contact",
+        "entranceHint": "Адресът е „Шипка“ 6. Пинът е за обекта, не за вход на тротоара."
+      },
+      "notes": "Адресът е „Шипка“ 6. Пинът е за обекта, не за вход на тротоара.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.clwd-space.com/",
+          "date": "2026-12-25",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-05",
+          "url": "https://www.clwd-space.com/calendar"
+        },
+        "audienceProxy": "Последователна жанрова програма; няма данни за възрастта или посещаемостта",
+        "pricePosition": {
+          "value": "€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/clwd"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.clwd-space.com/": "публичен сигнал за дейност",
+        "https://www.clwd-space.com/contact": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/clwd": "географски ориентир; виж точността",
+        "https://www.instagram.com/clwd_space/": "подкрепящ източник / бележка",
+        "https://stream.eilo.org/event/berlin-calling": "проверка при повторния одит",
+        "https://www.clwd-space.com/calendar": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "0a1b2c3d-4e5f-4678-9abc-def012345678",
+      "slug": "yalta",
+      "name": "Yalta Club",
+      "type": "club",
+      "description": "Когато изборът ти за вечерта започва от името на DJ, не от адреса.",
+      "address": "бул. „Цар Освободител“ 20, София",
+      "state": "selected",
+      "identityPolicy": "reuse_verified_legacy",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.693468,
+        "longitude": 23.334146,
+        "source": "https://visitsofia.bg/en/cityinfrastructure/what-to-do/discotheques/yalta",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://ra.co/events/2591504",
+        "area": "Център",
+        "music": "House, tech house, techno",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Пин на общинския туристически портал; редовен график не е потвърден",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2591504",
+          "date": "2026-12-11",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-11",
+          "url": "https://site.fourvenues.com/en/yalta-club/events/YL1G"
+        },
+        "audienceProxy": "Последователна жанрова програма; няма данни за възрастта или посещаемостта",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2591504": "връзка в приложението",
+        "https://visitsofia.bg/en/cityinfrastructure/what-to-do/discotheques/yalta": "географски ориентир; виж точността",
+        "https://site.fourvenues.com/en/yalta-club/events/YL1G": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "d5e28882-0c86-57a8-825a-f1f6a4c5b56b",
+      "slug": "kupe",
+      "name": "КУПЕ",
+      "type": "club",
+      "description": "Подлез, който сменя жанра по-бързо от декора: от hard rave до darkwave.",
+      "address": "ул. „Славянска“ 8, подлез при „6 септември“, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "KUPE"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.693033,
+        "longitude": 23.328751,
+        "source": "https://www.kude.bg/obekti/kupe/",
+        "precision": "директория, пин за подлеза"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://linktr.ee/kupe.sofia",
+        "area": "Център",
+        "music": "Hard techno, breakbeat, darkwave по афиш",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "програмно",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2563114",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-11-21",
+          "url": "https://ra.co/events/2566727"
+        },
+        "audienceProxy": "Последователна жанрова програма; няма данни за възрастта или посещаемостта",
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "€15 старт за DESTRUKTOR (не постоянна такса)",
+          "source": "https://ra.co/events/2563114",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2563114": "условия/вход за конкретно събитие",
+        "https://linktr.ee/kupe.sofia": "връзка в приложението",
+        "https://bilet.bg/bg/venues/kupe-622": "контекст/каталог/програма",
+        "https://www.kude.bg/obekti/kupe/": "географски ориентир; виж точността",
+        "https://www.instagram.com/kupe.sofia/": "подкрепящ източник / бележка",
+        "https://ra.co/events/2566727": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "a1cef3f6-1233-54e4-8094-c30786c02417",
+      "slug": "backstage",
+      "name": "Backstage Sofia",
+      "type": "club",
+      "description": "Малък дансинг за хора, които предпочитат цял винилов сет пред поредния хит.",
+      "address": "бул. „Драган Цанков“ 8, вход откъм ул. „Добри Войников“ 1, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Backstage 02"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.683855,
+        "longitude": 23.33421,
+        "source": "https://www.visitsofia.bg/en/cityinfrastructure/what-to-do/bars-and-music-clubs/swingin-hall",
+        "precision": "общ комплекс; не е входът на Backstage"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://ra.co/events/2585602",
+        "area": "Лозенец",
+        "music": "Vinyl house, minimal, местни електронни лейбъли",
+        "pin": "hidden",
+        "photo": "fallback",
+        "entranceHint": "Комплексът е на „Драган Цанков“ 8. Има вторична следа за подход откъм „Добри Войников“ 1; пинът на Swingin’ Hall не е собствен вход."
+      },
+      "notes": "Комплексът е на „Драган Цанков“ 8. Има вторична следа за подход откъм „Добри Войников“ 1; пинът на Swingin’ Hall не е собствен вход.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2585602",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-11-07",
+          "url": "https://ra.co/events/2570578"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "€15/20/25 само дадената вечер",
+          "source": "https://ra.co/events/2585602",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2585602": "връзка в приложението",
+        "https://sceneid.net/bulgaria/clubs/backstage-sofia": "проверка при повторния одит",
+        "https://www.visitsofia.bg/en/cityinfrastructure/what-to-do/bars-and-music-clubs/swingin-hall": "географски ориентир; виж точността",
+        "https://www.instagram.com/backstage_02/": "подкрепящ източник / бележка",
+        "https://ra.co/events/2570578": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "680dd626-4b39-5095-864f-baa7218a3edc",
+      "slug": "mesmeric",
+      "name": "Club Mesmeric",
+      "type": "club",
+      "description": "Място за бавен вход в дълъг сет, когато нощта няма нужда от бърз припев.",
+      "address": "ул. „Фритьоф Нансен“ 25, подлез, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.686238,
+        "longitude": 23.321397,
+        "source": "https://www.kude.bg/obekti/klub-mesmerik/",
+        "precision": "директория, пин за подлеза"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://ra.co/events/2604425",
+        "area": "Център",
+        "music": "Minimal, ambient, techno",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2604425",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-11-27",
+          "url": "https://ra.co/events/2579028"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2604425": "връзка в приложението",
+        "https://ra.co/events/2533261": "контекст/каталог/програма",
+        "https://www.kude.bg/obekti/klub-mesmerik/": "географски ориентир; виж точността",
+        "https://ra.co/events/2579028": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "6f5de168-b50c-54ef-acdb-051c9b80c8c9",
+      "slug": "nutone",
+      "name": "NUTONE",
+      "type": "club",
+      "description": "Стадионът над теб, компактен techno дансинг под него. Проверяваш сектора, преди да тръгнеш.",
+      "address": "Национален стадион „Васил Левски“, сектор V, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.686912,
+        "longitude": 23.336196,
+        "source": "https://www.kude.bg/obekti/nutone/",
+        "precision": "приблизителен; сектор V"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://ra.co/events/2589379",
+        "area": "Борисова градина",
+        "music": "Underground techno",
+        "pin": "hidden",
+        "photo": "fallback",
+        "entranceHint": "Стадион „Васил Левски“, сектор V; следвай указанията на организатора за събитието."
+      },
+      "notes": "Стадион „Васил Левски“, сектор V; следвай указанията на организатора за събитието.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2589379",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-11-14",
+          "url": "https://ra.co/events/2574444"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "€8 старт за ROBOLOCO по билетна програма",
+          "source": "https://epaygo.bg/3037557802",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2589379": "връзка в приложението",
+        "https://sofia.tuka.events/en/venues/d774146c-1f2b-4e06-b3d9-f4a5dd468379": "контекст/каталог/програма",
+        "https://www.kude.bg/obekti/nutone/": "географски ориентир; виж точността",
+        "https://epaygo.bg/3037557802": "условия/вход за конкретно събитие",
+        "https://ra.co/events/2574444": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "c1d2e3f4-a5b6-4789-90ab-cdef12345678",
+      "slug": "tellme",
+      "name": "Tell Me",
+      "type": "bar",
+      "description": "Коктейлът е начало; малкият дансинг е причината да не си тръгнеш след него.",
+      "address": "ул. „Иван Вазов“ 12, София",
+      "state": "selected",
+      "identityPolicy": "reuse_verified_legacy",
+      "aliases": [
+        "Tell Me Bar"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.692739,
+        "longitude": 23.327891,
+        "source": "https://kude.bg/obekti/tell-me-bar/",
+        "precision": "директория, пин; отделен вход не е проверен"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://ra.co/events/2604269",
+        "area": "Център",
+        "music": "Експериментална електроника, DJ, малък дансинг",
+        "pin": "hidden",
+        "photo": "fallback",
+        "entranceHint": "Общ адрес с Bedroom: „Иван Вазов“ 12. Отделна програма; точният вход остава за проверка."
+      },
+      "notes": "Общ адрес с Bedroom: „Иван Вазов“ 12. Отделна програма; точният вход остава за проверка.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2604269",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-11-28",
+          "url": "https://ra.co/events/2589056"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2604269": "връзка в приложението",
+        "https://vijmag.bg/en/article/dance-magnets-floorboards": "контекст/каталог/програма",
+        "https://kude.bg/obekti/tell-me-bar/": "географски ориентир; виж точността",
+        "https://www.instagram.com/follow.the.rabbits/": "подкрепящ източник / бележка",
+        "https://visitsofia.bg/en/cityinfrastructure/what-to-do/discotheques/my-mojito": "проверка при повторния одит",
+        "https://www.clubber.agency/en/venues/tell-me/": "проверка при повторния одит",
+        "https://ra.co/events/2589056": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "19f2a3b4-c5d6-47e8-91a2-b3c4d5e6f708",
+      "slug": "bar-friday",
+      "name": "Бар Петък",
+      "type": "bar",
+      "description": "Вечерта може да започне с куиз и да завърши на дансинга.",
+      "address": "ул. „Ген. Йосиф В. Гурко“ 21, София",
+      "state": "selected",
+      "identityPolicy": "reuse_verified_legacy",
+      "aliases": [
+        "Bar Friday"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6926229,
+        "longitude": 23.3276801,
+        "source": "https://barfriday.bg/",
+        "precision": "точка в линка на заведението, не център на карта"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://barfriday.bg/",
+        "area": "Център",
+        "music": "Hip-hop, funk, DJ, лайв и куизове",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Пин от линка на официалния сайт; отделни събития започват по-рано от каталожните часове",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://bilet.bg/en/venues/bar-friday-563",
+          "date": "2026-12-19",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-09",
+          "url": "https://barfriday.bg/events/hottest-wednesday-w-liya-%D0%B1%D0%B0%D1%80-%D0%BF%D0%B5%D1%82%D1%8A%D0%BA-09-12-2026/"
+        },
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/bar-friday"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://bilet.bg/en/venues/bar-friday-563": "публичен сигнал за дейност",
+        "https://barfriday.bg/": "географски ориентир; виж точността",
+        "https://www.tera-reserve.com/venues/bar-friday": "ценово позициониране, не точна цена",
+        "https://www.facebook.com/barfridaybg/": "социален профил или hub",
+        "https://www.instagram.com/barpetak/": "социален профил или hub",
+        "https://barfriday.bg/events/hottest-wednesday-w-liya-%D0%B1%D0%B0%D1%80-%D0%BF%D0%B5%D1%82%D1%8A%D0%BA-09-12-2026/": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "1234abcd-5678-4ef0-9abc-def123456789",
+      "slug": "sense",
+      "name": "Sense Rooftop Bar",
+      "type": "bar",
+      "description": "София се подрежда в кадър около кубетата, докато вечерта още тепърва започва.",
+      "address": "бул. „Цар Освободител“ 16, покривен етаж, София",
+      "state": "selected",
+      "identityPolicy": "reuse_verified_legacy",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6942441,
+        "longitude": 23.331403,
+        "source": "https://www.visitsofia.bg/bg/?Itemid=351&lang=&layer=10000&obektid=2465&option=com_cityinfrastructure&view=objectdetails",
+        "precision": "сграда на хотела"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "10:00",
+              "closes": "01:00"
+            },
+            {
+              "day": "tue",
+              "opens": "10:00",
+              "closes": "01:00"
+            },
+            {
+              "day": "wed",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "thu",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "fri",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sat",
+              "opens": "10:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sun",
+              "opens": "10:00",
+              "closes": "01:00"
+            }
+          ]
+        },
+        "sourceURL": "https://sensehotel.com/en/rooftop-bar.html",
+        "area": "Център",
+        "music": "Rooftop коктейли; не е утвърден постоянен жанр",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://sensehotel.com/en/rooftop-bar.html"
+      },
+      "notes": "Премиум по позициониране; smart casual след 18:00; официална страница, не събитие",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://sensehotel.com/en/rooftop-bar.html",
+          "date": null,
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "премиум по позициониране; не средна сметка",
+          "source": "https://sensehotel.com/en/rooftop-bar.html"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://sensehotel.com/en/rooftop-bar.html": "връзка в приложението",
+        "https://cocktailjourney.bg/locations/": "контекст/каталог/програма",
+        "https://www.visitsofia.bg/bg/?Itemid=351&lang=&layer=10000&obektid=2465&option=com_cityinfrastructure&view=objectdetails": "географски ориентир; виж точността"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "1721851f-4f77-52ed-8f64-8d16f46e4c56",
+      "slug": "ozone",
+      "name": "Ozone Skybar & Lounge",
+      "type": "bar",
+      "description": "Панорама, която в петък и събота минава от коктейли към клубен хаус.",
+      "address": "бул. „Витоша“ 89Б, ет. 29, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6823989,
+        "longitude": 23.3147446,
+        "source": "https://www.visitsofia.bg/en/cityinfrastructure/where-to-stay/hotels/grand-hotel-millennium-sofia",
+        "precision": "сграда на хотела, не вход/асансьор"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "18:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "tue",
+              "opens": "18:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "wed",
+              "opens": "18:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "thu",
+              "opens": "18:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "fri",
+              "opens": "11:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sat",
+              "opens": "11:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sun",
+              "opens": "11:00",
+              "closes": "02:00"
+            }
+          ]
+        },
+        "sourceURL": "https://grandhotelmillenniumsofia.bg/restaurants-and-bars/ozone-sky-bar-lounge-sofia/",
+        "area": "НДК / широк център",
+        "music": "Коктейли, house DJ петък/събота",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://grandhotelmillenniumsofia.bg/restaurants-and-bars/ozone-sky-bar-lounge-sofia/"
+      },
+      "notes": "Съгласувани български и английски операторски часове. Празничната програма не е редовен график.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://grandhotelmillenniumsofia.bg/bg/offer/hacienda-attitude-nova-godina-v-ozone/",
+          "date": "2026-12-31",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "премиум по позициониране; не средна сметка",
+          "source": "https://grandhotelmillenniumsofia.bg/restaurants-and-bars/ozone-sky-bar-lounge-sofia/"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://grandhotelmillenniumsofia.bg/bg/offer/hacienda-attitude-nova-godina-v-ozone/": "публичен сигнал за дейност",
+        "https://grandhotelmillenniumsofia.bg/restaurants-and-bars/ozone-sky-bar-lounge-sofia/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/ozone-skybar-lounge": "контекст/каталог/програма",
+        "https://www.visitsofia.bg/en/cityinfrastructure/where-to-stay/hotels/grand-hotel-millennium-sofia": "географски ориентир; виж точността",
+        "https://www.facebook.com/ozoneskybar": "социален профил или hub",
+        "https://www.instagram.com/ozone.skybar/": "социален профил или hub",
+        "https://www.facebook.com/ozoneskybar/events": "социален профил или hub",
+        "https://www.facebook.com/grandhotelmillenniumsofia/": "социален профил или hub",
+        "https://www.instagram.com/grandhotelmillenniumsofia/": "социален профил или hub",
+        "https://grandhotelmillenniumsofia.bg/bg/restoranti-i-barove/ozone-sky-bar-lounge-sofia-bg/": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "aef35b40-f710-5df9-994d-b9b58cb662a6",
+      "slug": "soda",
+      "name": "SODA",
+      "type": "bar",
+      "description": "Под Моста на влюбените неделният коктейл си има собствен дансинг.",
+      "address": "бул. „България“ 2, под Моста на влюбените, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.68334,
+        "longitude": 23.31985,
+        "source": "https://kude.bg/obekti/soda/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://bilet.bg/en/events/soda-sundays-x-silver-ivanov-9375",
+        "area": "НДК / широк център",
+        "music": "House и електронни DJ",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://bilet.bg/en/events/soda-sundays-x-silver-ivanov-9375",
+          "date": "2026-12-13",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-06",
+          "url": "https://bilet.bg/en/events/soda-sundays-x-silver-ivanov-9375"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://bilet.bg/en/events/soda-sundays-x-silver-ivanov-9375": "връзка в приложението",
+        "https://www.go-sofia.com/Events/Details/6631": "контекст/каталог/програма",
+        "https://kude.bg/obekti/soda/": "географски ориентир; виж точността",
+        "https://www.instagram.com/barsodasofia/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "20b543f0-59c1-5d8f-80ed-3c727bb85849",
+      "slug": "3oz",
+      "name": "3 oz. Bar",
+      "type": "bar",
+      "description": "Описваш какво ти се пие, вместо да търсиш готов отговор в менюто.",
+      "address": "бул. „Васил Левски“ 3, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6862393,
+        "longitude": 23.3220622,
+        "source": "https://www.tera-reserve.com/venues/3-oz-cocktail-bar-sofia",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://3ozbar.com/contact-us/",
+        "area": "Център",
+        "music": "Коктейли по вкус; funk, hip-hop и jazz като фон",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Официално 18:00–02:00 без посочени дни",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://liquidmarket.bg/events/liquid-market-sofia-2026/",
+          "date": "2026",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/3-oz-cocktail-bar-sofia"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://liquidmarket.bg/events/liquid-market-sofia-2026/": "публичен сигнал за дейност",
+        "https://3ozbar.com/contact-us/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/3-oz-cocktail-bar-sofia": "географски ориентир; виж точността",
+        "https://www.instagram.com/3ozbarsofia/": "подкрепящ източник / бележка",
+        "https://www.facebook.com/3ozbar": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "90c7f4e0-1283-5715-a2af-90c1e5e1126e",
+      "slug": "sputnik",
+      "name": "Sputnik Cocktail Bar",
+      "type": "bar",
+      "description": "Балкански вкусове във футуристична орбита на крачка от парка.",
+      "address": "бул. „Янко Сакъзов“ 17, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Спутник"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.69829,
+        "longitude": 23.3422,
+        "source": "https://travelguide195.com/en/bulgaria/sofia/cocktail-bars/sputnik-cocktail-bar/",
+        "precision": "два съгласни каталожни пина"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://sputnikcocktailbar.com/en/contact-us/",
+        "area": "Оборище",
+        "music": "Коктейли, музикален жанр непотвърден",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://cocktailjourney.bg/locations/",
+          "date": "2026",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://cocktailjourney.bg/locations/": "публичен сигнал за дейност",
+        "https://sputnikcocktailbar.com/en/contact-us/": "връзка в приложението",
+        "https://tablejourney.com/bulgaria/sofia/bars/sputnik-cocktail-bar/": "контекст/каталог/програма",
+        "https://travelguide195.com/en/bulgaria/sofia/cocktail-bars/sputnik-cocktail-bar/": "географски ориентир; виж точността",
+        "https://bulgaria.worldplaces.me/review/109330869-sputnik-cocktail-bar.html": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "4a1344d4-5a0c-51d5-9038-bc2229bc181e",
+      "slug": "5l",
+      "name": "5L Speakeasy Bar",
+      "type": "bar",
+      "description": "Входът е част от играта; зад него коктейлът си заслужава търсенето.",
+      "address": "ул. „Цар Иван Шишман“ 15, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.69161,
+        "longitude": 23.3303,
+        "source": "https://bulgaria.worldplaces.me/view-place/52720871-5l-speakeasy-bar.html",
+        "precision": "директория, пин; адрес на входа за сверка"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://liquidmarket.bg/events/liquid-market-sofia-2026/",
+        "area": "Център",
+        "music": "Speakeasy коктейли; жанр непотвърден",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Потвърдена дейност и собственик в ноемврийски профил; точен седмичен график липсва.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://liquidmarket.bg/events/liquid-market-sofia-2026/",
+          "date": "2026",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://liquidmarket.bg/events/liquid-market-sofia-2026/": "връзка в приложението",
+        "https://cocktailjourney.bg/locations/": "контекст/каталог/програма",
+        "https://bulgaria.worldplaces.me/view-place/52720871-5l-speakeasy-bar.html": "географски ориентир; виж точността",
+        "https://www.instagram.com/5lspeakeasybar/": "подкрепящ източник / бележка",
+        "https://forbesbulgaria.com/2026/11/06/5l-speakeasy-pazitelite-na-kokteylnata-kultura/": "проверка при повторния одит",
+        "https://kindadecent.org/bars/5l-speakeasy-bar-sofia": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "62e21af2-d633-5f13-93b5-a671d32ebbcf",
+      "slug": "umbrella",
+      "name": "Umbrella Bar Sofia",
+      "type": "bar",
+      "description": "Подходящ старт, когато искате маса и музика, без още да сте избрали клуб.",
+      "address": "ул. „8-ми декември“ 25, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6518401,
+        "longitude": 23.3468734,
+        "source": "https://bg.near-place.com/umbrella-bar-ulitsa-8-mi-dekemvri-25-sofia",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://umbrellabarsofia.com/",
+        "area": "Студентски град",
+        "music": "Бар, клубни формати по програма",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Пин по адрес; конкурентен пин се разминава. ; каталог съобщава 08–02, без първична верификация",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/bg/discover/sofia-studentski-grad-bars",
+          "date": "2026-12-11",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Студентски район; няма данни за възрастовия състав",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://table-x.com/bg/discover/sofia-studentski-grad-bars": "публичен сигнал за дейност",
+        "https://umbrellabarsofia.com/": "връзка в приложението",
+        "https://bg.near-place.com/umbrella-bar-ulitsa-8-mi-dekemvri-25-sofia": "географски ориентир; виж точността",
+        "https://www.instagram.com/umbrella_bar_sofia/": "подкрепящ източник / бележка",
+        "https://www.facebook.com/umbrellabarsofia/?locale=bg_BG": "социален профил или hub",
+        "https://www.instagram.com/umbrella_bar_sofia/?hl=bg": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "b475d63e-da62-5ed1-839f-c97c4e3ad899",
+      "slug": "sugar",
+      "name": "SugarClub",
+      "type": "club",
+      "description": "Когато жанрът е условие, тук хип-хопът не е само един трак между два хита.",
+      "address": "ул. „Княз Борис I“ 121, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.698435,
+        "longitude": 23.319236,
+        "source": "https://www.kude.bg/obekti/klub-shugar/",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://sugarclub.eu/",
+        "area": "Център",
+        "music": "Hip-hop, R&B, reggaeton",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "графиците на каталозите не съвпадат",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://site.fourvenues.com/en/sugar-club/events/fuego--sugar-club--xmass-reggaeton-party-25-12-2026-5EYJ",
+          "date": "2026-12-25",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Последователна жанрова програма; няма данни за възрастта или посещаемостта",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://site.fourvenues.com/en/sugar-club/events/fuego--sugar-club--xmass-reggaeton-party-25-12-2026-5EYJ": "публичен сигнал за дейност",
+        "https://sugarclub.eu/": "връзка в приложението",
+        "https://www.kude.bg/obekti/klub-shugar/": "географски ориентир; виж точността",
+        "https://www.instagram.com/sugarclub.eu": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "5410a128-2909-5d17-9466-c4dad9d51f48",
+      "slug": "pink",
+      "name": "Pink Balloon",
+      "type": "club",
+      "description": "Един и същ адрес може да започне в шест или след полунощ. Афишът е разликата.",
+      "address": "ул. „Леге“ 2, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.694983,
+        "longitude": 23.3237003,
+        "source": "https://coyotegroup.org/venues/pink-balloon/",
+        "precision": "адресна точка в картата, свързана от оператора"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "fri",
+              "opens": "23:00",
+              "closes": "06:00"
+            },
+            {
+              "day": "sat",
+              "opens": "23:00",
+              "closes": "06:00"
+            }
+          ]
+        },
+        "sourceURL": "https://coyotegroup.org/venues/pink-balloon/",
+        "area": "Център",
+        "music": "Pop, urban, DJ, тематични вечери",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://coyotegroup.org/venues/pink-balloon/"
+      },
+      "notes": "Пин по официален линк; ранната програма е изключение",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://coyotegroup.org/bg/events/pink-balloon-12-12-2026/",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-11",
+          "url": "https://www.tera-reserve.com/events/2549"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://coyotegroup.org/bg/events/pink-balloon-12-12-2026/": "публичен сигнал за дейност",
+        "https://coyotegroup.org/venues/pink-balloon/": "географски ориентир; виж точността",
+        "https://coyotegroup.org/bg/events/pink-balloon-12-12-2026-6pm-club/": "подкрепящ източник / бележка",
+        "https://www.tera-reserve.com/events/2549": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "4020e44d-2115-5d3e-8cce-4be903d2a863",
+      "slug": "culture-beat",
+      "name": "Culture Beat Club",
+      "type": "club",
+      "description": "Носталгията по 2000-те тук е конкретна програма, не етикет за целия клуб.",
+      "address": "НДК, пл. „България“ 1, ет. 2, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.684585,
+        "longitude": 23.319399,
+        "source": "https://www.visitsofia.bg/bg/cityinfrastructure/къде-да-се-забавлявам/дискотеки/culture-beat",
+        "precision": "в района на НДК; точен вход непроверен"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://culturebeatclub.com/",
+        "area": "НДК / широк център",
+        "music": "Hip-hop, 2000s R&B и pop според афиша",
+        "pin": "hidden",
+        "photo": "fallback",
+        "entranceHint": "НДК, ет. 2, откъм Hilton според програмата. Точното стълбище не е потвърдено."
+      },
+      "notes": "НДК, ет. 2, откъм Hilton според програмата. Точното стълбище не е потвърдено.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/bg/events/8f48847a-33e2-4625-b9af-33e3aeea180b/2000s-culture-beat-club",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-11-06",
+          "url": "https://www.tera-reserve.com/en/events/1883"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://table-x.com/bg/events/8f48847a-33e2-4625-b9af-33e3aeea180b/2000s-culture-beat-club": "публичен сигнал за дейност",
+        "https://culturebeatclub.com/": "връзка в приложението",
+        "https://www.instagram.com/culturebeatclub/": "контекст/каталог/програма",
+        "https://www.visitsofia.bg/bg/cityinfrastructure/къде-да-се-забавлявам/дискотеки/culture-beat": "географски ориентир; виж точността",
+        "https://culturebeatclub.com/wordpress/": "проверка при повторния одит",
+        "https://www.tera-reserve.com/en/events/1883": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "4177ab8d-469e-5967-802f-902d37355dad",
+      "slug": "stroeja",
+      "name": "Клуб Строежа",
+      "type": "event",
+      "description": "От български рап до вечери, в които всички знаят припева. Афишът сменя публиката.",
+      "address": "ул. „Георги С. Раковски“ 116, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Club STROEJA"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.691763,
+        "longitude": 23.32532,
+        "source": "https://kude.bg/obekti/klub-stroezha/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://stroeja.com/en",
+        "area": "Център",
+        "music": "Българска алтернатива, ретро, rap/R&B, DJ",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "не смесвай със сезонния Open Air",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://stroeja.com/programa/whoomp-there-it-is-90-s-party-2026-12-12",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-10",
+          "url": "https://stroeja.com/en/program/the-hottest-student-party-2026-12-10"
+        },
+        "audienceProxy": "Изрично студентско събитие 10.12 https://stroeja.com/en/program/the-hottest-student-party-2026-12-10",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://stroeja.com/programa/whoomp-there-it-is-90-s-party-2026-12-12": "публичен сигнал за дейност",
+        "https://stroeja.com/en": "връзка в приложението",
+        "https://bilet.bg/en/events/replay-unwrapped-at-club-stroeja-sofia-9391": "контекст/каталог/програма",
+        "https://kude.bg/obekti/klub-stroezha/": "географски ориентир; виж точността",
+        "https://www.instagram.com/club_stroeja": "подкрепящ източник / бележка",
+        "https://stroeja.com/en/program/the-hottest-student-party-2026-12-10": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "7c6b5a49-3817-46f5-a4b3-2c1d0e9f8a7b",
+      "slug": "carrusel",
+      "name": "Carrusel Club",
+      "type": "club",
+      "description": "За компания с различни плейлисти, стига първо да е съгласна за конкретната вечер.",
+      "address": "ул. „Георги С. Раковски“ 108, София",
+      "state": "selected",
+      "identityPolicy": "reuse_verified_legacy",
+      "aliases": [
+        "Carrusel"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.692468,
+        "longitude": 23.326298,
+        "source": "https://www.kude.bg/obekti/klub-karusel/",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://carruselclub.com/",
+        "area": "Център",
+        "music": "Hip-hop, pop, dance, house по програма",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "коригиран адрес; запази UUID",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/bg/events/c13b1132-545e-4e16-8e55-2a4cadd0def9/beatdrop-carrusel-club",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://table-x.com/bg/events/c13b1132-545e-4e16-8e55-2a4cadd0def9/beatdrop-carrusel-club": "публичен сигнал за дейност",
+        "https://carruselclub.com/": "връзка в приложението",
+        "https://www.kude.bg/obekti/klub-karusel/": "географски ориентир; виж точността",
+        "https://www.instagram.com/carrusel_club": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "bbd8e989-a511-58fa-add9-d1042823564e",
+      "slug": "tekila",
+      "name": "Малката Текила София",
+      "type": "club",
+      "description": "На стария адрес има нова сцена, където интимният лайв е по-важен от размера на залата.",
+      "address": "ул. „Ангел Кънчев“ 1, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Malkata Tekila"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.693119,
+        "longitude": 23.322518,
+        "source": "https://www.kude.bg/obekti/klub-dom/",
+        "precision": "сграда по предишен обект със същия адрес, не точен вход"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://ra.co/events/2567082",
+        "area": "Център",
+        "music": "Хип-хоп, лайв и различни DJ формати",
+        "pin": "hidden",
+        "photo": "fallback"
+      },
+      "notes": "Нов субект, не алиас на Terminal 1; отделен вход от PUBLIC на същия номер. Следващ афиш",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2567082",
+          "date": "2026-12-09",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2567082": "връзка в приложението",
+        "https://bilet.bg/bg/venues/malkata-tekila-sofia-615": "контекст/каталог/програма",
+        "https://www.kude.bg/obekti/klub-dom/": "географски ориентир; виж точността",
+        "https://www.bilet.bg/bg/events/shame-new-year-party-9273-9273": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "f557a8cf-c032-5be7-bc42-df182cae9f03",
+      "slug": "toplo",
+      "name": "Топлоцентрала · Бар-сцена",
+      "type": "bar",
+      "description": "Бивша топлоцентрала, в която вечерта може да започне с бийтбокс и да продължи с разговор на бара.",
+      "address": "ул. „Емил Берсински“ 5, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.67992,
+        "longitude": 23.3155,
+        "source": "https://www.openstreetmap.org/way/1051026873",
+        "precision": "център на сградата; OSM"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://toplocentrala.bg/contact",
+        "area": "Южен парк II / Триадица",
+        "music": "Бийтбокс, DJ, независими изкуства",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "„Сцена бар“ и контактната страница дават различно начало; не синтезираме график.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://toplocentrala.bg/program/performance/2026/12",
+          "date": "2026-12-11",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "Само по събитие",
+          "source": "https://toplocentrala.bg/program/performance/2026/12",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://toplocentrala.bg/program/performance/2026/12": "условия/вход за конкретно събитие",
+        "https://toplocentrala.bg/contact": "връзка в приложението",
+        "https://toplocentrala.bg/en/contact": "контекст/каталог/програма",
+        "https://www.openstreetmap.org/way/1051026873": "географски ориентир; виж точността",
+        "https://toplocentrala.bg/spaces": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "432d0d97-fbcb-5446-aebd-809b00fbf876",
+      "slug": "lowkey",
+      "name": "Low Key Records",
+      "type": "other",
+      "description": "Плочи и сесии за слушане, преди вечерта изобщо да стане клубна.",
+      "address": "ул. „Бачо Киро“ 10, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.699056,
+        "longitude": 23.327096,
+        "source": "https://xfind.me/en/n/sofia/low-key-records",
+        "precision": "директория, адресен пин; ет. 2"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://ra.co/events/2595227",
+        "area": "Център",
+        "music": "Techno, electro, ambient, listening sessions",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "хибридно пространство, не всекидневен нощен клуб",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2595227",
+          "date": "2026-12-13",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-06",
+          "url": "https://ra.co/events/2584013"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2595227": "връзка в приложението",
+        "https://sceneid.net/bulgaria/clubs/low-key-records": "контекст/каталог/програма",
+        "https://xfind.me/en/n/sofia/low-key-records": "географски ориентир; виж точността",
+        "https://www.instagram.com/low.key.records": "подкрепящ източник / бележка",
+        "https://ra.co/events/2584013": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "ee752a1b-f6b9-5d9c-8893-821b8c67af66",
+      "slug": "steps",
+      "name": "The Steps",
+      "type": "bar",
+      "description": "Среща за коктейл, която може да завърши с прожекция или drag номер. Общността води програмата.",
+      "address": "ул. „Братя Миладинови“ 12, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6978494,
+        "longitude": 23.3170275,
+        "source": "https://kude.bg/obekti/the-steps/",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "09:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "tue",
+              "opens": "09:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "wed",
+              "opens": "09:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "thu",
+              "opens": "09:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "fri",
+              "opens": "09:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sat",
+              "opens": "09:00",
+              "closes": "02:00"
+            }
+          ]
+        },
+        "sourceURL": "https://thesteps.bg/en/contact/",
+        "area": "Център",
+        "music": "Drag, cabaret, прожекции, бар и общностна програма",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://thesteps.bg/en/contact/"
+      },
+      "notes": "LGBTQ+ профил от ; неделя не е публикувана в контакти",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.bilet.bg/bg/events/comedy-cabaret-draglesque-9266",
+          "date": "2026-12-05",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Куиър програма или самоопределение; без оценка за безопасност",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.bilet.bg/bg/events/comedy-cabaret-draglesque-9266": "публичен сигнал за дейност",
+        "https://thesteps.bg/en/contact/": "връзка в приложението",
+        "https://kude.bg/obekti/the-steps/": "географски ориентир; виж точността",
+        "https://singlestep.bg/": "подкрепящ източник / бележка",
+        "https://www.instagram.com/thestepsbg/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "32dcbd4b-fbf2-5fca-b31c-e4e03b536da5",
+      "slug": "asylum",
+      "name": "Club Asylum",
+      "type": "club",
+      "description": "Куиър клуб с различна публика и звук всяка вечер. Първо избери събитие, после виж условията на входа.",
+      "address": "ул. „Христо Белчев“ 1, в безистена, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.694571,
+        "longitude": 23.321926,
+        "source": "https://kude.bg/obekti/klub-asajlam/",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://asylumsofia.com/bg/events/",
+        "area": "Център",
+        "music": "Queer club, goth, pop и други формати по вечер",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "18+ и конкретни правила по събитие. Връзки ; не е оценка за безопасност",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://asylumsofia.com/bg/events/gay-party-under-30-12-12/",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Куиър програма или самоопределение; без оценка за безопасност",
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "€5 на входа само за посоченото събитие",
+          "source": "https://asylumsofia.com/bg/events/gay-party-under-30-12-12/",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://asylumsofia.com/bg/events/gay-party-under-30-12-12/": "условия/вход за конкретно събитие",
+        "https://asylumsofia.com/bg/events/": "връзка в приложението",
+        "https://kude.bg/obekti/klub-asajlam/": "географски ориентир; виж точността",
+        "https://linktr.ee/asylum_sofia": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "6cc59add-6fc5-5b7e-9069-568561c1f11d",
+      "slug": "barcode",
+      "name": "Club Barcode",
+      "type": "club",
+      "description": "От разговор на канапето до попфолк на дансинга. Малък централен клуб с ясно куиър присъствие.",
+      "address": "ул. „Княз Борис I“ 95, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.69574,
+        "longitude": 23.31838,
+        "source": "https://bulgaria.worldplaces.me/view-place/56067318-club-barcode.html",
+        "precision": "вторичен координатен пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.gayout.com/europe/bulgaria/sofia/events/let-s-celebrate-nye-2026-12-31",
+        "area": "Център",
+        "music": "Попфолк, dance и drag по афиш",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "календарът препраща към организаторски профил",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.gayout.com/europe/bulgaria/sofia/events/let-s-celebrate-nye-2026-12-31",
+          "date": "2026-12-31",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Куиър програма или самоопределение; без оценка за безопасност",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://www.gayout.com/europe/bulgaria/sofia/events/let-s-celebrate-nye-2026-12-31": "връзка в приложението",
+        "https://thegayatlas.com/en/locations/club-barcode-en/": "контекст/каталог/програма",
+        "https://bulgaria.worldplaces.me/view-place/56067318-club-barcode.html": "географски ориентир; виж точността",
+        "https://www.instagram.com/club.barcode/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "fc606ece-bccb-5b66-8bf5-868fa8c42b1c",
+      "slug": "pave",
+      "name": "Клуб Паве",
+      "type": "event",
+      "description": "Под градската библиотека: една вечер синтезатори, друга вечер група на живо.",
+      "address": "пл. „Славейков“ 4, под Столична библиотека, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Club Pave"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6917327,
+        "longitude": 23.3239905,
+        "source": "https://www.clubpavesofia.com/en",
+        "precision": "именувана точка в картата, свързана от оператора; вход под библиотеката"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.clubpavesofia.com/en",
+        "area": "Център",
+        "music": "Live, alternative, електроника, swing",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://bilet.bg/bg/venues/pave-club-922",
+          "date": "2026-12-19",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-05",
+          "url": "https://bilet.bg/bg/events/ministry-of-pop-whimsy-banquet-at-pave-9182"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://bilet.bg/bg/venues/pave-club-922": "публичен сигнал за дейност",
+        "https://www.clubpavesofia.com/en": "географски ориентир; виж точността",
+        "https://www.go-sofia.com/en/venues/klub-pave": "контекст/каталог/програма",
+        "https://www.instagram.com/club.pave.sofia/": "социален профил или hub",
+        "https://www.facebook.com/people/%D0%9A%D0%BB%D1%83%D0%B1-%D0%9F%D0%B0%D0%B2%D0%B5-Pave-Club/61557415680251/": "социален профил или hub",
+        "https://bilet.bg/bg/events/ministry-of-pop-whimsy-banquet-at-pave-9182": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "ffca17f8-6d6f-52ea-956e-eb1e436ea771",
+      "slug": "mixtape",
+      "name": "Mixtape 5",
+      "type": "event",
+      "description": "Под НДК, където една и съща сцена може да е за пънк, тежки китари или танцова вечер.",
+      "address": "бул. „България“ 1, подлез „Галерия“ при НДК, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6831176,
+        "longitude": 23.3211175,
+        "source": "https://bg.near-place.com/mixtape-5-bul-bulgaria-podlez-galeriya-bulevard-cherni-vrah-sofia",
+        "precision": "директория, район на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://mixtape5.com/",
+        "area": "НДК / широк център",
+        "music": "Пънк, рок, алтернатива, hip-hop и електроника по афиш",
+        "pin": "area",
+        "photo": "fallback",
+        "entranceHint": "Подлез „Галерия“ при НДК, откъм Моста на влюбените. Не е подлезът с фонтаните."
+      },
+      "notes": "Подлез „Галерия“ при НДК, откъм Моста на влюбените. Не е подлезът с фонтаните.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.go-sofia.com/en/venues/mixtape-5",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Последователна жанрова програма; няма данни за възрастта или посещаемостта",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.go-sofia.com/en/venues/mixtape-5": "публичен сигнал за дейност",
+        "https://mixtape5.com/": "връзка в приложението",
+        "https://bilet.bg/en/venues/mixtape-5-8": "контекст/каталог/програма",
+        "https://bg.near-place.com/mixtape-5-bul-bulgaria-podlez-galeriya-bulevard-cherni-vrah-sofia": "географски ориентир; виж точността",
+        "https://www.facebook.com/mixtape5/": "социален профил или hub",
+        "https://www.instagram.com/clubmixtape5/": "социален профил или hub",
+        "https://www.facebook.com/events/1849186712761652/": "социален профил или hub",
+        "https://www.facebook.com/events/1630485935020042/": "социален профил или hub",
+        "https://www.facebook.com/events/1124175627038903/": "социален профил или hub",
+        "https://www.facebook.com/events/1503854778316558/": "социален профил или hub",
+        "https://www.go-sofia.com/venues/mixtape-5": "проверка при повторния одит",
+        "https://toprated.bg/marki/club-mixtape-5-otzivi-i-mnenia/": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "e640e6ca-c71d-5aa6-86fc-8b90f9dde520",
+      "slug": "sofia-live",
+      "name": "Sofia Live Club",
+      "type": "event",
+      "description": "Вечер за концерт, не за фон: от Остава до джаз и соул на сцената под НДК.",
+      "address": "пл. „България“ 1, подлез на НДК, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.68533,
+        "longitude": 23.31902,
+        "source": "https://www.openstreetmap.org/node/12381999839",
+        "precision": "OSM точка; входът при НДК не е проверен физически"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://sofialiveclub.com/",
+        "area": "НДК / широк център",
+        "music": "Jazz, soul, indie и българска сцена",
+        "pin": "area",
+        "photo": "fallback",
+        "entranceHint": "НДК, подлезът с фонтаните. Отличава се от подлез „Галерия“. Точното стълбище не е потвърдено."
+      },
+      "notes": "НДК, подлезът с фонтаните. Отличава се от подлез „Галерия“. Точното стълбище не е потвърдено.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://sofialiveclub.com/events",
+          "date": "2026-12-28",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://sofialiveclub.com/events": "публичен сигнал за дейност",
+        "https://sofialiveclub.com/": "връзка в приложението",
+        "https://table-x.com/venues/sofia-live-club": "контекст/каталог/програма",
+        "https://www.openstreetmap.org/node/12381999839": "географски ориентир; виж точността",
+        "https://linktr.ee/sofialiveclub": "подкрепящ източник / бележка",
+        "https://www.facebook.com/SOFIALIVECLUBBG/": "социален профил или hub",
+        "https://www.instagram.com/sofialiveclub/": "социален профил или hub",
+        "https://sofialiveclub.com/contact/": "проверка при повторния одит",
+        "https://visitsofia.bg/en/cityinfrastructure/what-to-do/discotheques/sofia-live-club": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "a3b9032f-d5ac-5a69-ad19-2f4fd66e12a6",
+      "slug": "thin-red",
+      "name": "Thin Red Line Bar",
+      "type": "event",
+      "description": "Плочи, тежки китари и клубни концерти в Зона Б-5. Алтернатива на маршрута само през центъра.",
+      "address": "ул. „Партений Нишавски“ 10, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "Бар Тънка Червена Линия"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.6969452,
+        "longitude": 23.3052006,
+        "source": "https://bg.near-place.com/bar-nearby-thin-red-line-ulitsa-parteniy-nishavski-10-sofia/pl",
+        "precision": "директория, в рамките на ~8 м от OSM 3046464566"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.go-sofia.com/en/venues/tanka-cherrvena-linia",
+        "area": "Зона Б-5",
+        "music": "Алтернативен рок, metalcore, винил и лайв",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "някои лайвове са free, не обща такса",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.go-sofia.com/en/venues/tanka-cherrvena-linia",
+          "date": "2026-12-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://www.go-sofia.com/en/venues/tanka-cherrvena-linia": "връзка в приложението",
+        "https://table-x.com/discover/sofia-rock": "контекст/каталог/програма",
+        "https://bg.near-place.com/bar-nearby-thin-red-line-ulitsa-parteniy-nishavski-10-sofia/pl": "географски ориентир; виж точността",
+        "https://www.facebook.com/thinredlinebar": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "b30ad393-8b33-5b34-afe4-3348eadc90c1",
+      "slug": "bezkray",
+      "name": "Бар Безкрай",
+      "type": "club",
+      "description": "На Попа: студентска вечер, бас сет или концерт. Място за среща, която не е длъжна да приключи рано.",
+      "address": "бул. „Патриарх Евтимий“ 1, при кино „Одеон“, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6879601,
+        "longitude": 23.3283901,
+        "source": "https://kude.bg/obekti/bar-bezkraj/",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://onhuddle.co/event/jivko-filip-students-day-8-dec-179575",
+        "area": "Център",
+        "music": "Hip-hop, bass, акустични вечери и куизове",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "скорошна програма",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://onhuddle.co/event/jivko-filip-students-day-8-dec-179575",
+          "date": "2026-12-08",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Датирано студентско събитие",
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "Свободен вход само за студентското събитие",
+          "source": "https://onhuddle.co/event/jivko-filip-students-day-8-dec-179575",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://onhuddle.co/event/jivko-filip-students-day-8-dec-179575": "връзка в приложението",
+        "https://kude.bg/obekti/bar-bezkraj/": "географски ориентир; виж точността",
+        "https://www.facebook.com/barbezkrai/": "подкрепящ източник / бележка",
+        "https://sofiastage.com/date/2026-12-11": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "498304e7-efd7-55af-a82a-2c2690dd3cae",
+      "slug": "cocktail-bar",
+      "name": "The Cocktail Bar",
+      "type": "bar",
+      "description": "Среща до градинката, която лесно се превръща в първата спирка на вечерта.",
+      "address": "ул. „Ангел Кънчев“ 9А, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.692279,
+        "longitude": 23.322422,
+        "source": "https://kude.bg/obekti/the-cocktail-bar/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "19:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "tue",
+              "opens": "19:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "wed",
+              "opens": "19:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "thu",
+              "opens": "19:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "fri",
+              "opens": "19:00",
+              "closes": "04:00"
+            },
+            {
+              "day": "sat",
+              "opens": "19:00",
+              "closes": "04:00"
+            }
+          ]
+        },
+        "sourceURL": "https://thecocktailbar.bg/",
+        "area": "Център",
+        "music": "Cocktail bar, DJ по програма",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://thecocktailbar.bg/frontpage/f-a-q/"
+      },
+      "notes": "Официалният график е използван Пн–Съб. Не тълкуваме двусмисленото неделно 12pm като полунощ.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/venues/the-cocktail-bar",
+          "date": "2026-12-31",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://table-x.com/venues/the-cocktail-bar": "публичен сигнал за дейност",
+        "https://thecocktailbar.bg/": "връзка в приложението",
+        "https://liquidmarket.bg/events/liquid-market-sofia-2026/": "контекст/каталог/програма",
+        "https://kude.bg/obekti/the-cocktail-bar/": "географски ориентир; виж точността",
+        "https://www.instagram.com/thecocktailbar.sofia/": "подкрепящ източник / бележка",
+        "https://thecocktailbar.bg/frontpage/f-a-q/": "операторски график"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "57a36fd5-bfca-57e4-9097-79eae57b8ccb",
+      "slug": "vbar",
+      "name": "V.Bar",
+      "type": "bar",
+      "description": "Градски бар, в който аперитивът на „Паренсов“ може да прерасне в дълга вечер.",
+      "address": "ул. „Ген. Паренсов“ 13, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new_pending_identity_review",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.689932,
+        "longitude": 23.328579,
+        "source": "https://kude.bg/obekti/vbar/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://vbar.bg/",
+        "area": "Център",
+        "music": "Коктейли и social формат; музика по програма",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Текущ V.Bar на „Ген. Паренсов“ 13. Часовете от официалния и вторичните източници се разминават.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/venues/v-bar",
+          "date": "2026-12-05",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://table-x.com/venues/v-bar": "публичен сигнал за дейност",
+        "https://vbar.bg/": "връзка в приложението",
+        "https://kude.bg/obekti/vbar/": "географски ориентир; виж точността",
+        "https://www.instagram.com/vbar.sofia/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "e5fb5ba9-2fdc-512d-9b13-f960aff1f8e5",
+      "slug": "magic",
+      "name": "MagicBar Sofia",
+      "type": "bar",
+      "description": "Коктейл бар, който за една вечер сменя светлините на малък театър и джаз салон.",
+      "address": "ул. „Отец Паисий“ 51, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.70091,
+        "longitude": 23.31311,
+        "source": "https://localz.events/bg/places/magicbar",
+        "precision": "директория, карта на адреса"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://magicbar.bg/",
+        "area": "Западен център / край Зона Б-5",
+        "music": "Magic, stand-up, кабаре и джаз",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Не импортирай отмененото събитие от 12.12 като активно",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://magicbar.bg/",
+          "date": "2026-12-17",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "Свободен вход само за обявения stand-up",
+          "source": "https://magicbar.bg/",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://magicbar.bg/": "връзка в приложението",
+        "https://magicbar.bg/bar-2/": "контекст/каталог/програма",
+        "https://localz.events/bg/places/magicbar": "географски ориентир; виж точността",
+        "https://www.instagram.com/magicbarsofia/": "подкрепящ източник / бележка",
+        "https://www.facebook.com/MagicBarSofia": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "8995d221-c48c-5d00-94e7-df76a06d1a86",
+      "slug": "elerium",
+      "name": "Elerium Social Club",
+      "type": "bar",
+      "description": "Клуб за срещи, които не се нуждаят от една и съща тема: шах, куиз, диско и коктейли.",
+      "address": "ул. „Дунав“ 25, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.70055,
+        "longitude": 23.33216,
+        "source": "https://www.openstreetmap.org/node/6054231190",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://table-x.com/venues/elerium-social-club",
+        "area": "Северен център",
+        "music": "Disco, куизове, шах и социални събития",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "ново място, не същото като стария Social Club Sofia",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/venues/elerium-social-club",
+          "date": "2026-12-11",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://table-x.com/venues/elerium-social-club": "връзка в приложението",
+        "https://www.openstreetmap.org/node/6054231190": "географски ориентир; виж точността",
+        "https://www.instagram.com/eleriumsocialclub/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "ae242187-4cad-5b2b-971d-b5100d122a36",
+      "slug": "pineapple",
+      "name": "Bar Pineapple Express",
+      "type": "club",
+      "description": "Коктейл бар с клубни вечери, които излизат извън обичайния градски плейлист.",
+      "address": "ул. „6-ти септември“ 4, София",
+      "state": "hold_missing_pin",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": null,
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.bilet.bg/bg/events/noshtta-na-getsbi-at-pineapple-express-13122026-9344",
+        "area": "Център",
+        "music": "UK garage, baile funk, Jersey club, afrobeats по афиш",
+        "pin": "unavailable",
+        "photo": "fallback",
+        "entranceHint": "„6-ти септември“ 4 е потвърден. Именуваната картографска страница не удостоверява числов пин на входа."
+      },
+      "notes": "„6-ти септември“ 4 е потвърден. Именуваната картографска страница не удостоверява числов пин на входа.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.bilet.bg/bg/events/noshtta-na-getsbi-at-pineapple-express-13122026-9344",
+          "date": "2026-12-13",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-05",
+          "url": "https://tickets.legionrun.com/bg/events/discogym-5-dec-bar-pineapple-express-9286"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.bilet.bg/bg/events/noshtta-na-getsbi-at-pineapple-express-13122026-9344": "връзка в приложението",
+        "https://sceneid.net/bulgaria/clubs/bar-pineapple-express-sofia": "контекст/каталог/програма",
+        "https://www.instagram.com/bar.pineapple.express/": "подкрепящ източник / бележка",
+        "https://www.facebook.com/p/Bar-Pineapple-Express-61594987137218/": "подкрепящ източник / бележка",
+        "https://bilet.bg/en/venues/bar-pineapple-express-1528": "проверка при повторния одит",
+        "https://sofia.tuka.events/en/venues/5d765e6a-3f0d-4939-a841-8140de5cf3df": "проверка при повторния одит",
+        "https://maps.google.com/?cid=12355008969815303371": "проверка при повторния одит",
+        "https://tickets.legionrun.com/bg/events/discogym-5-dec-bar-pineapple-express-9286": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Именувана локация и програма, но липсва настоящ независим числов пин; не вграждаме координати от предишен наемател."
+    },
+    {
+      "id": "879fb045-a037-57c9-ae25-1e4d856402b3",
+      "slug": "rooftop59",
+      "name": "Rooftop59",
+      "type": "bar",
+      "description": "От деветия етаж Хиподрума звучи ту като R&B, ту като диско, според това кой държи пулта.",
+      "address": "бул. „Цар Борис III“ 59, ет. 9, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6813489,
+        "longitude": 23.290106,
+        "source": "https://visitsofia.bg/en/cityinfrastructure/where-to-stay/hotels/hotel-kitchen-59",
+        "precision": "сграда на хотела"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "conflicting",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://kitchen59.bg/rooftop-bar/",
+        "area": "Хиподрума",
+        "music": "R&B, disco/funk и house в серии по програма",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Българската и английската страница дават различно затваряне.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/en/events/1910",
+          "date": "2026-12",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-04",
+          "url": "https://www.tera-reserve.com/en/events/1910"
+        },
+        "audienceProxy": "Има връзка със студентски кампус; не измерва аудиторията",
+        "pricePosition": {
+          "value": "€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/rooftop59"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/en/events/1910": "публикувана програма за изминала дата",
+        "https://kitchen59.bg/rooftop-bar/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/rooftop59": "ценово позициониране, не точна цена",
+        "https://visitsofia.bg/en/cityinfrastructure/where-to-stay/hotels/hotel-kitchen-59": "географски ориентир; виж точността",
+        "https://kitchen59.bg/bg/rooftop-bar/": "проверка при повторния одит",
+        "https://www.instagram.com/rooftop.59/": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "f40246a9-7be3-5629-831b-6d515f559ec2",
+      "slug": "purgatory",
+      "name": "Чистилището",
+      "type": "event",
+      "description": "Индустриална нощ в Орландовци. Идваш по събитие, не по предполагаемо работно време.",
+      "address": "ул. „Индустриална“ 7, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [
+        "The Purgatory"
+      ],
+      "coordinateEvidence": {
+        "latitude": 42.7084363,
+        "longitude": 23.332861,
+        "source": "https://toprated.bg/marki/chistilishteto-otzivi-i-mnenia/",
+        "precision": "именувана точка по каталог; портал/вход за сверка"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "events",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.thepurgatory.net/kontakt",
+        "area": "Орландовци",
+        "music": "Електроника, DJ, големи продукции по афиш",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Blender е организатор/събитие, не друго име на залата",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://bilet.bg/en/events/gta-party-chistilishteto-9240",
+          "date": "2026-12-19",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "31.12: €50 преди полунощ / €20 след, само за Blender NYE",
+          "source": "https://bilet.bg/en/events/blender-club-new-years-eve-2027-at-chistilishteto-9399",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://bilet.bg/en/events/gta-party-chistilishteto-9240": "публичен сигнал за дейност",
+        "https://www.thepurgatory.net/kontakt": "връзка в приложението",
+        "https://bilet.bg/bg/venues/chistilishteto-743": "контекст/каталог/програма",
+        "https://toprated.bg/marki/chistilishteto-otzivi-i-mnenia/": "географски ориентир; виж точността",
+        "https://bilet.bg/en/events/blender-club-new-years-eve-2027-at-chistilishteto-9399": "условия/вход за конкретно събитие"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "df9e5ca3-f696-52aa-83ac-2cacd3a39b16",
+      "slug": "inmood",
+      "name": "In The Mood Jazz Club",
+      "type": "event",
+      "description": "Джаз от първия ред и кино на втория етаж. Вечер около музиката, не музика като фон.",
+      "address": "ул. „Позитано“ 52, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6970014,
+        "longitude": 23.3141638,
+        "source": "https://toprated.bg/marki/in-the-mood-jazz-club-2-otzivi-i-mnenia/",
+        "precision": "именуван пин по каталог, същия venue ID като Waze"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon"
+            },
+            {
+              "day": "tue",
+              "opens": "18:00",
+              "closes": "01:00"
+            },
+            {
+              "day": "wed",
+              "opens": "18:00",
+              "closes": "01:00"
+            },
+            {
+              "day": "thu",
+              "opens": "18:00",
+              "closes": "01:00"
+            },
+            {
+              "day": "fri",
+              "opens": "18:00",
+              "closes": "01:00"
+            },
+            {
+              "day": "sat",
+              "opens": "18:00",
+              "closes": "01:00"
+            },
+            {
+              "day": "sun"
+            }
+          ]
+        },
+        "sourceURL": "https://inthemood.bg/",
+        "area": "Възраждане / западен център",
+        "music": "Jazz, акустични лайвове, прожекции",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://inthemood.bg/"
+      },
+      "notes": "Неделя/понеделник затворено в редовния режим; възможни програмни изключения",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.go-sofia.com/en/venues/in-the-mood",
+          "date": "2026-12-18",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-11",
+          "url": "https://inthemood.bg/events/christmas-party-with-dj-desy/"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.go-sofia.com/en/venues/in-the-mood": "публичен сигнал за дейност",
+        "https://inthemood.bg/": "връзка в приложението",
+        "https://toprated.bg/marki/in-the-mood-jazz-club-2-otzivi-i-mnenia/": "географски ориентир; виж точността",
+        "https://www.instagram.com/inthemoodclub/": "подкрепящ източник / бележка",
+        "https://www.waze.com/live-map/directions/bg/sofia-city-province/sofia/in-the-mood-jazz-club?to=place.ChIJdxpiSkGFqkARhjqDHdA5rrw": "подкрепящ източник / бележка",
+        "https://inthemood.bg/events/christmas-party-with-dj-desy/": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "bb6f16c0-001f-5706-b3fc-9285fbc3b618",
+      "slug": "essence",
+      "name": "Club Essence",
+      "type": "club",
+      "description": "Малък клуб с куиър история и ясно място за жени, които търсят своята вечер.",
+      "address": "бул. „Александър Стамболийски“ 29, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.69705,
+        "longitude": 23.31824,
+        "source": "https://bulgaria.worldplaces.me/review/142256901-club-essence.html",
+        "precision": "вторичен координатен пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "fri",
+              "opens": "22:30",
+              "closes": "04:00"
+            },
+            {
+              "day": "sat",
+              "opens": "22:30",
+              "closes": "04:00"
+            }
+          ]
+        },
+        "sourceURL": "https://www.findglocal.com/BG/Sofia/146820362087764/Club-Essence",
+        "area": "Център",
+        "music": "Queer club с лесбийски/sapphic фокус; жанр по вечер",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://www.findglocal.com/BG/Sofia/146820362087764/Club-Essence"
+      },
+      "notes": "График от публикация на клуба, видима през огледало",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.findglocal.com/BG/Sofia/146820362087764/Club-Essence",
+          "date": "2026-12-05",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Куиър програма или самоопределение; без оценка за безопасност",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://www.findglocal.com/BG/Sofia/146820362087764/Club-Essence": "връзка в приложението",
+        "https://thegayatlas.com/en/locations/club-essence-en/": "контекст/каталог/програма",
+        "https://bulgaria.worldplaces.me/review/142256901-club-essence.html": "географски ориентир; виж точността",
+        "https://www.facebook.com/baressence": "подкрепящ източник / бележка",
+        "https://www.instagram.com/essencecllub/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "dc96a607-30f7-50fb-bd32-8a513d124bb5",
+      "slug": "the-one",
+      "name": "The 1 Exclusive",
+      "type": "club",
+      "description": "Избираш конкретен изпълнител, а не произволна клубна вечер.",
+      "address": "София Център, ул. \"Иван Вазов\" 12, 1000",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6927773,
+        "longitude": 23.3278586,
+        "source": "https://www.tera-reserve.com/venues/the-1-exclusive-official",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.tera-reserve.com/events/2401",
+        "area": "Център",
+        "music": "Попфолк, celebrity участия",
+        "pin": "area",
+        "photo": "fallback",
+        "entranceHint": "Самостоятелен афиш едновременно с Bedroom. Указанието за вход откъм „6-ти септември“ е от 2024 г. и не е пренесено като актуално."
+      },
+      "notes": "Самостоятелен афиш едновременно с Bedroom. Указанието за вход откъм „6-ти септември“ е от 2024 г. и не е пренесено като актуално.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.tera-reserve.com/events/2401",
+          "date": "2026-12-18",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-12-11",
+          "url": "https://www.tera-reserve.com/events/2317"
+        },
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€€€€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/the-1-exclusive-official"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://www.tera-reserve.com/events/2401": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/the-1-exclusive-official": "географски ориентир; виж точността",
+        "https://www.instagram.com/the1exclusiveofficial/": "социален профил или hub",
+        "https://coyotegroup.org/bg/events/the1excl-12-12-2026/": "проверка при повторния одит",
+        "https://kupibileti.bg/events/tea-tairovic-62992/": "проверка при повторния одит",
+        "https://www.tera-reserve.com/events/2317": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Текуща програма, но общ адрес с Bedroom/Tell Me; отделен вход/идентификатор не са удостоверени."
+    },
+    {
+      "id": "ad474f94-f539-572c-a557-5dac61b1199b",
+      "slug": "sky-student",
+      "name": "Sky Lounge Sofia",
+      "type": "bar",
+      "description": "По-спокойна точка за събиране в Студентски, когато компанията още не е решила накъде.",
+      "address": "ул. „Проф. Александър Фол“ 2, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.65083,
+        "longitude": 23.34054,
+        "source": "https://kude.bg/obekti/sky-lounge-sofia/",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://skylounge.bg/",
+        "area": "Студентски град",
+        "music": "Балкански партита по програма",
+        "pin": "area",
+        "photo": "fallback",
+        "entranceHint": "Потвърдена балканска програма; event lounge, не rooftop клуб. Часовете са по вторични източници."
+      },
+      "notes": "Потвърдена балканска програма; event lounge, не rooftop клуб. Часовете са по вторични източници.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/bg/events/ea05f809-77ce-44ad-85c0-c3c5f332da32/last-balkan-party-of-2026-sky-lounge-sofia",
+          "date": "2026-12-11",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": "Студентски район; няма данни за възрастовия състав",
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://table-x.com/bg/events/ea05f809-77ce-44ad-85c0-c3c5f332da32/last-balkan-party-of-2026-sky-lounge-sofia": "публичен сигнал за дейност",
+        "https://skylounge.bg/": "връзка в приложението",
+        "https://kude.bg/obekti/sky-lounge-sofia/": "географски ориентир; виж точността",
+        "https://table-x.com/bg/venues/sky-lounge-sofia": "подкрепящ източник / бележка",
+        "https://www.instagram.com/skylounge.sofia/": "подкрепящ източник / бележка",
+        "https://kude.bg/en/places/sky-lounge-sofia/": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "b272e95f-ea96-5bdf-a67b-82f447c5ee40",
+      "slug": "scene",
+      "name": "The Scene Rooftop Bar & Terrace",
+      "type": "bar",
+      "description": "Място да хванеш последната светлина над София, без вечерта да трябва да свърши с терасата.",
+      "address": "пл. „Васил Левски“ 1, Hyatt Regency, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.696491,
+        "longitude": 23.335706,
+        "source": "https://www.visitsofia.bg/en/cityinfrastructure/where-to-stay/hotels/hyatt-regency-sofia",
+        "precision": "сграда на хотела"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "tue",
+              "opens": "17:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "wed",
+              "opens": "17:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "thu",
+              "opens": "17:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "fri",
+              "opens": "17:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sat",
+              "opens": "17:00",
+              "closes": "02:00"
+            }
+          ]
+        },
+        "sourceURL": "https://www.hyatt.com/hyatt-regency/en-US/sofrs-hyatt-regency-sofia/dining",
+        "area": "Център",
+        "music": "Signature коктейли, mocktails; жанр непотвърден",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://www.hyatt.com/hyatt-regency/en-US/sofrs-hyatt-regency-sofia/dining"
+      },
+      "notes": "Неделя вечер и понеделник непотвърдени; не маркирай като затворено. По-висок клас по позициониране",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://www.hyattrestaurants.com/en/sofia/bar/the-scene-rooftop-bar-terrace/menu",
+          "date": "2026",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "премиум по позициониране; не средна сметка",
+          "source": "https://www.hyatt.com/hyatt-regency/en-US/sofrs-hyatt-regency-sofia/dining"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://www.hyattrestaurants.com/en/sofia/bar/the-scene-rooftop-bar-terrace/menu": "публичен сигнал за дейност",
+        "https://www.hyatt.com/hyatt-regency/en-US/sofrs-hyatt-regency-sofia/dining": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/the-scene-rooftop-bar-terrace": "контекст/каталог/програма",
+        "https://www.visitsofia.bg/en/cityinfrastructure/where-to-stay/hotels/hyatt-regency-sofia": "географски ориентир; виж точността",
+        "https://www.facebook.com/HyattRegencySofia": "социален профил или hub",
+        "https://www.instagram.com/hyatt_regency_sofia/": "социален профил или hub",
+        "https://www.facebook.com/TheSceneRooftopBar/": "социален профил или hub",
+        "https://www.instagram.com/thescenerooftopbar/": "социален профил или hub",
+        "https://www.facebook.com/TheRevolutionaryDiningRoom/": "социален профил или hub",
+        "https://www.instagram.com/therevolutionarydiningroom/": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активна хотелска тераса с меню за 2026 г.; редакторски резерв заради припокриване на rooftop формата."
+    },
+    {
+      "id": "da98af39-87e1-50f2-8dd4-62a114b58a21",
+      "slug": "fomo",
+      "name": "FOMO the club",
+      "type": "club",
+      "description": "Малък клубен избор до „Рила“ за вечери, в които попът и R&B не са в отделни стаи.",
+      "address": "ул. „Позитано“ 6, София",
+      "state": "selected",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.695408,
+        "longitude": 23.323128,
+        "source": "https://www.kude.bg/obekti/fomo-the-club/",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://bilet.bg/en/venues/fomo-the-club-507",
+        "area": "Център",
+        "music": "Pop, hip-hop, R&B по афиш",
+        "pin": "area",
+        "photo": "fallback",
+        "entranceHint": "Вход по „Позитано“ до главния вход на хотел „Рила“ според Fest Team. Пощенският адрес на хотела не е втори клуб."
+      },
+      "notes": "Вход по „Позитано“ до главния вход на хотел „Рила“ според Fest Team. Пощенският адрес на хотела не е втори клуб.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://bilet.bg/en/venues/fomo-the-club-507",
+          "date": "2026-12-19",
+          "receipt": "retrieved"
+        },
+        "pastDatedProgram": {
+          "date": "2026-11-06",
+          "url": "https://festteam.bg/en/modestep-visitors-information/"
+        },
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://bilet.bg/en/venues/fomo-the-club-507": "връзка в приложението",
+        "https://www.kude.bg/obekti/fomo-the-club/": "географски ориентир; виж точността",
+        "https://kadekoga.bg/event/christmas-hip-hop-rb-party-edition-2/": "подкрепящ източник / бележка",
+        "https://festteam.bg/en/modestep-visitors-information/": "публикувана програма за изминала дата"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": null
+    },
+    {
+      "id": "55553eef-9024-5c90-81f5-88ea92d52972",
+      "slug": "phi",
+      "name": "Phi Cocktail Bar",
+      "type": "bar",
+      "description": "Малка пауза на „Шишман“, в която коктейлът има композиция, не само рецепта.",
+      "address": "ул. „Цар Иван Шишман“ 24, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.69085,
+        "longitude": 23.32907,
+        "source": "https://kude.bg/uk/mistsya/phi-cocktail-bar/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://phithebar.com/",
+        "area": "Център",
+        "music": "Авторски коктейли; музикален жанр непотвърден",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Вторични часове  без гаранция; не адресът на Бар Петък",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://liquidmarket.bg/brands/phi-cocktail-bar/",
+          "date": "2026",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://liquidmarket.bg/brands/phi-cocktail-bar/": "публичен сигнал за дейност",
+        "https://phithebar.com/": "връзка в приложението",
+        "https://table-x.com/venues/phi-cocktail-bar": "контекст/каталог/програма",
+        "https://kude.bg/uk/mistsya/phi-cocktail-bar/": "географски ориентир; виж точността",
+        "https://localbulgaria.net/firma/phi-cocktail-bar-sofia": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Културно релевантен коктейл бар; оставен в резерв до по-пряко скорошно потвърждение за работа."
+    },
+    {
+      "id": "2795c07a-3b32-5990-a14a-fd6f91c823d6",
+      "slug": "public",
+      "name": "PUBLIC",
+      "type": "bar",
+      "description": "Стълбите водят до коктейли, джаз в средата на седмицата и далеч по-шумен уикенд.",
+      "address": "ул. „Ангел Кънчев“ 1, ет. 2, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6932944,
+        "longitude": 23.3225489,
+        "source": "https://www.kude.bg/obekti/bar-public/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://publicbar.bg/welcome",
+        "area": "Център",
+        "music": "Jazz, funk и DJ вечери",
+        "pin": "area",
+        "photo": "fallback",
+        "entranceHint": "Отделен бар, ет. 2, на общ адрес с Малката Текила. Противоречив собствен график; остава резерв."
+      },
+      "notes": "Отделен бар, ет. 2, на общ адрес с Малката Текила. Противоречив собствен график; остава резерв.",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/venues/public?event=dc8834e1-c9c2-4f70-a72f-20ca2e1d1421",
+          "date": "2026-12-31",
+          "receipt": "alternate_source_retrieved"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://table-x.com/venues/public?event=dc8834e1-c9c2-4f70-a72f-20ca2e1d1421": "публичен сигнал за дейност",
+        "https://publicbar.bg/welcome": "връзка в приложението",
+        "https://publicbar.bg/ourStory": "контекст/каталог/програма",
+        "https://www.kude.bg/obekti/bar-public/": "географски ориентир; виж точността",
+        "https://www.instagram.com/public_thebar/": "подкрепящ източник / бележка",
+        "https://rezzo.bg/en/r/v/2173/public-bar": "проверка при повторния одит"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активна програма; противоречив собствен график и отделен вход от Малката Текила."
+    },
+    {
+      "id": "bac51900-e66c-5340-91cc-f18dbc4525b6",
+      "slug": "souterrain",
+      "name": "Souterrain Bar",
+      "type": "bar",
+      "description": "Под кестените първият коктейл не бърза да стане последен.",
+      "address": "ул. „Солунска“ 12, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6927018,
+        "longitude": 23.3216768,
+        "source": "https://www.tera-reserve.com/venues/souterrain-bar",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "mon",
+              "opens": "16:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "tue",
+              "opens": "16:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "wed",
+              "opens": "16:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "thu",
+              "opens": "16:00",
+              "closes": "00:00"
+            },
+            {
+              "day": "fri",
+              "opens": "16:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sat",
+              "opens": "16:00",
+              "closes": "02:00"
+            },
+            {
+              "day": "sun",
+              "opens": "16:00",
+              "closes": "00:00"
+            }
+          ]
+        },
+        "sourceURL": "https://souterrainbar.com/",
+        "area": "Център",
+        "music": "Коктейли и градина; музикален жанр непотвърден",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://souterrainbar.com/"
+      },
+      "notes": "Фестивална селекция",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://cocktailjourney.bg/locations/",
+          "date": "2026",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/souterrain-bar"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://cocktailjourney.bg/locations/": "публичен сигнал за дейност",
+        "https://souterrainbar.com/": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/souterrain-bar": "географски ориентир; виж точността",
+        "https://www.instagram.com/barsouterrain/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активен, резерв за балансиране на коктейлния сегмент; доказателството за конкретна декемврийска вечер е по-слабо."
+    },
+    {
+      "id": "a10db161-f248-55cd-93a0-617cc2741887",
+      "slug": "coba",
+      "name": "Bar Coba",
+      "type": "bar",
+      "description": "Коктейли на „Московска“, с пространство вечерта да се обърне към денс сесия.",
+      "address": "ул. „Московска“ 3А, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.69742,
+        "longitude": 23.32628,
+        "source": "https://kude.bg/obekti/bar-coba/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://table-x.com/bg/venues/bar-coba?event=3ebeb588-99a3-4f5c-b13c-33919f01d8db",
+        "area": "Център",
+        "music": "Коктейли, DJ и dance по програма",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "разминаване за понеделник, не преобразувай вторичен график в официален",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/bg/venues/bar-coba?event=3ebeb588-99a3-4f5c-b13c-33919f01d8db",
+          "date": "2026-11-22",
+          "receipt": "original_unavailable_on_recheck"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://table-x.com/bg/venues/bar-coba?event=3ebeb588-99a3-4f5c-b13c-33919f01d8db": "връзка в приложението",
+        "https://cocktailjourney.bg/locations/": "контекст/каталог/програма",
+        "https://kude.bg/obekti/bar-coba/": "географски ориентир; виж точността",
+        "https://www.instagram.com/barcoba.sofia/": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Програма до ноември и активен фестивален профил; графикът се разминава между справочници."
+    },
+    {
+      "id": "288f544a-6dfe-5d6d-a5cc-c3a06d90c315",
+      "slug": "eddie",
+      "name": "Eddie Sicoy Bar",
+      "type": "bar",
+      "description": "На „Хан Аспарух“ вечерта събира бира, коктейли, музика на живо и DJ в един бар.",
+      "address": "ул. „Хан Аспарух“ 37, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6897088,
+        "longitude": 23.3195821,
+        "source": "https://www.tera-reserve.com/venues/eddie-sicoy-bar",
+        "precision": "пин на резервационния профил; сверка на входа"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://eddiesicoy.com/contacts",
+        "area": "Център",
+        "music": "Музика на живо, funk, soul и DJ по афиш",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "Официално 10:00–04:00 без разбивка по дни; потвърдените концерти са отделни",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://table-x.com/bg/events/d6f69cea-4eb6-4709-b0b4-aa7330adf7c6/marta-volen-live-eddie-sicoy-bar",
+          "date": "2026-12-17",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": {
+          "value": "€ (символи по профила; не съпоставима сметка)",
+          "source": "https://www.tera-reserve.com/venues/eddie-sicoy-bar"
+        },
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://table-x.com/bg/events/d6f69cea-4eb6-4709-b0b4-aa7330adf7c6/marta-volen-live-eddie-sicoy-bar": "публичен сигнал за дейност",
+        "https://eddiesicoy.com/contacts": "връзка в приложението",
+        "https://www.tera-reserve.com/venues/eddie-sicoy-bar": "географски ориентир; виж точността"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активен по декемврийска програма; следващ при разширяване на live/pre-club сегмента."
+    },
+    {
+      "id": "cf4769f9-da6f-5153-98c8-9a8745e9c1a6",
+      "slug": "road66",
+      "name": "Bar Road 66",
+      "type": "bar",
+      "description": "Рок, блус и малка стая, в която компанията не потъва в тълпата.",
+      "address": "ул. „Позитано“ 15, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6969081,
+        "longitude": 23.313639,
+        "source": "https://kude.bg/obekti/bar-road-66-sofia/",
+        "precision": "директория, пин"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://barroad66.com/contacts",
+        "area": "Западен център",
+        "music": "Rock, blues, funk и лайв",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://sofiameetups.com/events/international-mixer-bar-road-66-december-12",
+          "date": "2026-12-12",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://sofiameetups.com/events/international-mixer-bar-road-66-december-12": "публичен сигнал за дейност",
+        "https://barroad66.com/contacts": "връзка в приложението",
+        "https://kude.bg/obekti/bar-road-66-sofia/": "географски ориентир; виж точността",
+        "https://www.instagram.com/bar.road66.sofia": "социален профил или hub",
+        "https://www.facebook.com/barroad66sofia/": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активно по декемврийска програма, резерв до сверка на вход/пин и публикувани часове."
+    },
+    {
+      "id": "a9049d80-2359-55d9-bab5-63b7d8cf406e",
+      "slug": "delta",
+      "name": "Delta Blues Bar",
+      "type": "event",
+      "description": "Малък блус бар за вечер отблизо: слушаш групата, оставаш за разговора след сета.",
+      "address": "ул. „Св. св. Кирил и Методий“ 44, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.7029331,
+        "longitude": 23.32778,
+        "source": "https://bg.near-place.com/delta-blues-bar-ulitsa-sv-sveti-kiril-i-metodiy-44-sofia/pl",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "weekly",
+          "timeZone": "Europe/Sofia",
+          "days": [
+            {
+              "day": "tue",
+              "opens": "17:30",
+              "closes": "03:00"
+            },
+            {
+              "day": "wed",
+              "opens": "17:30",
+              "closes": "03:00"
+            },
+            {
+              "day": "thu",
+              "opens": "17:30",
+              "closes": "03:00"
+            },
+            {
+              "day": "fri",
+              "opens": "17:30",
+              "closes": "03:00"
+            },
+            {
+              "day": "sat",
+              "opens": "17:30",
+              "closes": "03:00"
+            }
+          ]
+        },
+        "sourceURL": "https://deltabluesbar.com/",
+        "area": "Северен център",
+        "music": "Blues, acoustic и лайв групи",
+        "pin": "area",
+        "photo": "fallback",
+        "scheduleSourceURL": "https://deltabluesbar.com/"
+      },
+      "notes": "Официално Sun/Mon почивни за редовния режим; не генерализирай менюто като вход",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://sofiastage.com/date/2026-12-11",
+          "date": "2026-12-11",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://sofiastage.com/date/2026-12-11": "публичен сигнал за дейност",
+        "https://deltabluesbar.com/": "връзка в приложението",
+        "https://bg.near-place.com/delta-blues-bar-ulitsa-sv-sveti-kiril-i-metodiy-44-sofia/pl": "географски ориентир; виж точността"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активно по декемврийска програма; резерв за блус/акустичен сегмент."
+    },
+    {
+      "id": "124c298a-1532-5cab-9eea-bb8cd647049b",
+      "slug": "rabbit",
+      "name": "Rabbit Hole",
+      "type": "bar",
+      "description": "Малък бар на „Лавеле“ за компания, която предпочита куиз или комедия пред първия дансинг.",
+      "address": "ул. „Лавеле“ 16, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.6975574,
+        "longitude": 23.3197141,
+        "source": "https://bg.near-place.com/bar-rabbit-hole-lavele-street-16-sofia",
+        "precision": "вторичен пин; виж източника"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://onhuddle.co/event/general-knowledge-quiz-enbg-912-179833",
+        "area": "Център",
+        "music": "Комедия, куизове, бар",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "повторна програма",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://onhuddle.co/event/general-knowledge-quiz-enbg-912-179833",
+          "date": "2026-12-09",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": {
+          "text": "€5 само за двуезичния куиз",
+          "source": "https://onhuddle.co/event/general-knowledge-quiz-enbg-912-179833",
+          "scope": "конкретно събитие, не обичайна такса"
+        },
+        "confidenceForActivity": "B"
+      },
+      "sources": {
+        "https://onhuddle.co/event/general-knowledge-quiz-enbg-912-179833": "връзка в приложението",
+        "https://bg.near-place.com/bar-rabbit-hole-lavele-street-16-sofia": "географски ориентир; виж точността",
+        "https://www.facebook.com/rabbitholesofia/": "подкрепящ източник / бележка",
+        "https://sofiastage.com/venue/Bar%20Rabbit%20hole": "подкрепящ източник / бележка"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активно по декемврийска програма; резерв за куиз/контактна сцена."
+    },
+    {
+      "id": "e5cabff5-6a89-5695-ac6e-baaf17a17b4b",
+      "slug": "zh",
+      "name": "Ж Jazz Room",
+      "type": "event",
+      "description": "Слушателска стая за начало на вечерта, когато искаш да чуеш музиката, а не само да я усетиш през пода.",
+      "address": "ул. „Цар Симеон“ 49, София",
+      "state": "reserve",
+      "identityPolicy": "proposed_new",
+      "aliases": [],
+      "coordinateEvidence": {
+        "latitude": 42.7010114,
+        "longitude": 23.325272,
+        "source": "https://toprated.bg/marki/zh-jazz-room-otzivi-i-mnenia/",
+        "precision": "именувана точка по каталог"
+      },
+      "editorial": {
+        "schedule": {
+          "status": "unknown",
+          "timeZone": "Europe/Sofia",
+          "days": []
+        },
+        "sourceURL": "https://www.zhsofia.com/the-space",
+        "area": "Северен център",
+        "music": "Jazz, listening sessions, арт",
+        "pin": "area",
+        "photo": "fallback"
+      },
+      "notes": "",
+      "evidence": {
+        "originalProgram": {
+          "url": "https://ra.co/events/2570748",
+          "date": "2026-12-20",
+          "receipt": "found_via_indexed_web"
+        },
+        "pastDatedProgram": null,
+        "audienceProxy": null,
+        "pricePosition": null,
+        "exampleAdmission": null,
+        "confidenceForActivity": "A"
+      },
+      "sources": {
+        "https://ra.co/events/2570748": "публичен сигнал за дейност",
+        "https://www.zhsofia.com/the-space": "връзка в приложението",
+        "https://www.zhsofia.com/": "контекст/каталог/програма",
+        "https://toprated.bg/marki/zh-jazz-room-otzivi-i-mnenia/": "географски ориентир; виж точността",
+        "https://www.facebook.com/zhjazzroom": "социален профил или hub",
+        "https://www.instagram.com/zh_jazz_room/": "социален профил или hub"
+      },
+      "photographyStatus": "fallback",
+      "reserveReason": "Активна слушателска сцена; резерв до потвърден пин и редовен обществен достъп."
+    }
+  ],
+  "previousIdentities": [
+    {
+      "id": "a8e1f9e4-3c2a-4f3e-9b7d-123456789abc",
+      "name": "Bedroom Premium",
+      "decision": "Обнови → Bedroom Club",
+      "reason": "Преместен клуб на „Иван Вазов“ 12; операторът и афишът потвърждават. Пази UUID.",
+      "proposedSlug": "bedroom"
+    },
+    {
+      "id": "f5e4c3b2-a1d0-4f2e-8c7b-1a2b3c4d5e6f",
+      "name": "EXE Club",
+      "decision": "Архивирай стария запис; добави CLWD отделно",
+      "reason": "Новото място на „Шипка“ 6 се описва като бивш EXE. Старият UUID е вързан към несъгласуван адрес; EXE продължава и като промоутър. Няма безусловно прехвърляне на любими.",
+      "proposedSlug": "clwd"
+    },
+    {
+      "id": "7c6b5a49-3817-46f5-a4b3-2c1d0e9f8a7b",
+      "name": "Carrusel Club",
+      "decision": "Обнови",
+      "reason": "„Раковски“ 108 вместо „Позитано“ 8. Програмно, не фиксиран късен режим. Пази UUID.",
+      "proposedSlug": "carrusel"
+    },
+    {
+      "id": "19f2a3b4-c5d6-47e8-91a2-b3c4d5e6f708",
+      "name": "Bar Friday",
+      "decision": "Обнови → Бар Петък",
+      "reason": "„Гурко“ 21; „Шишман“ 24 е Phi. Пази UUID; часовете на събитията могат да са извън общия график.",
+      "proposedSlug": "bar-friday"
+    },
+    {
+      "id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a607",
+      "name": "One More Bar",
+      "decision": "Задръж извън селекцията",
+      "reason": "Адресът „Шишман“ 12 е документиран от общината, но достатъчно пряко актуално потвърждение за този конкретен адрес не е намерено; не твърдим, че е затворен.",
+      "proposedSlug": null
+    },
+    {
+      "id": "b0a9c8d7-e6f5-4321-9a8b-7c6d5e4f3a21",
+      "name": "Social Club Sofia",
+      "decision": "Изключи: непотвърдена идентичност",
+      "reason": "Не е потвърден действащ обект за стария адрес. Elerium Social Club е на „Дунав“ 25, с отделен UUID.",
+      "proposedSlug": "elerium"
+    },
+    {
+      "id": "c1d2e3f4-a5b6-4789-90ab-cdef12345678",
+      "name": "Tell Me Bar",
+      "decision": "Обнови → Tell Me",
+      "reason": "„Иван Вазов“ 12 вместо „Ангел Кънчев“ 28. Пази UUID; уточни входа при общ адрес.",
+      "proposedSlug": "tellme"
+    },
+    {
+      "id": "d9e8f7a6-b5c4-4321-abcd-ef0123456789",
+      "name": "Terminal 1",
+      "decision": "Изключи: обявено трайно затваряне",
+      "reason": "Архивният сайт не потвърждава работа. Малката Текила на същия номер е друго място, не преименуване; отделен UUID.",
+      "proposedSlug": "tekila"
+    },
+    {
+      "id": "e7f6a5b4-c3d2-4e1f-9a8b-0c1d2e3f4a5b",
+      "name": "PM Club",
+      "decision": "Изключи: недоказан текущ самостоятелен адрес",
+      "reason": "Ретро вечер с името PM в CLWD не означава, че старият клуб приема посетители.",
+      "proposedSlug": null
+    },
+    {
+      "id": "f1e2d3c4-b5a6-4789-90ab-c1d2e3f4a5b6",
+      "name": "V Bar",
+      "decision": "V.Bar е потвърден като текущо място; не мигрирай без проверка",
+      "reason": "Текущият V.Bar е на „Ген. Паренсов“ 13, а старият запис сочи „Патриарх Евтимий“ 16. Предложен отделен UUID, докато не потвърдим същата идентичност.",
+      "proposedSlug": "vbar"
+    },
+    {
+      "id": "0a1b2c3d-4e5f-4678-9abc-def012345678",
+      "name": "Yalta Club",
+      "decision": "Обнови",
+      "reason": "Адресът се запазва, пинът се коригира по общинския източник; програмата е по събитие. Пази UUID.",
+      "proposedSlug": "yalta"
+    },
+    {
+      "id": "1234abcd-5678-4ef0-9abc-def123456789",
+      "name": "Sense Rooftop Bar",
+      "decision": "Обнови",
+      "reason": "Различни официални часове според деня. Коригирай пина към сградата. Пази UUID.",
+      "proposedSlug": "sense"
+    }
+  ]
+}
