@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import NOCTOCore
 
 @MainActor
 final class FavoritesManager: ObservableObject {

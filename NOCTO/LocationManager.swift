@@ -9,7 +9,7 @@ final class LocationManager: NSObject, ObservableObject {
 
     private let manager = CLLocationManager()
     private var hasRequestedAccess = false
-    private var hasRequestedLocationForCurrentAuthorization = false
+    private var hasRequestedAuthorizedLocation = false
 
     override init() {
         super.init()
@@ -31,11 +31,11 @@ final class LocationManager: NSObject, ObservableObject {
         authorizationStatus = manager.authorizationStatus
         switch authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
-            guard hasRequestedAccess, !hasRequestedLocationForCurrentAuthorization else { return }
-            hasRequestedLocationForCurrentAuthorization = true
+            guard hasRequestedAccess, !hasRequestedAuthorizedLocation else { return }
+            hasRequestedAuthorizedLocation = true
             manager.requestLocation()
         default:
-            hasRequestedLocationForCurrentAuthorization = false
+            hasRequestedAuthorizedLocation = false
             lastKnownLocation = nil
         }
     }
