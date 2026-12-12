@@ -18,7 +18,6 @@ struct HomeView: View {
             ScrollView {
                 LazyVStack(spacing: 14) {
                     HeroParallaxCard(title: "NOCTO", subtitle: "Интелигентен гид за нощна София")
-                        .equatable()
                         .padding(.horizontal, 16)
 
                     ForEach(venues) { venue in

@@ -49,6 +49,9 @@ final class CatalogueEvidenceTests: XCTestCase {
         XCTAssertTrue(app.tabBars.buttons["Начало"].waitForExistence(timeout: 25))
         let link = app.buttons.matching(identifier: illuzionID).firstMatch
         XCTAssertTrue(link.waitForExistence(timeout: 20))
+        let subtitle = app.staticTexts["Интелигентен гид за нощна София"].firstMatch
+        XCTAssertTrue(subtitle.exists)
+        XCTAssertGreaterThan(subtitle.frame.height, 45, "Accessibility subtitle should use multiple lines")
         capture("NOCTO-05-Large-Type-Home")
         link.tap()
         XCTAssertTrue(app.staticTexts[fallback].waitForExistence(timeout: 12))

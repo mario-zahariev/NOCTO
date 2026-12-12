@@ -208,6 +208,7 @@ private struct VenueDetailHero: View {
 }
 
 private struct VenueEditorialImage: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let venue: Venue
     let editorial: VenueEditorial
 
@@ -225,13 +226,16 @@ private struct VenueEditorialImage: View {
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
-                    Image(systemName: "moon.stars")
-                        .foregroundStyle(NoctoTheme.accent.opacity(0.6))
-                        .font(.largeTitle)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .accessibilityHidden(true)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Image(systemName: "moon.stars")
+                            .foregroundStyle(NoctoTheme.accent.opacity(0.6))
+                            .font(.largeTitle)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .accessibilityHidden(true)
+                    }
                     Text("Графика на NOCTO · без потвърдена снимка")
                         .font(.caption)
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundStyle(NoctoTheme.textPrimary)
                         .padding(12)
                 }
@@ -266,6 +270,7 @@ private struct VenueDetailSection<Content: View>: View {
 }
 
 private struct VenueDetailRow: View {
+    @ScaledMetric(relativeTo: .footnote) private var iconColumn = 20.0
     let icon: String
     let title: String
     let value: String
@@ -276,7 +281,8 @@ private struct VenueDetailRow: View {
             Image(systemName: icon)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(tint)
-                .frame(width: 20, height: 20)
+                .frame(width: iconColumn, height: iconColumn)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
