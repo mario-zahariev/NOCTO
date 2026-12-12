@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VENUES_PATH = ROOT / "venues.json"
 EDITORIAL_PATH = ROOT / "docs/catalog/editorial-review.json"
 RIGHTS_PATH = ROOT / "docs/catalog/photography-rights.json"
+RESERVE_PATH = ROOT / "docs/catalog/reserve-catalogue.json"
+RELEASE_CATALOGUE_COUNT = 50
 
 ALLOWED_TYPES = {"club", "bar", "lounge", "event", "other"}
 REQUIRED_FIELDS = {
@@ -145,13 +147,39 @@ def validate_editorial(entry, index):
                 fail(f"entry #{index} invalid clock interval")
 
 
+def validate_reserve_index(reserve, review_by_id):
+    expected = {i: row for i, row in review_by_id.items() if row["state"] != "selected"}
+    if not isinstance(reserve, list):
+        fail("reserve catalogue must be an array")
+    seen = set()
+    for row in reserve:
+        if not isinstance(row, dict) or set(row) not in ({"id", "name", "state"}, {"id", "name", "state", "reason"}):
+            fail("invalid reserve catalogue row")
+        identifier = row["id"]
+        if not isinstance(identifier, str) or identifier in seen or identifier not in expected:
+            fail("reserve catalogue has a duplicate, unknown, or selected ID")
+        source = expected[identifier]
+        if (row["name"], row["state"]) != (source["name"], source["state"]):
+            fail(f"reserve identity or state mismatch in {identifier}")
+        if "reason" in row and (not isinstance(row["reason"], str) or not row["reason"].strip()):
+            fail(f"empty reserve reason in {identifier}")
+        seen.add(identifier)
+    if seen != expected.keys():
+        fail("reserve catalogue does not cover every non-selected editorial identity")
+
+
 def validate_catalogue_links(data):
+    if len(data) != RELEASE_CATALOGUE_COUNT:
+        fail(f"editorial release must contain exactly {RELEASE_CATALOGUE_COUNT} records, got {len(data)}")
     review = json.loads(EDITORIAL_PATH.read_text())
     rights = json.loads(RIGHTS_PATH.read_text())
     all_rows = review["records"]
     index = {x["id"].lower(): x for x in all_rows}
     if len(index) != len(all_rows) or set(rights) != set(index):
         fail("duplicate or unmatched editorial / photograph identities")
+    if any(x["state"] not in {"selected", "reserve", "hold_missing_pin"} for x in all_rows):
+        fail("unsupported editorial selection state")
+    validate_reserve_index(json.loads(RESERVE_PATH.read_text()), index)
     bundled = {x["id"].lower(): x for x in data}
     selected = {i for i, x in index.items() if x["state"] == "selected"}
     if set(bundled) != selected:

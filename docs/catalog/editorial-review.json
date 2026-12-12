@@ -599,7 +599,7 @@
       "type": "club",
       "description": "Ресторантът и клубът делят адрес, но афишът определя коя вечер има смисъл да го избереш.",
       "address": "бул. „България“ 1, НДК–Пилоните, София",
-      "state": "selected",
+      "state": "reserve",
       "identityPolicy": "proposed_new",
       "aliases": [],
       "coordinateEvidence": {
@@ -781,7 +781,7 @@
       "type": "lounge",
       "description": "Срещата преди клуба има собствено място, без да се налага всички да продължат нанякъде.",
       "address": "ул. „8-ми декември“ 22, София",
-      "state": "selected",
+      "state": "reserve",
       "identityPolicy": "proposed_new",
       "aliases": [],
       "coordinateEvidence": {
@@ -1631,7 +1631,7 @@
         },
         "pastDatedProgram": {
           "date": "2026-12-06",
-          "url": "https://bilet.bg/en/events/soda-sundays-x-silver-ivanov-9375"
+          "url": "https://bilet.bg/bg/events/blvkcat-at-soda-sunday-event-9327-9327"
         },
         "audienceProxy": null,
         "pricePosition": null,
@@ -1642,7 +1642,8 @@
         "https://bilet.bg/en/events/soda-sundays-x-silver-ivanov-9375": "връзка в приложението",
         "https://www.go-sofia.com/Events/Details/6631": "контекст/каталог/програма",
         "https://kude.bg/obekti/soda/": "географски ориентир; виж точността",
-        "https://www.instagram.com/barsodasofia/": "подкрепящ източник / бележка"
+        "https://www.instagram.com/barsodasofia/": "подкрепящ източник / бележка",
+        "https://bilet.bg/bg/events/blvkcat-at-soda-sunday-event-9327-9327": "Датирана билетна обява за SODA на 6 декември 2026 г."
       },
       "photographyStatus": "fallback",
       "reserveReason": null
@@ -1813,7 +1814,7 @@
       "type": "bar",
       "description": "Подходящ старт, когато искате маса и музика, без още да сте избрали клуб.",
       "address": "ул. „8-ми декември“ 25, София",
-      "state": "selected",
+      "state": "reserve",
       "identityPolicy": "proposed_new",
       "aliases": [],
       "coordinateEvidence": {
@@ -2855,7 +2856,7 @@
       "type": "bar",
       "description": "Градски бар, в който аперитивът на „Паренсов“ може да прерасне в дълга вечер.",
       "address": "ул. „Ген. Паренсов“ 13, София",
-      "state": "selected",
+      "state": "reserve",
       "identityPolicy": "proposed_new_pending_identity_review",
       "aliases": [],
       "coordinateEvidence": {
@@ -3086,8 +3087,8 @@
       "notes": "Българската и английската страница дават различно затваряне.",
       "evidence": {
         "originalProgram": {
-          "url": "https://www.tera-reserve.com/en/events/1910",
-          "date": "2026-12",
+          "url": "https://kitchen59.bg/bg/nye2026/",
+          "date": "2026-12-31",
           "receipt": "retrieved"
         },
         "pastDatedProgram": {
@@ -3108,7 +3109,8 @@
         "https://www.tera-reserve.com/venues/rooftop59": "ценово позициониране, не точна цена",
         "https://visitsofia.bg/en/cityinfrastructure/where-to-stay/hotels/hotel-kitchen-59": "географски ориентир; виж точността",
         "https://kitchen59.bg/bg/rooftop-bar/": "проверка при повторния одит",
-        "https://www.instagram.com/rooftop.59/": "социален профил или hub"
+        "https://www.instagram.com/rooftop.59/": "социален профил или hub",
+        "https://kitchen59.bg/bg/nye2026/": "Официална програма на оператора за rooftop събитието на 31 декември."
       },
       "photographyStatus": "fallback",
       "reserveReason": null
@@ -3387,7 +3389,7 @@
       "type": "bar",
       "description": "По-спокойна точка за събиране в Студентски, когато компанията още не е решила накъде.",
       "address": "ул. „Проф. Александър Фол“ 2, София",
-      "state": "selected",
+      "state": "reserve",
       "identityPolicy": "proposed_new",
       "aliases": [],
       "coordinateEvidence": {
@@ -3524,7 +3526,7 @@
       "slug": "fomo",
       "name": "FOMO the club",
       "type": "club",
-      "description": "Малък клубен избор до „Рила“ за вечери, в които попът и R&B не са в отделни стаи.",
+      "description": "До хотел „Рила“ DJ вечери и концерти сменят жанра според афиша.",
       "address": "ул. „Позитано“ 6, София",
       "state": "selected",
       "identityPolicy": "proposed_new",
@@ -3543,7 +3545,7 @@
         },
         "sourceURL": "https://bilet.bg/en/venues/fomo-the-club-507",
         "area": "Център",
-        "music": "Pop, hip-hop, R&B по афиш",
+        "music": "DJ вечери, поп, хип-хоп, R&B и електронни концерти по афиш",
         "pin": "area",
         "photo": "fallback",
         "entranceHint": "Вход по „Позитано“ до главния вход на хотел „Рила“ според Fest Team. Пощенският адрес на хотела не е втори клуб."

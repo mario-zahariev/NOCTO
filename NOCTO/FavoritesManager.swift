@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import NOCTOCore
 
 @MainActor
 final class FavoritesManager: ObservableObject {
@@ -19,6 +20,10 @@ final class FavoritesManager: ObservableObject {
 
     func isFavorite(_ venueID: UUID) -> Bool {
         favoriteIDs.contains(venueID)
+    }
+
+    func favoriteVenues(in venues: [Venue]) -> [Venue] {
+        venues.filter { favoriteIDs.contains($0.id) }
     }
 
     func toggle(_ venueID: UUID) {

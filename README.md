@@ -17,7 +17,7 @@
 
 ---
 
-NOCTO is a local-first nightlife guide for Sofia: fast venue discovery, clear Night Pulse signal, and zero tracker noise.
+NOCTO is a local-first nightlife guide for Sofia: editorial venue discovery, local favorites, and clear limits on what the catalogue knows.
 
 <details>
 <summary><strong>Technical depth (for contributors)</strong></summary>
@@ -30,10 +30,10 @@ Venue records flow from `venues.json` through `NOCTOCore`'s typed decode-and-val
 
 ## What is NOCTO?
 
-NOCTO is a local-first iOS nightlife app for Sofia. It helps users quickly find relevant venues, track computed local operational signal quality through Night Pulse, and keep favorites persisted on-device.
+NOCTO is a local-first iOS nightlife app for Sofia. It helps users find venues and keep favorites on-device. The candidate bundles an editorial catalogue, not a live feed.
 
 For users:
-- Discover venues across Home, Map, Favorites, and Night Pulse.
+- Browse the editorial selection on Home. View map-eligible venues on Map and saved venues in Favorites. Locations and published schedules can be approximate, disputed, or unknown.
 - Save personal favorites with local persistence (`UserDefaults`).
 - Use proximity-aware ranking with `authorizedWhenInUse` location access.
 
@@ -56,7 +56,7 @@ ContentView
                                     venues.json  (bundle resource)
 
 FavoritesManager      @MainActor · @Published UUID set · UserDefaults persistence
-OperationalSnapshot   pulse index · type mix · latency band · signal confidence
+OperationalSnapshot   local dataset and load diagnostics; not a measure of city activity
 LocationManager       CLLocationManager · authorizedWhenInUse · 100m accuracy
 ```
 
@@ -69,14 +69,14 @@ Malformed payloads and all-invalid datasets fail with typed errors; mixed datase
 | Surface | Implementation |
 |---|---|
 | **Home** | `HomeView` — `HeroParallaxCard` + curated `VenueCard` list |
-| **Map** | `AllVenuesMapView` — MapKit annotations, `NoctoTheme.accent` pins |
+| **Map** | `AllVenuesMapView` — MapKit annotations for map-eligible venues; approximate points are labeled as references |
 | **Favorites** | `FavoritesView` — filtered by `FavoritesManager.isFavorite(_:)` |
-| **Night Pulse** | `NightPulseView` — `OperationalSnapshot` signals: pulse index, type mix, latency, completeness |
+| **Night Pulse** | Legacy diagnostic UI; hidden with the editorial catalogue, which does not start the associated Live Activity |
 | **Profile** | `ProfileView` — Night Pass surface; Admin behind `#if DEBUG` only |
 
-### Night Pulse Signals
+### Legacy diagnostics (not live)
 
-- **Pulse index** — composite activity score for the active venue dataset.
+- **Pulse index** — legacy statistic computed from local catalogue and app state. It does not measure attendance, opening status, or city activity.
 - **Type mix** — distribution across venue categories (`club`, `bar`, `lounge`, `event`, `other`).
 - **Latency band** — duration of the local load operation; it does not measure data freshness.
 - **Completeness** — share of populated display fields in the validated venue dataset; it does not measure real-world accuracy.
@@ -103,7 +103,7 @@ NOCTO/
 ├── ContentView.swift           Root composition — async venue load, owns FavoritesManager
 ├── HomeView.swift              HeroParallaxCard + venue list, NavigationStack
 ├── VenueDetailView.swift       MapKit single-venue map, address, working hours
-├── AllVenuesMapView.swift      Full-map MKCoordinateRegion, all venue annotations
+├── AllVenuesMapView.swift      Full-map MKCoordinateRegion, map-eligible annotations
 ├── FavoritesView.swift         Filtered venue list, ContentUnavailableView on empty
 ├── NightPulseView.swift        OperationalSnapshot cards — hero, signals, type mix, quality
 ├── ProfileView.swift           Night Pass identity + metrics; Admin link (#if DEBUG)
@@ -136,7 +136,7 @@ Tests/NOCTOCoreTests/
 └── VenueRepositoryCoreTests    valid payload · invalid JSON · all-invalid venue entries
 
 scripts/
-├── validate_venues_json.py     9 required fields · UUID · coordinate range · ≥10 entries
+├── validate_venues_json.py     legacy and editorial inputs · UUID · catalogue/rights consistency
 └── ci/check_firebase_detached.sh  Guards Firebase detachment and example plist placeholder values
 ```
 
@@ -167,7 +167,7 @@ let venues = try LocalVenueRepository().loadVenues()
 import NOCTOCore
 
 let venues = try VenueRepositoryCore().decode(from: data)
-// throws .invalidJSON or .noValidVenues — never silently degrades
+// throws for invalid JSON, duplicate valid IDs or a dataset with no valid records
 ```
 
 ---
@@ -194,18 +194,18 @@ Every record in `venues.json` must satisfy `scripts/validate_venues_json.py` and
 ```json
 {
   "id":           "A8E1F9E4-3C2A-4F3E-9B7D-123456789ABC",
-  "name":         "Bedroom Premium",
-  "imageName":    "bedroom",
+  "name":         "Fixture Club",
+  "imageName":    "fixture",
   "type":         "club",
   "description":  "Премиум клубно преживяване с фокус върху house и melodic nights.",
   "latitude":     42.6977,
   "longitude":    23.3219,
-  "address":      "бул. Витоша 12, София",
+  "address":      "Example address",
   "workingHours": "22:00-06:00"
 }
 ```
 
-All nine fields are required. `imageName` and `description` are validated as non-empty strings. `VenueCore.isValid` re-enforces non-empty `name` and coordinate bounds at runtime. The Python validator additionally requires a minimum of 10 entries in the dataset.
+The legacy JSON shape above is illustrative only; it is not a real venue record. The editorial catalogue adds structured schedule, provenance and coordinate precision. Published schedules do not establish current opening status. A map reference does not attest to an entrance; hidden entries do not receive a map pin. Blank legacy hours in editorial records are intentional. See [the catalogue contract](docs/catalog/README.md) for validation and photo rules.
 
 **Venue types:** `club` · `bar` · `lounge` · `event` · `other`
 
@@ -213,7 +213,7 @@ All nine fields are required. `imageName` and `description` are validated as non
 
 ## CI Pipeline
 
-Four gates run on every push to `main` and every pull request. All four must pass.
+The following commands run core checks locally. GitHub CI also runs lint, security and simulator visual gates; applicability is defined in the workflows.
 
 ```zsh
 # 1. Firebase detachment guard
@@ -288,11 +288,11 @@ cp NOCTO/GoogleService-Info.plist.example NOCTO/GoogleService-Info.plist
 
 | Area | Status | Next |
 |---|---|---|
-| Local venue intelligence | ✦ Active | Expand `OperationalSnapshot` Night Pulse signals |
+| Local venue intelligence | ✦ Active | Preserve provenance and avoid unsupported live claims |
 | Profile · Night Pass | ✦ Active | Real user state and preference persistence |
 | Admin | ✦ Done (Dev-only) | Keep `#if DEBUG` gate in `ProfileView`; keep it out of consumer navigation |
 | Remote backend | ◯ Planned | Define `VenueDataSource` remote adapter contract first |
-| UI coverage | ◯ Planned | Snapshot and smoke tests for key surfaces |
+| UI coverage | ◯ Planned | Maintain simulator snapshots and verify release behavior on device |
 
 ---
 

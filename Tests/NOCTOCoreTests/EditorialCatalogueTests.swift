@@ -12,7 +12,7 @@ final class EditorialCatalogueTests: XCTestCase {
 
     func testEditorialCatalogueDecodesLocalDataWithoutNetwork() throws {
         let selection = try catalogue()
-        XCTAssertGreaterThan(selection.count, 12)
+        XCTAssertEqual(selection.count, 50)
         XCTAssertEqual(Set(selection.map(\.id)).count, selection.count)
         XCTAssertTrue(selection.allSatisfy { $0.editorial?.source != nil && $0.workingHours.isEmpty })
         let club = try XCTUnwrap(selection.first { $0.name == "Illuzion" })

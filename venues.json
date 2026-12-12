@@ -269,66 +269,6 @@
     }
   },
   {
-    "id": "bb27ff3a-8343-58b5-9bc4-8169b1ec64d8",
-    "name": "AURA by Bamboo RestoClub",
-    "imageName": "",
-    "type": "club",
-    "description": "Ресторантът и клубът делят адрес, но афишът определя коя вечер има смисъл да го избереш.",
-    "latitude": 42.6849006,
-    "longitude": 23.3189771,
-    "address": "бул. „България“ 1, НДК–Пилоните, София",
-    "workingHours": "",
-    "editorial": {
-      "schedule": {
-        "status": "weekly",
-        "timeZone": "Europe/Sofia",
-        "days": [
-          {
-            "day": "mon",
-            "opens": "10:00",
-            "closes": "03:00"
-          },
-          {
-            "day": "tue",
-            "opens": "10:00",
-            "closes": "03:00"
-          },
-          {
-            "day": "wed",
-            "opens": "10:00",
-            "closes": "03:00"
-          },
-          {
-            "day": "thu",
-            "opens": "10:00",
-            "closes": "03:00"
-          },
-          {
-            "day": "fri",
-            "opens": "10:00",
-            "closes": "03:00"
-          },
-          {
-            "day": "sat",
-            "opens": "10:00",
-            "closes": "03:00"
-          },
-          {
-            "day": "sun",
-            "opens": "10:00",
-            "closes": "03:00"
-          }
-        ]
-      },
-      "sourceURL": "https://bambooclubs.bg/aura/",
-      "area": "НДК / широк център",
-      "music": "Попфолк, commercial, програма по вечери",
-      "pin": "hidden",
-      "photo": "fallback",
-      "scheduleSourceURL": "https://bambooclubs.bg/aura/"
-    }
-  },
-  {
     "id": "f8a2a711-119b-5d5d-9e8b-f80e746b0f9f",
     "name": "Joy Station",
     "imageName": "",
@@ -386,66 +326,6 @@
       "pin": "area",
       "photo": "fallback",
       "scheduleSourceURL": "https://www.joystation.bg/"
-    }
-  },
-  {
-    "id": "19f8b337-e68d-5914-adfd-7909941357a2",
-    "name": "Story Bar & Dinner",
-    "imageName": "",
-    "type": "lounge",
-    "description": "Срещата преди клуба има собствено място, без да се налага всички да продължат нанякъде.",
-    "latitude": 42.65197,
-    "longitude": 23.34384,
-    "address": "ул. „8-ми декември“ 22, София",
-    "workingHours": "",
-    "editorial": {
-      "schedule": {
-        "status": "weekly",
-        "timeZone": "Europe/Sofia",
-        "days": [
-          {
-            "day": "mon",
-            "opens": "10:00",
-            "closes": "02:00"
-          },
-          {
-            "day": "tue",
-            "opens": "10:00",
-            "closes": "02:00"
-          },
-          {
-            "day": "wed",
-            "opens": "10:00",
-            "closes": "02:00"
-          },
-          {
-            "day": "thu",
-            "opens": "10:00",
-            "closes": "02:00"
-          },
-          {
-            "day": "fri",
-            "opens": "10:00",
-            "closes": "02:00"
-          },
-          {
-            "day": "sat",
-            "opens": "10:00",
-            "closes": "02:00"
-          },
-          {
-            "day": "sun",
-            "opens": "10:00",
-            "closes": "02:00"
-          }
-        ]
-      },
-      "sourceURL": "https://www.storybardinner.com/",
-      "area": "Студентски град",
-      "music": "Партита по програма; без постоянен жанр",
-      "pin": "area",
-      "photo": "fallback",
-      "scheduleSourceURL": "https://www.storybardinner.com/"
     }
   },
   {
@@ -885,29 +765,6 @@
       "sourceURL": "https://liquidmarket.bg/events/liquid-market-sofia-2026/",
       "area": "Център",
       "music": "Speakeasy коктейли; жанр непотвърден",
-      "pin": "area",
-      "photo": "fallback"
-    }
-  },
-  {
-    "id": "62e21af2-d633-5f13-93b5-a671d32ebbcf",
-    "name": "Umbrella Bar Sofia",
-    "imageName": "",
-    "type": "bar",
-    "description": "Подходящ старт, когато искате маса и музика, без още да сте избрали клуб.",
-    "latitude": 42.6518401,
-    "longitude": 23.3468734,
-    "address": "ул. „8-ми декември“ 25, София",
-    "workingHours": "",
-    "editorial": {
-      "schedule": {
-        "status": "unknown",
-        "timeZone": "Europe/Sofia",
-        "days": []
-      },
-      "sourceURL": "https://umbrellabarsofia.com/",
-      "area": "Студентски град",
-      "music": "Бар, клубни формати по програма",
       "pin": "area",
       "photo": "fallback"
     }
@@ -1383,29 +1240,6 @@
     }
   },
   {
-    "id": "57a36fd5-bfca-57e4-9097-79eae57b8ccb",
-    "name": "V.Bar",
-    "imageName": "",
-    "type": "bar",
-    "description": "Градски бар, в който аперитивът на „Паренсов“ може да прерасне в дълга вечер.",
-    "latitude": 42.689932,
-    "longitude": 23.328579,
-    "address": "ул. „Ген. Паренсов“ 13, София",
-    "workingHours": "",
-    "editorial": {
-      "schedule": {
-        "status": "conflicting",
-        "timeZone": "Europe/Sofia",
-        "days": []
-      },
-      "sourceURL": "https://vbar.bg/",
-      "area": "Център",
-      "music": "Коктейли и social формат; музика по програма",
-      "pin": "area",
-      "photo": "fallback"
-    }
-  },
-  {
     "id": "e5fb5ba9-2fdc-512d-9b13-f960aff1f8e5",
     "name": "MagicBar Sofia",
     "imageName": "",
@@ -1589,35 +1423,11 @@
     }
   },
   {
-    "id": "ad474f94-f539-572c-a557-5dac61b1199b",
-    "name": "Sky Lounge Sofia",
-    "imageName": "",
-    "type": "bar",
-    "description": "По-спокойна точка за събиране в Студентски, когато компанията още не е решила накъде.",
-    "latitude": 42.65083,
-    "longitude": 23.34054,
-    "address": "ул. „Проф. Александър Фол“ 2, София",
-    "workingHours": "",
-    "editorial": {
-      "schedule": {
-        "status": "unknown",
-        "timeZone": "Europe/Sofia",
-        "days": []
-      },
-      "sourceURL": "https://skylounge.bg/",
-      "area": "Студентски град",
-      "music": "Балкански партита по програма",
-      "pin": "area",
-      "photo": "fallback",
-      "entranceHint": "Потвърдена балканска програма; event lounge, не rooftop клуб. Часовете са по вторични източници."
-    }
-  },
-  {
     "id": "da98af39-87e1-50f2-8dd4-62a114b58a21",
     "name": "FOMO the club",
     "imageName": "",
     "type": "club",
-    "description": "Малък клубен избор до „Рила“ за вечери, в които попът и R&B не са в отделни стаи.",
+    "description": "До хотел „Рила“ DJ вечери и концерти сменят жанра според афиша.",
     "latitude": 42.695408,
     "longitude": 23.323128,
     "address": "ул. „Позитано“ 6, София",
@@ -1630,7 +1440,7 @@
       },
       "sourceURL": "https://bilet.bg/en/venues/fomo-the-club-507",
       "area": "Център",
-      "music": "Pop, hip-hop, R&B по афиш",
+      "music": "DJ вечери, поп, хип-хоп, R&B и електронни концерти по афиш",
       "pin": "area",
       "photo": "fallback",
       "entranceHint": "Вход по „Позитано“ до главния вход на хотел „Рила“ според Fest Team. Пощенският адрес на хотела не е втори клуб."

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "bb27ff3a-8343-58b5-9bc4-8169b1ec64d8",
+    "name": "AURA by Bamboo RestoClub",
+    "state": "reserve",
+    "reason": "Има датирани събития, но пинът е скрит, а едноименният организатор усложнява установяването на физическия обект."
+  },
+  {
+    "id": "19f8b337-e68d-5914-adfd-7909941357a2",
+    "name": "Story Bar & Dinner",
+    "state": "reserve",
+    "reason": "Един сигнал за студентско парти, без второ потвърждение за редовна нощна програма; подборът запазва други места в района."
+  },
+  {
+    "id": "62e21af2-d633-5f13-93b5-a671d32ebbcf",
+    "name": "Umbrella Bar Sofia",
+    "state": "reserve",
+    "reason": "Посоченият източник е квартален обзор, не датирана програма на самото заведение."
+  },
+  {
+    "id": "57a36fd5-bfca-57e4-9097-79eae57b8ccb",
+    "name": "V.Bar",
+    "state": "reserve",
+    "reason": "Връзката с историческата идентичност остава непотвърдена; директорията сама по себе си не установява датирана програма."
+  },
+  {
+    "id": "ae242187-4cad-5b2b-971d-b5100d122a36",
+    "name": "Bar Pineapple Express",
+    "state": "hold_missing_pin"
+  },
+  {
+    "id": "dc96a607-30f7-50fb-bd32-8a513d124bb5",
+    "name": "The 1 Exclusive",
+    "state": "reserve"
+  },
+  {
+    "id": "ad474f94-f539-572c-a557-5dac61b1199b",
+    "name": "Sky Lounge Sofia",
+    "state": "reserve",
+    "reason": "Датираното парти е потвърдено, но втори независим сигнал за редовна актуална програма не е установен. Селекцията запазва други rooftop места."
+  },
+  {
+    "id": "b272e95f-ea96-5bdf-a67b-82f447c5ee40",
+    "name": "The Scene Rooftop Bar & Terrace",
+    "state": "reserve"
+  },
+  {
+    "id": "55553eef-9024-5c90-81f5-88ea92d52972",
+    "name": "Phi Cocktail Bar",
+    "state": "reserve"
+  },
+  {
+    "id": "2795c07a-3b32-5990-a14a-fd6f91c823d6",
+    "name": "PUBLIC",
+    "state": "reserve"
+  },
+  {
+    "id": "bac51900-e66c-5340-91cc-f18dbc4525b6",
+    "name": "Souterrain Bar",
+    "state": "reserve"
+  },
+  {
+    "id": "a10db161-f248-55cd-93a0-617cc2741887",
+    "name": "Bar Coba",
+    "state": "reserve"
+  },
+  {
+    "id": "288f544a-6dfe-5d6d-a5cc-c3a06d90c315",
+    "name": "Eddie Sicoy Bar",
+    "state": "reserve"
+  },
+  {
+    "id": "cf4769f9-da6f-5153-98c8-9a8745e9c1a6",
+    "name": "Bar Road 66",
+    "state": "reserve"
+  },
+  {
+    "id": "a9049d80-2359-55d9-bab5-63b7d8cf406e",
+    "name": "Delta Blues Bar",
+    "state": "reserve"
+  },
+  {
+    "id": "124c298a-1532-5cab-9eea-bb8cd647049b",
+    "name": "Rabbit Hole",
+    "state": "reserve"
+  },
+  {
+    "id": "e5cabff5-6a89-5695-ac6e-baaf17a17b4b",
+    "name": "Ж Jazz Room",
+    "state": "reserve"
+  }
+]

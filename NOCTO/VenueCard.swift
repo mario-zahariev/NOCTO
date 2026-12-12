@@ -7,6 +7,7 @@ struct VenueCard: View {
     let badge: NOCTOVenueBadge?
     let onToggleFavorite: () -> Void
     var detailFavorites: FavoritesManager?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -28,6 +29,8 @@ struct VenueCard: View {
                         .frame(width: 32, height: 32)
                         .background(NoctoTheme.cardBorder.opacity(0.36))
                         .clipShape(Circle())
+                        .frame(minWidth: venue.editorial == nil ? 32 : 44, minHeight: venue.editorial == nil ? 32 : 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
@@ -69,7 +72,7 @@ struct VenueCard: View {
         Text(venue.name)
             .font(.title3.weight(.semibold))
             .foregroundStyle(NoctoTheme.textPrimary)
-            .lineLimit(2)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -117,6 +120,7 @@ struct VenueCard: View {
 }
 
 private struct VenueMetaRow: View {
+    @ScaledMetric(relativeTo: .caption) private var iconColumn = 14.0
     let icon: String
     let text: String
 
@@ -125,7 +129,8 @@ private struct VenueMetaRow: View {
             Image(systemName: icon)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(NoctoTheme.accent)
-                .frame(width: 14, alignment: .leading)
+                .frame(width: iconColumn, alignment: .leading)
+                .accessibilityHidden(true)
 
             Text(text)
                 .font(.footnote)
