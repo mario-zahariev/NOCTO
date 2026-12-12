@@ -4,8 +4,18 @@ import XCTest
 
 @MainActor
 final class ScreenSnapshotTests: SnapshotTestCase {
-    func testHomeView_snapshot() {
-        let favorites = VisualFixtures.favoritesManager(favoriteIDs: [VisualFixtures.venueIDs[0]])
+    func testHomeView_snapshot() throws {
+        let suiteName = "NOCTOUITests.FavoritesReload.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let venueID = VisualFixtures.venueIDs[0]
+        FavoritesManager(defaults: defaults).toggle(venueID)
+
+        // Build the same snapshot with a newly restored favorites store.
+        let favorites = FavoritesManager(defaults: defaults)
+        XCTAssertEqual(favorites.favoriteIDs, [venueID])
+
         let view = HomeView(venues: VisualFixtures.venues, favorites: favorites)
         assertSnapshot(of: view, named: "home_view", viewport: .iPhone16Pro)
     }

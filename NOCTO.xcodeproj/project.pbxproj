@@ -45,10 +45,6 @@
 		C821ED3724108825A03FE113 /* NOCTOLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6080975210EC2F04DAE4B11D /* NOCTOLiveActivityWidget.swift */; };
 		EA83B75F781AB87BDD119D8B /* LiveActivitySignalViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF98ECE38605E376996AE93B /* LiveActivitySignalViews.swift */; };
 		C0DE00700000000000000001 /* ProximityRanker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00700000000000000002 /* ProximityRanker.swift */; };
-		CD1200810000000000000001 /* CatalogueEvidenceTests.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = CD1200810000000000000002 /* CatalogueEvidenceTests.swift */;
-		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -121,14 +117,6 @@
 		F494849DDA3D18056B26211D /* NOCTOUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NOCTOUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF98ECE38605E376996AE93B /* LiveActivitySignalViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivitySignalViews.swift; sourceTree = "<group>"; };
 		C0DE00700000000000000002 /* ProximityRanker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProximityRanker.swift; sourceTree = "<group>"; };
-		CD1200810000000000000002 /* CatalogueEvidenceTests.swift */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift; path = NOCTOCatalogueEvidence/CatalogueEvidenceTests.swift; sourceTree = "<group>";
-		};
-		CD1200810000000000000003 /* NOCTOCatalogueEvidence.xctest */ = {
-			isa = PBXFileReference;
-			explicitFileType = wrapper.cfbundle; path = NOCTOCatalogueEvidence.xctest; sourceTree = BUILT_PRODUCTS_DIR;
-		};
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -175,7 +163,6 @@
 				B9481C472EEB858500B13953 /* Products */,
 				55D1B5F76190187B24FFA27D /* NOCTOWidgetExtension */,
 				C532FB832EC5C54A77122E15 /* NOCTOUITests */,
-				CD1200810000000000000002 /* CatalogueEvidenceTests.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -185,7 +172,6 @@
 				B9481C462EEB858500B13953 /* NOCTO.app */,
 				0DB023192249A8E459FDE968 /* NOCTOWidgetExtension.appex */,
 				F494849DDA3D18056B26211D /* NOCTOUITests.xctest */,
-				CD1200810000000000000003 /* NOCTOCatalogueEvidence.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -306,17 +292,6 @@
 			productReference = 0DB023192249A8E459FDE968 /* NOCTOWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		CD1200810000000000000005 /* NOCTOCatalogueEvidence */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = CD1200810000000000000006 /* NOCTOCatalogueEvidence */;
-			buildPhases = (CD1200810000000000000004 /* Sources */,);
-			buildRules = ();
-			dependencies = (CD120081000000000000000B /* PBXTargetDependency */,);
-			name = NOCTOCatalogueEvidence;
-			productName = NOCTOCatalogueEvidence;
-			productReference = CD1200810000000000000003 /* NOCTOCatalogueEvidence.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -353,7 +328,6 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CD1200810000000000000005 /* NOCTOCatalogueEvidence */,
 				B9481C452EEB858500B13953 /* NOCTO */,
 				F8EF3B568D3FD9F99BA382A8 /* NOCTOWidgetExtension */,
 				D2A3B784B07C51C86C2D734C /* NOCTOUITests */,
@@ -443,12 +417,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		CD1200810000000000000004 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (CD1200810000000000000001 /* CatalogueEvidenceTests.swift in Sources */,);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -463,10 +431,6 @@
 			name = NOCTOWidgetExtension;
 			target = F8EF3B568D3FD9F99BA382A8 /* NOCTOWidgetExtension */;
 			targetProxy = CE47C572AB9B4AD431727409 /* PBXContainerItemProxy */;
-		};
-		CD120081000000000000000B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = B9481C452EEB858500B13953 /* NOCTO */;
 		};
 /* End PBXTargetDependency section */
 
@@ -751,32 +715,6 @@
 			};
 			name = Release;
 		};
-		CD1200810000000000000007 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mario.NOCTO.CatalogueEvidence;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = NOCTO;
-			};
-			name = Debug;
-		};
-		CD1200810000000000000008 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mario.NOCTO.CatalogueEvidence;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = NOCTO;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -813,12 +751,6 @@
 				7DFCB810F8AE7A7D8CAC1212 /* Release */,
 				453E7878114BE318B9F04878 /* Debug */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		CD1200810000000000000006 /* NOCTOCatalogueEvidence */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (CD1200810000000000000007 /* Debug */, CD1200810000000000000008 /* Release */,);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
