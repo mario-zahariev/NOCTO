@@ -6,6 +6,8 @@ struct VenueCard: View {
     let isFavorite: Bool
     let badge: NOCTOVenueBadge?
     let onToggleFavorite: () -> Void
+    var detailFavorites: FavoritesManager?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -27,38 +29,32 @@ struct VenueCard: View {
                         .frame(width: 32, height: 32)
                         .background(NoctoTheme.cardBorder.opacity(0.36))
                         .clipShape(Circle())
+                        .frame(minWidth: venue.editorial == nil ? 32 : 44, minHeight: venue.editorial == nil ? 32 : 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
             }
 
-            Text(venue.name)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(NoctoTheme.textPrimary)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
+            if let detailFavorites {
+                NavigationLink {
+                    VenueDetailView(venue: venue, favorites: detailFavorites)
+                } label: {
+                    venueTitle
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("venue-details-\(venue.id.uuidString)")
+            } else {
+                venueTitle
+            }
 
             VStack(alignment: .leading, spacing: 8) {
                 VenueMetaRow(icon: "mappin.and.ellipse", text: venue.address)
-                VenueMetaRow(icon: "clock", text: "Работно време: \(venue.workingHours)")
+                VenueMetaRow(icon: "clock", text: venue.scheduleLabel)
             }
 
-            HStack(spacing: 8) {
-                venueBadge(
-                    icon: "waveform.path.ecg",
-                    text: venue.signalLabel,
-                    tint: NoctoTheme.accent,
-                    accessibilityLabel: "Сигнал: \(venue.signalLabel)"
-                )
-
-                if let badge {
-                    venueBadge(
-                        icon: badge.systemImage,
-                        text: badge.label,
-                        tint: NoctoTheme.ultraviolet,
-                        accessibilityLabel: "Насока: \(badge.label)"
-                    )
-                }
+            if venue.editorial == nil {
+                legacyBadges
             }
         }
         .padding(16)
@@ -70,6 +66,34 @@ struct VenueCard: View {
                 .stroke(NoctoTheme.cardBorder, lineWidth: 1)
         )
         .microFeedback()
+    }
+
+    private var venueTitle: some View {
+        Text(venue.name)
+            .font(.title3.weight(.semibold))
+            .foregroundStyle(NoctoTheme.textPrimary)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var legacyBadges: some View {
+        HStack(spacing: 8) {
+            venueBadge(
+                icon: "waveform.path.ecg",
+                text: venue.signalLabel,
+                tint: NoctoTheme.accent,
+                accessibilityLabel: "Сигнал: \(venue.signalLabel)"
+            )
+
+            if let badge {
+                venueBadge(
+                    icon: badge.systemImage,
+                    text: badge.label,
+                    tint: NoctoTheme.ultraviolet,
+                    accessibilityLabel: "Насока: \(badge.label)"
+                )
+            }
+        }
     }
 
     private func venueBadge(
@@ -96,6 +120,7 @@ struct VenueCard: View {
 }
 
 private struct VenueMetaRow: View {
+    @ScaledMetric(relativeTo: .caption) private var iconColumn = 14.0
     let icon: String
     let text: String
 
@@ -104,7 +129,8 @@ private struct VenueMetaRow: View {
             Image(systemName: icon)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(NoctoTheme.accent)
-                .frame(width: 14, alignment: .leading)
+                .frame(width: iconColumn, alignment: .leading)
+                .accessibilityHidden(true)
 
             Text(text)
                 .font(.footnote)

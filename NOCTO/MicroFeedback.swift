@@ -2,18 +2,19 @@ import SwiftUI
 
 struct MicroFeedback: ViewModifier {
     @GestureState private var isPressed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isScrollInteractionActive) private var isScrollInteractionActive
 
     func body(content: Content) -> some View {
-        let shouldApplyPressFeedback = isPressed && !isScrollInteractionActive
+        let shouldApplyPressFeedback = !reduceMotion && isPressed && !isScrollInteractionActive
 
         content
             .scaleEffect(shouldApplyPressFeedback ? 0.985 : 1)
-            .animation(.easeOut(duration: 0.1), value: shouldApplyPressFeedback)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: shouldApplyPressFeedback)
             .simultaneousGesture(
                 DragGesture(minimumDistance: 0)
                     .updating($isPressed) { _, state, _ in
-                        guard !isScrollInteractionActive else { return }
+                        guard !reduceMotion, !isScrollInteractionActive else { return }
                         state = true
                     }
             )

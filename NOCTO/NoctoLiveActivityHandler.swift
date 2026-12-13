@@ -16,8 +16,8 @@ final class NoctoLiveActivityHandler {
 
     private init() {}
 
-    func sync(with snapshot: OperationalSnapshot) async {
-        if !Self.isEnabledForCurrentProcess {
+    func sync(with snapshot: OperationalSnapshot, catalogueOnly: Bool = false) async {
+        if catalogueOnly || !Self.isEnabledForCurrentProcess {
             await cleanupActivitiesWhenDisabled()
             return
         }

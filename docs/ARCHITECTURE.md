@@ -8,7 +8,7 @@ NOCTO is a local-first Swift/iOS app. The code remains the source of truth; this
 - Shared venue decoding and validation live in `Sources/NOCTOCore/`.
 - `venues.json` is the active local venue data source.
 - `Firebase` is detached from runtime, target linkage, and tracked production resources.
-- `OperationalSnapshot` computes local signals for `Пулс` and `Админ`.
+- `OperationalSnapshot` computes local dataset diagnostics. `Пулс` is hidden and the associated Live Activity is suppressed with editorial data. The debug admin surface is not consumer navigation.
 
 ## Layers
 
@@ -30,7 +30,7 @@ NOCTO is a local-first Swift/iOS app. The code remains the source of truth; this
 5. Views receive clean `Venue` models, not raw JSON.
 6. `ContentView`, `HomeView`, and `FavoritesView` call `FavoritesManager` for favorite state reads and mutations.
 7. `FavoritesManager` persists favorite venue UUIDs locally in `UserDefaults`.
-8. `OperationalSnapshot` derives local operational signals from validated venue and app state.
+8. `OperationalSnapshot` derives local diagnostics from validated venue and app state, not observations of the city. Editorial schedule and map trust are read from their own typed fields.
 
 ## Local-First Boundaries
 
@@ -43,7 +43,7 @@ NOCTO is a local-first Swift/iOS app. The code remains the source of truth; this
 
 ## Firebase Posture
 
-Firebase remains detached until a remote data path has product value and an implemented adapter contract.
+Firebase remains detached. A dormant adapter alone does not establish a production backend or authorize activation.
 
 Current decision:
 

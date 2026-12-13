@@ -6,7 +6,7 @@ struct FavoritesView: View {
     @ObservedObject var favorites: FavoritesManager
 
     private var favoriteVenues: [Venue] {
-        venues.filter { favorites.isFavorite($0.id) }
+        favorites.favoriteVenues(in: venues)
     }
 
     var body: some View {
@@ -16,29 +16,43 @@ struct FavoritesView: View {
                     ContentUnavailableView(
                         "Няма запазени места",
                         systemImage: "heart.slash",
-                        description: Text("Запазвай места от Начало или Карта и ги дръж тук за вечерта.")
+                        description: Text("Запазвай места от „Начало“ и ги дръж тук за вечерта.")
                     )
                 } else {
                     ScrollView {
                         LazyVStack(spacing: 14) {
                             ForEach(favoriteVenues) { venue in
-                                NavigationLink {
-                                    VenueDetailView(venue: venue, favorites: favorites)
-                                } label: {
+                                if venue.editorial != nil {
                                     VenueCard(
                                         venue: venue,
                                         isFavorite: true,
-                                        badge: VenueSignalResolver.badge(for: venue),
+                                        badge: nil,
                                         onToggleFavorite: {
-                                            withAnimation {
-                                                favorites.toggle(venue.id)
-                                            }
+                                            favorites.toggle(venue.id)
                                             Haptics.tap()
-                                        }
+                                        },
+                                        detailFavorites: favorites
                                     )
+                                    .padding(.horizontal, 16)
+                                } else {
+                                    NavigationLink {
+                                        VenueDetailView(venue: venue, favorites: favorites)
+                                    } label: {
+                                        VenueCard(
+                                            venue: venue,
+                                            isFavorite: true,
+                                            badge: VenueSignalResolver.badge(for: venue),
+                                            onToggleFavorite: {
+                                                withAnimation {
+                                                    favorites.toggle(venue.id)
+                                                }
+                                                Haptics.tap()
+                                            }
+                                        )
+                                    }
+                                    .buttonStyle(.plain)
+                                    .padding(.horizontal, 16)
                                 }
-                                .buttonStyle(.plain)
-                                .padding(.horizontal, 16)
                             }
                         }
                         .padding(.vertical, 10)

@@ -1,4 +1,5 @@
 import SwiftUI
+import NOCTOCore
 
 struct ProfileView: View {
     let favoritesCount: Int
@@ -11,8 +12,12 @@ struct ProfileView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     nightPassCard
-                    tonightCard
-                    statusCard
+                    if venues.contains(where: { $0.editorial != nil }) {
+                        catalogueCard
+                    } else {
+                        tonightCard
+                        statusCard
+                    }
 
                     #if DEBUG
                     debugAdminLink
@@ -57,6 +62,15 @@ struct ProfileView: View {
                 profilePill("Дискретен", systemImage: "lock")
                 profilePill("Sofia", systemImage: "moon.stars")
             }
+        }
+        .profileCard()
+    }
+
+    private var catalogueCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel("Редакторски каталог")
+            metricRow("Любими", value: "\(favoritesCount)", systemImage: "heart")
+            metricRow("Данни", value: "Локални, не в реално време", systemImage: "internaldrive")
         }
         .profileCard()
     }
