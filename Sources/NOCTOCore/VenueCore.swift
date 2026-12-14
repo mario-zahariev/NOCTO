@@ -1,8 +1,8 @@
 import Foundation
 import CoreLocation
 
-public struct VenueCore: Codable, Equatable, Identifiable {
-    public enum VenueType: String, Codable, CaseIterable {
+public struct VenueCore: Codable, Equatable, Identifiable, Sendable {
+    public enum VenueType: String, Codable, CaseIterable, Sendable {
         case club
         case bar
         case lounge
@@ -19,6 +19,7 @@ public struct VenueCore: Codable, Equatable, Identifiable {
     public let longitude: Double
     public let address: String
     public let workingHours: String
+    public let editorial: VenueEditorial?
 
     public init(
         id: UUID,
@@ -29,7 +30,8 @@ public struct VenueCore: Codable, Equatable, Identifiable {
         latitude: Double,
         longitude: Double,
         address: String = "",
-        workingHours: String = ""
+        workingHours: String = "",
+        editorial: VenueEditorial? = nil
     ) {
         self.id = id
         self.name = name
@@ -40,6 +42,7 @@ public struct VenueCore: Codable, Equatable, Identifiable {
         self.longitude = longitude
         self.address = address
         self.workingHours = workingHours
+        self.editorial = editorial
     }
 
     public var coordinate: CLLocationCoordinate2D {
@@ -49,10 +52,28 @@ public struct VenueCore: Codable, Equatable, Identifiable {
     public var isValid: Bool {
         !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
             (-90.0...90.0).contains(latitude) &&
-            (-180.0...180.0).contains(longitude)
+            (-180.0...180.0).contains(longitude) && isValidEditorial
     }
 
+    private var isValidEditorial: Bool {
+        guard let editorial else { return true }
+        return editorial.isValid && workingHours.isEmpty &&
+            (42.54...42.84).contains(latitude) &&
+            (23.14...23.57).contains(longitude) &&
+            !address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+            !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+            (editorial.photo == .fallback ? imageName.isEmpty : !imageName.isEmpty)
+    }
+
+    public var scheduleLabel: String {
+        editorial?.schedule.status.label ?? "Работно време: \(workingHours)"
+    }
+
+    public var isMapVisible: Bool { editorial?.pin != .hidden }
+
     public var signalLabel: String {
+        if let editorial { return editorial.schedule.status.label }
+
         if type == .club, let closingTime = Self.normalizedTime(from: workingHours, at: 1) {
             return Self.clampedLabel("Клуб · До \(closingTime)")
         }
@@ -74,6 +95,7 @@ public struct VenueCore: Codable, Equatable, Identifiable {
         case longitude
         case address
         case workingHours
+        case editorial
     }
 
     public init(from decoder: Decoder) throws {
@@ -87,6 +109,7 @@ public struct VenueCore: Codable, Equatable, Identifiable {
         longitude = try container.decode(Double.self, forKey: .longitude)
         address = try container.decodeIfPresent(String.self, forKey: .address) ?? ""
         workingHours = try container.decodeIfPresent(String.self, forKey: .workingHours) ?? ""
+        editorial = try container.decodeIfPresent(VenueEditorial.self, forKey: .editorial)
     }
 
     private static func fallbackLabel(for type: VenueType) -> String {

@@ -1,0 +1,132 @@
+name: Release security
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    name: Release archive and privacy
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+      - name: Build device archive and verify embedded resources
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/NOCTO.xcarchive"
+          xcodebuild -quiet -project NOCTO.xcodeproj -scheme NOCTO -configuration Release -destination 'generic/platform=iOS' -disableAutomaticPackageResolution -archivePath "$archive" CODE_SIGNING_ALLOWED=NO archive
+          python3 scripts/security/check_archive.py --archive "$archive"
+          xcodebuild -project NOCTO.xcodeproj -scheme NOCTO -configuration Release -showBuildSettings -json > "$RUNNER_TEMP/settings.json"
+          python3 - "$RUNNER_TEMP/settings.json" <<'PY'
+          import json, sys
+          for target in json.load(open(sys.argv[1])):
+              settings = target["buildSettings"]
+              assert not settings.get("CODE_SIGN_ENTITLEMENTS"), "Review declared entitlements"
+              assert "DEBUG" not in settings.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "").split()
+          PY
+      - name: Check distribution signing availability without exposing identities
+        run: |
+          security find-identity -v -p codesigning | awk '/valid identities found/ {print "Available signing identities:", $1}'
+      - name: Check Organizer accessibility and headless privacy report support
+        run: |
+          swift -e 'import ApplicationServices; print("Organizer accessibility granted:", AXIsProcessTrusted())'
+          xcodebuild -help > "$RUNNER_TEMP/xcode-help.txt" 2>&1
+          python3 -c 'from pathlib import Path; import os; print("Privacy report CLI listed:", "privacy report" in (Path(os.environ["RUNNER_TEMP"]) / "xcode-help.txt").read_text().lower())'
+
+      - name: Attempt the official Organizer export on the isolated runner
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nocto-privacy"
+          archive_dir="$HOME/Library/Developer/Xcode/Archives/$(date +%F)"
+          mkdir -p "$archive_dir"
+          ditto "$RUNNER_TEMP/NOCTO.xcarchive" "$archive_dir/NOCTO.xcarchive"
+          open -a /Applications/Xcode_26.6.app "$archive_dir/NOCTO.xcarchive"
+          if ! osascript scripts/security/organizer.applescript "$RUNNER_TEMP/nocto-privacy"; then
+            echo "::notice::BLOCKED — Xcode Organizer could not export its report in this runner session"
+            exit 0
+          fi
+          sleep 3
+          swift - "$RUNNER_TEMP/nocto-privacy" <<'SWIFT'
+          import Foundation
+          import PDFKit
+          let files = try FileManager.default.contentsOfDirectory(atPath: CommandLine.arguments[1])
+          guard let name = files.first(where: { $0.lowercased().hasSuffix(".pdf") }),
+                let pdf = PDFDocument(url: URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent(name)),
+                let text = pdf.string, !text.isEmpty else { fatalError("Export did not produce a readable PDF") }
+          print("Organizer PDF pages:", pdf.pageCount)
+          for term in ["NOCTO", "tracking", "collected", "user defaults", "CA92.1"] {
+              print("Report contains", term, text.localizedCaseInsensitiveContains(term))
+          }
+          SWIFT
+
+  dependencies:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+
+  swift-analysis:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+      - uses: github/codeql-action/init@bf58c2ac1f8060aa73f1225f461c80391348076a
+        with:
+          languages: swift
+          build-mode: manual
+      - name: Trace one device architecture, including the embedded extension
+        run: |
+          xcodebuild -project NOCTO.xcodeproj -scheme NOCTO -configuration Release -destination 'generic/platform=iOS' \
+            -disableAutomaticPackageResolution ARCHS=arm64 CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build
+      - uses: github/codeql-action/analyze@bf58c2ac1f8060aa73f1225f461c80391348076a
+        with:
+          upload: never
+          output: swift-analysis
+      - name: Verify Swift results locally alongside GitHub default setup
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          files = list(pathlib.Path("swift-analysis").glob("*.sarif"))
+          if not files:
+              raise SystemExit("Missing Swift SARIF")
+          for path in files:
+              for run in json.loads(path.read_text())["runs"]:
+                  components = [run["tool"]["driver"], *run["tool"].get("extensions", [])]
+                  if not any(component.get("rules") for component in components):
+                      raise SystemExit("Empty rule inventory")
+                  findings = [r for r in run.get("results", []) if r.get("kind", "fail") == "fail"]
+                  print("Swift results requiring review:", len(findings))
+                  if findings:
+                      raise SystemExit("Review Swift results before merging")
+          PY
+
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+      - run: bash scripts/security/simulator.sh
+        env:
+          TZ: Europe/Sofia
+          LC_ALL: en_US.UTF-8

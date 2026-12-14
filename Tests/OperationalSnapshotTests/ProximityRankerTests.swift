@@ -57,3 +57,18 @@ final class ProximityRankerTests: XCTestCase {
         Venue(id: UUID(), name: name, type: .bar, latitude: latitude, longitude: 23.3219, workingHours: hours)
     }
 }
+
+extension ProximityRankerTests {
+    func testEditorialDistanceIsIndependentOfCategoryAndTime() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("venues.json"))
+        let places = try VenueRepositoryCore().decode(from: data, editorialCount: 50).filter(\.isMapVisible)
+        XCTAssertEqual(places.count, 44)
+        for origin in places {
+            let ranked = ProximityRanker.rank(venues: places, from: origin.coordinate)
+            XCTAssertEqual(ranked.first?.id, origin.id, origin.name)
+            XCTAssertEqual(ranked.map(\.distanceMeters), ranked.map(\.distanceMeters).sorted())
+        }
+    }
+}

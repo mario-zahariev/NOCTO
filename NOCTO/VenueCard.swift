@@ -2,12 +2,50 @@ import SwiftUI
 import NOCTOCore
 
 struct VenueCard: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let venue: Venue
+    @ObservedObject var favorites: FavoritesManager
+    let rowIdentifier: String
     let isFavorite: Bool
     let badge: NOCTOVenueBadge?
     let onToggleFavorite: () -> Void
 
     var body: some View {
+        ZStack(alignment: .topTrailing) {
+            NavigationLink {
+                VenueDetailView(venue: venue, favorites: favorites)
+            } label: {
+                content.contentShape(Rectangle())
+            }
+            .buttonStyle(CardPressStyle())
+            .accessibilityIdentifier(rowIdentifier)
+            .accessibilityLabel(venue.name)
+            .accessibilityValue("\(venue.address), \(venue.scheduleLabel)")
+
+            favoriteButton.padding(16)
+        }
+    }
+
+    private var actionSize: CGFloat { venue.editorial == nil ? 32 : 44 }
+
+    private var favoriteButton: some View {
+        Button(action: onToggleFavorite) {
+            Image(systemName: isFavorite ? "heart.fill" : "heart")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(isFavorite ? NoctoTheme.accent : NoctoTheme.textSecondary)
+                .frame(width: 32, height: 32)
+                .background(NoctoTheme.cardBorder.opacity(0.36))
+                .clipShape(Circle())
+                .frame(minWidth: actionSize, minHeight: actionSize)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
+        .accessibilityValue(venue.name)
+        .accessibilityIdentifier("favorite-toggle-\(venue.id.uuidString)")
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center) {
                 Text(venue.type.cardLabel)
@@ -20,46 +58,21 @@ struct VenueCard: View {
 
                 Spacer(minLength: 8)
 
-                Button(action: onToggleFavorite) {
-                    Image(systemName: isFavorite ? "heart.fill" : "heart")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(isFavorite ? NoctoTheme.accent : NoctoTheme.textSecondary)
-                        .frame(width: 32, height: 32)
-                        .background(NoctoTheme.cardBorder.opacity(0.36))
-                        .clipShape(Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(isFavorite ? "Премахни от любими" : "Добави в любими")
+                Color.clear.frame(width: actionSize, height: actionSize).accessibilityHidden(true)
             }
 
             Text(venue.name)
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(NoctoTheme.textPrimary)
-                .lineLimit(2)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: 8) {
                 VenueMetaRow(icon: "mappin.and.ellipse", text: venue.address)
-                VenueMetaRow(icon: "clock", text: "Работно време: \(venue.workingHours)")
+                VenueMetaRow(icon: "clock", text: venue.scheduleLabel)
             }
 
-            HStack(spacing: 8) {
-                venueBadge(
-                    icon: "waveform.path.ecg",
-                    text: venue.signalLabel,
-                    tint: NoctoTheme.accent,
-                    accessibilityLabel: "Сигнал: \(venue.signalLabel)"
-                )
-
-                if let badge {
-                    venueBadge(
-                        icon: badge.systemImage,
-                        text: badge.label,
-                        tint: NoctoTheme.ultraviolet,
-                        accessibilityLabel: "Насока: \(badge.label)"
-                    )
-                }
-            }
+            if venue.editorial == nil { legacyBadges }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,7 +82,25 @@ struct VenueCard: View {
             RoundedRectangle(cornerRadius: 16)
                 .stroke(NoctoTheme.cardBorder, lineWidth: 1)
         )
-        .microFeedback()
+    }
+
+    private var legacyBadges: some View {
+        HStack(spacing: 8) {
+            venueBadge(
+                icon: "waveform.path.ecg",
+                text: venue.signalLabel,
+                tint: NoctoTheme.accent,
+                accessibilityLabel: "Сигнал: \(venue.signalLabel)"
+            )
+            if let badge {
+                venueBadge(
+                    icon: badge.systemImage,
+                    text: badge.label,
+                    tint: NoctoTheme.ultraviolet,
+                    accessibilityLabel: "Насока: \(badge.label)"
+                )
+            }
+        }
     }
 
     private func venueBadge(
@@ -96,6 +127,7 @@ struct VenueCard: View {
 }
 
 private struct VenueMetaRow: View {
+    @ScaledMetric(relativeTo: .caption) private var iconColumn = 14.0
     let icon: String
     let text: String
 
@@ -104,7 +136,8 @@ private struct VenueMetaRow: View {
             Image(systemName: icon)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(NoctoTheme.accent)
-                .frame(width: 14, alignment: .leading)
+                .frame(width: iconColumn, alignment: .leading)
+                .accessibilityHidden(true)
 
             Text(text)
                 .font(.footnote)

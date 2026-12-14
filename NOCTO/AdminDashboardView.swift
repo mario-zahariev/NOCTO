@@ -11,9 +11,13 @@ struct AdminDashboardView: View {
             List {
                 Section("Преглед") {
                     statRow("Общо места", value: "\(venues.count)")
-                    statRow("Любими", value: "\(favorites.favoriteIDs.count)")
-                    statRow("Късни места", value: "\(snapshot.lateNightVenueCount)")
-                    statRow("Пълнота на данните", value: "\(snapshot.dataCompletenessPercent)%")
+                    statRow("Любими", value: "\(favorites.favoriteVenues(in: venues).count)")
+                    if venues.allSatisfy({ $0.editorial != nil }) {
+                        statRow("С публикуван график", value: "\(venues.filter { $0.editorial?.schedule.status == .weekly }.count)")
+                    } else {
+                        statRow("Късни места", value: "\(snapshot.lateNightVenueCount)")
+                        statRow("Пълнота на данните", value: "\(snapshot.dataCompletenessPercent)%")
+                    }
                     statRow("Време за зареждане", value: "\(snapshot.loadLatencyMs) ms")
                 }
 
@@ -21,7 +25,9 @@ struct AdminDashboardView: View {
                     statRow("Валидация на данните", value: snapshot.decodeHealthLabel)
                     statRow("Резервен режим", value: snapshot.fallbackLabel)
                     statRow("Клас на зареждане", value: snapshot.latencyBandLabel)
-                    statRow("Увереност на сигнала", value: snapshot.signalConfidenceLabel)
+                    if venues.allSatisfy({ $0.editorial == nil }) {
+                        statRow("Увереност на сигнала", value: snapshot.signalConfidenceLabel)
+                    }
                     statRow("Водещ формат", value: snapshot.primaryVenueTypeLabel)
                 }
 

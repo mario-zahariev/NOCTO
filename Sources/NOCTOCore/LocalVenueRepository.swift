@@ -20,7 +20,7 @@ public enum LocalVenueRepositoryError: LocalizedError, Equatable {
     }
 }
 
-public protocol VenueRepositoryProtocol {
+public protocol VenueRepositoryProtocol: Sendable {
     func loadVenues() throws -> [Venue]
 }
 
@@ -28,14 +28,17 @@ public struct LocalVenueRepository: VenueRepositoryProtocol {
     private let bundle: Bundle
     private let resourceName: String
     private let resourceExtension: String
+    private let editorialCount: Int?
     private let decoder = VenueRepositoryCore()
 
     public init(
         bundle: Bundle = .main,
         resourceName: String = "venues",
-        resourceExtension: String = "json"
+        resourceExtension: String = "json",
+        editorialCount: Int? = nil
     ) {
         self.bundle = bundle
+        self.editorialCount = editorialCount
         self.resourceName = resourceName
         self.resourceExtension = resourceExtension
     }
@@ -54,7 +57,7 @@ public struct LocalVenueRepository: VenueRepositoryProtocol {
         guard !data.isEmpty else { throw LocalVenueRepositoryError.invalidData }
 
         do {
-            return try decoder.decode(from: data)
+            return try decoder.decode(from: data, editorialCount: editorialCount)
         } catch let error as VenueRepositoryCoreError {
             switch error {
             case .invalidJSON:
