@@ -47,6 +47,7 @@ final class CatalogueEvidenceTests: XCTestCase {
         privacy.tap()
         XCTAssertTrue(app.staticTexts["Локация"].waitForExistence(timeout: 10))
         capture("NOCTO-08-Privacy")
+        verifyOperatorReference(in: app)
         print("NOCTO_AUDIT: catalogue, schedule, fallback, address search, map, saved ID after restart, removal")
     }
 
@@ -70,13 +71,27 @@ final class CatalogueEvidenceTests: XCTestCase {
     }
 
     @MainActor
-    private func checkAddressLookup(in app: XCUIApplication) {
+    private func verifyOperatorReference(in app: XCUIApplication) {
+        app.terminate()
+        app.launch()
+        let first = app.buttons["venue-row-" + illuzionID]
+        XCTAssertTrue(first.waitForExistence(timeout: 20))
+        let conte = app.buttons["venue-row-00CA334D-77A9-5E18-BF35-C8BCBFD0CFAB"]
+        for _ in 0..<4 where !conte.isHittable { app.swipeUp() }
+        XCTAssertTrue(conte.isHittable)
+        conte.tap()
+        XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+        checkAddressLookup(in: app, name: "NOCTO-09-Operator-Reference")
+    }
+
+    @MainActor
+    private func checkAddressLookup(in app: XCUIApplication, name: String = "NOCTO-07-Address-Lookup") {
         let address = app.descendants(matching: .any)["Потърси адреса в Карти"].firstMatch
         for _ in 0..<4 where !address.isHittable { app.swipeUp() }
         XCTAssertTrue(address.exists)
         XCTAssertTrue(app.staticTexts["Точният вход не е потвърден."].exists)
         XCTAssertFalse(app.buttons["Отвори маршрут"].exists)
-        capture("NOCTO-07-Address-Lookup")
+        capture(name)
     }
 
     @MainActor

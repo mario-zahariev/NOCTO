@@ -75,7 +75,7 @@ jobs:
       - name: Build and verify the pinned history scanner
         working-directory: scripts/security/tools
         env:
-          GOTOOLCHAIN: go1.27.4
+          GOTOOLCHAIN: go1.27.5
           CGO_ENABLED: "0"
         run: |
           go mod verify

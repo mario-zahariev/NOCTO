@@ -7,7 +7,8 @@ struct VenueDetailView: View {
     let venue: Venue
     @ObservedObject var favorites: FavoritesManager
 
-    @State private var routeFailed = false
+    @Environment(\.openURL) private var openURL
+    @State private var searchFailed = false
     @State private var cameraPosition: MapCameraPosition
 
     private var isFavorite: Bool {
@@ -96,6 +97,10 @@ struct VenueDetailView: View {
             }
         }
 
+        locationSection(editorial)
+    }
+
+    private func locationSection(_ editorial: VenueEditorial) -> some View {
         VenueDetailSection(title: "Локация") {
             if venue.isMapVisible {
                 Map(position: $cameraPosition) {
@@ -105,26 +110,21 @@ struct VenueDetailView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14))
             }
             VenueDetailRow(icon: "mappin.and.ellipse", title: editorial.area, value: venue.address, tint: NoctoTheme.accent)
-            if editorial.pin != .venue {
-                Text("Точният вход не е потвърден.")
-                    .foregroundStyle(NoctoTheme.textSecondary)
-            }
+            Text("Точният вход не е потвърден.")
+                .foregroundStyle(NoctoTheme.textSecondary)
             if let hint = editorial.entranceHint {
                 Text(hint).font(.footnote).foregroundStyle(NoctoTheme.textSecondary)
             }
-            if editorial.pin == .venue {
-                Button("Отвори маршрут") {
-                    let item = MKMapItem(placemark: MKPlacemark(coordinate: venue.coordinate))
-                    item.name = venue.name
-                    routeFailed = !item.openInMaps(
-                        launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking]
-                    )
+            // The operator's map reference is not a verified pedestrian entrance.
+            if let url = addressSearchURL {
+                Button("Потърси адреса в Карти") {
+                    openURL(url) { accepted in
+                        searchFailed = !accepted
+                    }
                 }
-                if routeFailed {
+                if searchFailed {
                     Text("Карти не се отвори. Провери адреса по-горе и опитай отново.")
                 }
-            } else if let url = addressSearchURL {
-                Link("Потърси адреса в Карти", destination: url)
             }
         }
     }
