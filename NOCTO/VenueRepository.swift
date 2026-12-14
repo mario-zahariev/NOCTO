@@ -1,7 +1,4 @@
 import NOCTOCore
-import Foundation
-
-typealias VenueRepositoryError = VenueDataSourceError
 
 struct VenueRepository {
     private let dataSource: any VenueDataSource

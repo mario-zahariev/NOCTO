@@ -32,6 +32,32 @@ class VenueValidationTests(unittest.TestCase):
         for value in [float("nan"), float("inf"), -91, 91]:
             self.assert_invalid(latitude=value)
 
+    def test_unrepresentably_large_integer_coordinate_fails_cleanly(self):
+        for field in ("latitude", "longitude"):
+            self.assert_invalid(**{field: 10**400})
+
+    def test_id_must_use_foundation_uuid_wire_shape(self):
+        raw = self.entry["id"]
+        for value in (raw.replace("-", ""), "{" + raw + "}", "urn:uuid:" + raw):
+            with self.subTest(value=value):
+                self.assert_invalid(id=value)
+        for value in (raw.lower(), raw.upper()):
+            validator.validate_entry(dict(self.entry, id=value), 0)
+
+    def test_oversized_valid_json_fails_at_runtime_byte_limit(self):
+        import tempfile
+        from unittest.mock import patch
+        raw = (ROOT / "venues.json").read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "venues.json"
+            with patch.object(validator, "VENUES_PATH", path), contextlib.redirect_stdout(io.StringIO()):
+                path.write_bytes(raw.ljust(1_048_576, b" "))
+                validator.main()
+                path.write_bytes(raw.ljust(1_048_577, b" "))
+                with contextlib.redirect_stderr(io.StringIO()) as errors, self.assertRaises(SystemExit):
+                    validator.main()
+                self.assertIn("runtime limit of 1048576 bytes", errors.getvalue())
+
     def test_invalid_hours(self):
         for hours in ["22:00--04:00", "24:00-04:00", "22:60-04:00", "22:00", "", "22:٠٠-04:00", "２２:００-04:00"]:
             self.assert_invalid(workingHours=hours)
