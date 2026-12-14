@@ -342,40 +342,4 @@ private extension VenueCore.VenueType {
         case .other: return "Друго"
         }
     }
-
-    var vibeLabel: String {
-        switch self {
-        case .club: return "Висока енергия"
-        case .bar: return "Вечерен ритъм"
-        case .lounge: return "Спокоен премиум ритъм"
-        case .event: return "Фокусирана вечер"
-        case .other: return "Нощен сигнал"
-        }
-    }
-
-    var rhythmFallback: String {
-        switch self {
-        case .club: return "Късна вълна"
-        case .bar: return "Вечерен ритъм"
-        case .lounge: return "Спокоен ритъм"
-        case .event: return "Събитийна вечер"
-        case .other: return "Нощен ритъм"
-        }
-    }
-
-    var whyNowFallback: String {
-        switch self {
-        case .club:
-            return "Клубен избор за вечер с повече енергия. Използвай го, когато търсиш ясен нощен пик."
-        case .bar:
-            return "Бар избор за по-гъвкаво начало на вечерта. " +
-                "Подходящо е за среща, загряване или по-лек ритъм."
-        case .lounge:
-            return "Лаундж избор за по-спокойна вечер. Подходящо е, когато атмосферата е по-важна от шума."
-        case .event:
-            return "Събитие с конкретен фокус. Провери часа и реши дали пасва на плана за вечерта."
-        case .other:
-            return "Локален нощен сигнал. Полезно е, ако търсиш алтернатива извън стандартните категории."
-        }
-    }
 }

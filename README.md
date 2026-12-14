@@ -22,7 +22,7 @@ NOCTO is a local-first nightlife guide for Sofia: editorial venue discovery, loc
 <details>
 <summary><strong>Technical depth (for contributors)</strong></summary>
 
-Venue records flow from `venues.json` through `NOCTOCore`'s typed decode-and-validate pipeline before any view receives data. Invalid records are filtered at the repository boundary; malformed payloads, duplicate valid IDs and datasets with no valid records fail explicitly. Firebase is deliberately absent; it re-enters only through a defined remote adapter contract, not as passive dependency weight.
+Venue records flow from `venues.json` through `NOCTOCore`'s typed decode-and-validate pipeline before any view receives data. The bundled catalogue is all-or-nothing: exactly 50 valid editorial records with unique IDs. An invalid or incomplete catalogue triggers the app’s retry screen, not a partial list. Firebase is deliberately absent; it re-enters only through a defined remote adapter contract, not as passive dependency weight.
 
 </details>
 
@@ -51,7 +51,7 @@ ContentView
         └── VenueDataSource                ← protocol boundary
               └── LocalVenueDataSource
                     └── LocalVenueRepository  (NOCTOCore)
-                          └── VenueRepositoryCore → [Venue]  ← filter(\.isValid) applied
+                          └── VenueRepositoryCore → [Venue]  ← release contract enforced
                                           ↑
                                     venues.json  (bundle resource)
 
@@ -60,7 +60,7 @@ OperationalSnapshot   local dataset and load diagnostics; not a measure of city 
 LocationManager       CLLocationManager · authorizedWhenInUse · 100m accuracy
 ```
 
-Malformed payloads and all-invalid datasets fail with typed errors; mixed datasets retain only records that pass runtime validation.
+The release data source rejects malformed, mixed, duplicate-ID, or incomplete catalogues. Filtering individual invalid records is legacy-only behavior when no editorial count is required.
 
 ---
 
@@ -148,6 +148,7 @@ NOCTO is currently source-first in this repository. Public TestFlight or App Sto
 
 ```zsh
 git clone https://github.com/mario-zahariev/NOCTO.git
+cd NOCTO
 open NOCTO.xcodeproj
 # Select NOCTO scheme → run on iOS 17+ simulator or device
 ```
@@ -157,8 +158,8 @@ open NOCTO.xcodeproj
 ```swift
 import NOCTOCore
 
-let venues = try LocalVenueRepository().loadVenues()
-// [Venue] — decoded, validated, invalid entries removed
+let venues = try LocalVenueRepository(editorialCount: 50).loadVenues()
+// [Venue] — complete editorial catalogue, or a typed error
 ```
 
 **Decode from raw Data:**

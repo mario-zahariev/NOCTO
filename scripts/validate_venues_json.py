@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import math
 import re
 import sys
 from pathlib import Path
@@ -16,6 +15,8 @@ EDITORIAL_PATH = ROOT / "docs/catalog/editorial-review.json"
 RIGHTS_PATH = ROOT / "docs/catalog/photography-rights.json"
 RESERVE_PATH = ROOT / "docs/catalog/reserve-catalogue.json"
 RELEASE_CATALOGUE_COUNT = 50
+MAXIMUM_CATALOGUE_BYTES = 1_048_576  # VenueRepositoryCore.maximumBytes
+UUID_PATTERN = re.compile(r'[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}')
 
 ALLOWED_TYPES = {"club", "bar", "lounge", "event", "other"}
 REQUIRED_FIELDS = {
@@ -64,20 +65,18 @@ def validate_entry(entry: dict, index: int) -> None:
         if not entry["imageName"].strip():
             fail(f"entry #{index} has empty 'imageName'")
 
-    try:
-        UUID(entry["id"])
-    except ValueError as exc:
-        fail(f"entry #{index} has invalid UUID in 'id': {exc}")
+    if not UUID_PATTERN.fullmatch(entry["id"]):
+        fail(f"entry #{index} 'id' must be a hyphenated UUID")
 
     if entry["type"] not in ALLOWED_TYPES:
         fail(f"entry #{index} has invalid 'type': {entry['type']}")
 
-    lat = float(entry["latitude"])
-    lng = float(entry["longitude"])
-    if not math.isfinite(lat) or not (-90.0 <= lat <= 90.0):
-        fail(f"entry #{index} latitude out of range: {lat}")
-    if not math.isfinite(lng) or not (-180.0 <= lng <= 180.0):
-        fail(f"entry #{index} longitude out of range: {lng}")
+    for field, limit in (("latitude", 90), ("longitude", 180)):
+        # Range-check the original number: converting very large JSON ints to
+        # float can raise OverflowError before the validator can explain why.
+        value = entry[field]
+        if not -limit <= value <= limit:
+            fail(f"entry #{index} {field} out of range")
 
 
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -262,8 +261,12 @@ def main() -> None:
         fail(f"file not found: {VENUES_PATH}")
 
     try:
-        data = json.loads(VENUES_PATH.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        with VENUES_PATH.open("rb") as stream:
+            raw = stream.read(MAXIMUM_CATALOGUE_BYTES + 1)
+        if len(raw) > MAXIMUM_CATALOGUE_BYTES:
+            fail(f"file exceeds the runtime limit of {MAXIMUM_CATALOGUE_BYTES} bytes")
+        data = json.loads(raw.decode("utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
         fail(f"invalid JSON: {exc}")
 
     if not isinstance(data, list):
