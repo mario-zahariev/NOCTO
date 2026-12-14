@@ -1,6 +1,9 @@
 import SwiftUI
+import NOCTOCore
 
 struct ProfileView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var confirmRemoval = false
     let favoritesCount: Int
     let snapshot: OperationalSnapshot
     let venues: [Venue]
@@ -11,8 +14,13 @@ struct ProfileView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     nightPassCard
-                    tonightCard
-                    statusCard
+                    if venues.contains(where: { $0.editorial != nil }) {
+                        catalogueCard
+                        privacyCard
+                    } else {
+                        tonightCard
+                        statusCard
+                    }
 
                     #if DEBUG
                     debugAdminLink
@@ -52,10 +60,55 @@ struct ProfileView: View {
                     .background(Circle().fill(NoctoTheme.accent.opacity(0.16)))
             }
 
-            HStack(spacing: 10) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 10))
+                : AnyLayout(HStackLayout(spacing: 10))
+            layout {
                 profilePill("Локален", systemImage: "iphone")
                 profilePill("Дискретен", systemImage: "lock")
                 profilePill("Sofia", systemImage: "moon.stars")
+            }
+        }
+        .profileCard()
+    }
+
+    private var catalogueCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel("Редакторски каталог")
+            metricRow("Любими", value: "\(favoritesCount)", systemImage: "heart")
+            metricRow("Данни", value: "Локални, не в реално време", systemImage: "internaldrive")
+        }
+        .profileCard()
+    }
+
+    private var privacyCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            NavigationLink("Поверителност") {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Text("Любими").font(.headline)
+                        Text("Любимите се пазят като идентификатори в настройките на NOCTO. Може да попаднат в архив на устройството.")
+                        Text("Локация").font(.headline)
+                        Text("„Наблизо“ използва еднократна позиция за подреждане на устройството. Можеш да откажеш достъп.")
+                        Text("Позицията се изчиства при преминаване на заден план или най-късно пет минути след измерването.")
+                        Text("Карти и външни сайтове").font(.headline)
+                        Text("Картата използва услуги на Apple. При търсене Карти получава името и адреса на мястото.")
+                        Text("Външните сайтове имат свои правила. NOCTO няма акаунти и не изпраща любимите ти към свой сървър.")
+                        if let url = URL(string: "https://www.apple.com/privacy/") {
+                            Link("Поверителност на Apple", destination: url)
+                        }
+                    }
+                    .padding()
+                }
+                .navigationTitle("Поверителност")
+            }
+            if !favorites.favoriteIDs.isEmpty {
+                Button("Изтрий всички любими", role: .destructive) { confirmRemoval = true }
+                    .confirmationDialog("Да изтрия ли и запазените места извън каталога?", isPresented: $confirmRemoval,
+                                        titleVisibility: .visible) {
+                        Button("Изтрий всички любими", role: .destructive) { favorites.removeAll() }
+                        Button("Отказ", role: .cancel) {}
+                    }
             }
         }
         .profileCard()
@@ -145,7 +198,7 @@ struct ProfileView: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(NoctoTheme.textSecondary)
                 .multilineTextAlignment(.trailing)
-                .lineLimit(2)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 .minimumScaleFactor(0.82)
         }
     }

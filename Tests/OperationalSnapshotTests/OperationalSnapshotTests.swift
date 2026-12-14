@@ -316,3 +316,12 @@ final class OperationalSnapshotTests: XCTestCase {
         }
     }
 }
+
+extension OperationalSnapshotTests {
+    func testMalformedHoursDoNotCountAsComplete() {
+        let venues = makeVenues(count: 10, type: .bar, workingHours: "unknown", includeOptionalFields: true)
+        let snapshot = OperationalSnapshot(loadLatencyMs: 1, didLoadSucceed: true, lastErrorMessage: nil, venues: venues)
+        XCTAssertEqual(snapshot.dataCompletenessPercent, 83)
+        XCTAssertEqual(snapshot.confidenceSource, .mixedData)
+    }
+}

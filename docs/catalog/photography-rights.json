@@ -1,0 +1,557 @@
+{
+  "40fb42f5-05c4-5111-bc87-3900eb5d9665": {
+    "venue": "Illuzion",
+    "address": "ул. „Атанас Манчев“ 18, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "637b2483-ebf7-51f2-83aa-b05fd7b77090": {
+    "venue": "Masquerade Student City",
+    "address": "ул. „Атанас Манчев“ 1, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "799d2f4a-e949-5d2d-be18-bbebd420a8d1": {
+    "venue": "Club Eleven",
+    "address": "ул. „Атанас Манчев“ 1А, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "00ca334d-77a9-5e18-bf35-c8bcbfd0cfab": {
+    "venue": "Club Conte",
+    "address": "ул. „Йордан Йосифов“ 4, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "ce1efef3-c469-5f8e-b02a-c11285ff69b6": {
+    "venue": "Mazzo Club & Restaurant",
+    "address": "Зимен дворец на спорта, ул. „Акад. Борис Стефанов“, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "a53b8c50-c343-54ac-aba7-b921965c367a": {
+    "venue": "House of Illuzion",
+    "address": "пл. „Народно събрание“ 10, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "ab4dc2bc-a65e-5d1b-80ec-c4cdb2b3c285": {
+    "venue": "Masquerade Center",
+    "address": "ул. „Цар Калоян“ 3, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "26a05641-bf39-5f18-9fe8-cec9698b0635": {
+    "venue": "Megami Club",
+    "address": "бул. „Джеймс Баучер“ 100, хотел Marinela, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "fe00a208-e760-55b6-a8ac-477a22426d3b": {
+    "venue": "BIAD Premium Club",
+    "address": "ул. „Ген. Йосиф В. Гурко“ 16, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "4a09b3b4-4f1c-55ba-93db-7925449ddbd6": {
+    "venue": "C’est La Vie",
+    "address": "бул. „Черни връх“ 226, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "bb27ff3a-8343-58b5-9bc4-8169b1ec64d8": {
+    "venue": "AURA by Bamboo RestoClub",
+    "address": "бул. „България“ 1, НДК–Пилоните, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "f8a2a711-119b-5d5d-9e8b-f80e746b0f9f": {
+    "venue": "Joy Station",
+    "address": "ул. „Акад. Стефан Младенов“ 3, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "19f8b337-e68d-5914-adfd-7909941357a2": {
+    "venue": "Story Bar & Dinner",
+    "address": "ул. „8-ми декември“ 22, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "a8e1f9e4-3c2a-4f3e-9b7d-123456789abc": {
+    "venue": "Bedroom Club",
+    "address": "ул. „Иван Вазов“ 12, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "82639d45-aad6-5d2c-afe0-37716c207c57": {
+    "venue": "CLWD",
+    "address": "ул. „Шипка“ 6, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://www.clwd-space.com/contact"
+    ],
+    "approvedAsset": null
+  },
+  "0a1b2c3d-4e5f-4678-9abc-def012345678": {
+    "venue": "Yalta Club",
+    "address": "бул. „Цар Освободител“ 20, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "d5e28882-0c86-57a8-825a-f1f6a4c5b56b": {
+    "venue": "КУПЕ",
+    "address": "ул. „Славянска“ 8, подлез при „6 септември“, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "a1cef3f6-1233-54e4-8094-c30786c02417": {
+    "venue": "Backstage Sofia",
+    "address": "бул. „Драган Цанков“ 8, вход откъм ул. „Добри Войников“ 1, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "680dd626-4b39-5095-864f-baa7218a3edc": {
+    "venue": "Club Mesmeric",
+    "address": "ул. „Фритьоф Нансен“ 25, подлез, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "6f5de168-b50c-54ef-acdb-051c9b80c8c9": {
+    "venue": "NUTONE",
+    "address": "Национален стадион „Васил Левски“, сектор V, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "c1d2e3f4-a5b6-4789-90ab-cdef12345678": {
+    "venue": "Tell Me",
+    "address": "ул. „Иван Вазов“ 12, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "19f2a3b4-c5d6-47e8-91a2-b3c4d5e6f708": {
+    "venue": "Бар Петък",
+    "address": "ул. „Ген. Йосиф В. Гурко“ 21, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "1234abcd-5678-4ef0-9abc-def123456789": {
+    "venue": "Sense Rooftop Bar",
+    "address": "бул. „Цар Освободител“ 16, покривен етаж, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://qr.sensehotel.com/wp-content/uploads/2026/04/Menu-RS-Sense-Hotel-Sofia.pdf#page=4"
+    ],
+    "approvedAsset": null
+  },
+  "1721851f-4f77-52ed-8f64-8d16f46e4c56": {
+    "venue": "Ozone Skybar & Lounge",
+    "address": "бул. „Витоша“ 89Б, ет. 29, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://konsulovphotography.com/portfolio/ozone-skybar-lounge/",
+      "https://konsulovphotography.com/contacts/"
+    ],
+    "approvedAsset": null
+  },
+  "aef35b40-f710-5df9-994d-b9b58cb662a6": {
+    "venue": "SODA",
+    "address": "бул. „България“ 2, под Моста на влюбените, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "20b543f0-59c1-5d8f-80ed-3c727bb85849": {
+    "venue": "3 oz. Bar",
+    "address": "бул. „Васил Левски“ 3, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "90c7f4e0-1283-5715-a2af-90c1e5e1126e": {
+    "venue": "Sputnik Cocktail Bar",
+    "address": "бул. „Янко Сакъзов“ 17, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "4a1344d4-5a0c-51d5-9038-bc2229bc181e": {
+    "venue": "5L Speakeasy Bar",
+    "address": "ул. „Цар Иван Шишман“ 15, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "62e21af2-d633-5f13-93b5-a671d32ebbcf": {
+    "venue": "Umbrella Bar Sofia",
+    "address": "ул. „8-ми декември“ 25, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "b475d63e-da62-5ed1-839f-c97c4e3ad899": {
+    "venue": "SugarClub",
+    "address": "ул. „Княз Борис I“ 121, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "5410a128-2909-5d17-9466-c4dad9d51f48": {
+    "venue": "Pink Balloon",
+    "address": "ул. „Леге“ 2, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "4020e44d-2115-5d3e-8cce-4be903d2a863": {
+    "venue": "Culture Beat Club",
+    "address": "НДК, пл. „България“ 1, ет. 2, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "4177ab8d-469e-5967-802f-902d37355dad": {
+    "venue": "Клуб Строежа",
+    "address": "ул. „Георги С. Раковски“ 116, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "7c6b5a49-3817-46f5-a4b3-2c1d0e9f8a7b": {
+    "venue": "Carrusel Club",
+    "address": "ул. „Георги С. Раковски“ 108, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "bbd8e989-a511-58fa-add9-d1042823564e": {
+    "venue": "Малката Текила София",
+    "address": "ул. „Ангел Кънчев“ 1, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "f557a8cf-c032-5be7-bc42-df182cae9f03": {
+    "venue": "Топлоцентрала · Бар-сцена",
+    "address": "ул. „Емил Берсински“ 5, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://toplocentrala.bg/spaces"
+    ],
+    "approvedAsset": null
+  },
+  "432d0d97-fbcb-5446-aebd-809b00fbf876": {
+    "venue": "Low Key Records",
+    "address": "ул. „Бачо Киро“ 10, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "ee752a1b-f6b9-5d9c-8893-821b8c67af66": {
+    "venue": "The Steps",
+    "address": "ул. „Братя Миладинови“ 12, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://ligna-group.com/work/the-steps/"
+    ],
+    "approvedAsset": null
+  },
+  "32dcbd4b-fbf2-5fca-b31c-e4e03b536da5": {
+    "venue": "Club Asylum",
+    "address": "ул. „Христо Белчев“ 1, в безистена, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://asylumsofia.com/bg/rules/"
+    ],
+    "approvedAsset": null
+  },
+  "6cc59add-6fc5-5b7e-9069-568561c1f11d": {
+    "venue": "Club Barcode",
+    "address": "ул. „Княз Борис I“ 95, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "fc606ece-bccb-5b66-8bf5-868fa8c42b1c": {
+    "venue": "Клуб Паве",
+    "address": "пл. „Славейков“ 4, под Столична библиотека, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "ffca17f8-6d6f-52ea-956e-eb1e436ea771": {
+    "venue": "Mixtape 5",
+    "address": "бул. „България“ 1, подлез „Галерия“ при НДК, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://commons.wikimedia.org/wiki/File:GREESH_Mixtape_5.jpg"
+    ],
+    "approvedAsset": null
+  },
+  "e640e6ca-c71d-5aa6-86fc-8b90f9dde520": {
+    "venue": "Sofia Live Club",
+    "address": "пл. „България“ 1, подлез на НДК, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://www.sofialiveclub.com/about-venue/"
+    ],
+    "approvedAsset": null
+  },
+  "a3b9032f-d5ac-5a69-ad19-2f4fd66e12a6": {
+    "venue": "Thin Red Line Bar",
+    "address": "ул. „Партений Нишавски“ 10, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "b30ad393-8b33-5b34-afe4-3348eadc90c1": {
+    "venue": "Бар Безкрай",
+    "address": "бул. „Патриарх Евтимий“ 1, при кино „Одеон“, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "498304e7-efd7-55af-a82a-2c2690dd3cae": {
+    "venue": "The Cocktail Bar",
+    "address": "ул. „Ангел Кънчев“ 9А, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "57a36fd5-bfca-57e4-9097-79eae57b8ccb": {
+    "venue": "V.Bar",
+    "address": "ул. „Ген. Паренсов“ 13, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [
+      "https://www.behance.net/gallery/155332135/Restaurant-photography-for-V-Bar-Sofia-Bulgaria"
+    ],
+    "approvedAsset": null
+  },
+  "e5fb5ba9-2fdc-512d-9b13-f960aff1f8e5": {
+    "venue": "MagicBar Sofia",
+    "address": "ул. „Отец Паисий“ 51, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "8995d221-c48c-5d00-94e7-df76a06d1a86": {
+    "venue": "Elerium Social Club",
+    "address": "ул. „Дунав“ 25, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "ae242187-4cad-5b2b-971d-b5100d122a36": {
+    "venue": "Bar Pineapple Express",
+    "address": "ул. „6-ти септември“ 4, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "879fb045-a037-57c9-ae25-1e4d856402b3": {
+    "venue": "Rooftop59",
+    "address": "бул. „Цар Борис III“ 59, ет. 9, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "f40246a9-7be3-5629-831b-6d515f559ec2": {
+    "venue": "Чистилището",
+    "address": "ул. „Индустриална“ 7, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "df9e5ca3-f696-52aa-83ac-2cacd3a39b16": {
+    "venue": "In The Mood Jazz Club",
+    "address": "ул. „Позитано“ 52, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "bb6f16c0-001f-5706-b3fc-9285fbc3b618": {
+    "venue": "Club Essence",
+    "address": "бул. „Александър Стамболийски“ 29, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "dc96a607-30f7-50fb-bd32-8a513d124bb5": {
+    "venue": "The 1 Exclusive",
+    "address": "София Център, ул. \"Иван Вазов\" 12, 1000",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "ad474f94-f539-572c-a557-5dac61b1199b": {
+    "venue": "Sky Lounge Sofia",
+    "address": "ул. „Проф. Александър Фол“ 2, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "b272e95f-ea96-5bdf-a67b-82f447c5ee40": {
+    "venue": "The Scene Rooftop Bar & Terrace",
+    "address": "пл. „Васил Левски“ 1, Hyatt Regency, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "da98af39-87e1-50f2-8dd4-62a114b58a21": {
+    "venue": "FOMO the club",
+    "address": "ул. „Позитано“ 6, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "55553eef-9024-5c90-81f5-88ea92d52972": {
+    "venue": "Phi Cocktail Bar",
+    "address": "ул. „Цар Иван Шишман“ 24, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "2795c07a-3b32-5990-a14a-fd6f91c823d6": {
+    "venue": "PUBLIC",
+    "address": "ул. „Ангел Кънчев“ 1, ет. 2, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "bac51900-e66c-5340-91cc-f18dbc4525b6": {
+    "venue": "Souterrain Bar",
+    "address": "ул. „Солунска“ 12, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "a10db161-f248-55cd-93a0-617cc2741887": {
+    "venue": "Bar Coba",
+    "address": "ул. „Московска“ 3А, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "288f544a-6dfe-5d6d-a5cc-c3a06d90c315": {
+    "venue": "Eddie Sicoy Bar",
+    "address": "ул. „Хан Аспарух“ 37, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "cf4769f9-da6f-5153-98c8-9a8745e9c1a6": {
+    "venue": "Bar Road 66",
+    "address": "ул. „Позитано“ 15, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "a9049d80-2359-55d9-bab5-63b7d8cf406e": {
+    "venue": "Delta Blues Bar",
+    "address": "ул. „Св. св. Кирил и Методий“ 44, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "124c298a-1532-5cab-9eea-bb8cd647049b": {
+    "venue": "Rabbit Hole",
+    "address": "ул. „Лавеле“ 16, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  },
+  "e5cabff5-6a89-5695-ac6e-baaf17a17b4b": {
+    "venue": "Ж Jazz Room",
+    "address": "ул. „Цар Симеон“ 49, София",
+    "status": "fallback",
+    "reason": "no_contemporaneous_venue_photo_with_app_and_marketing_clearance",
+    "candidates": [],
+    "approvedAsset": null
+  }
+}

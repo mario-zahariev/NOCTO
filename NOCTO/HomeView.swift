@@ -1,5 +1,6 @@
 import SwiftUI
 import NOCTOCore
+import CoreLocation
 #if DEBUG
 import QuartzCore
 import os
@@ -8,6 +9,15 @@ import os
 struct HomeView: View {
     let venues: [Venue]
     @ObservedObject var favorites: FavoritesManager
+    struct Nearby {
+        let sample: CLLocation?
+        let wantsNearby: Bool
+        let notice: String?
+        let toggle: () -> Void
+    }
+
+    var location: Nearby?
+    @State private var ranked: [Venue]?
     @GestureState private var isScrollInteracting = false
     #if DEBUG
     @State private var scrollHitchMonitor = DebugScrollHitchMonitor(tag: "HomeView.Scroll")
@@ -18,26 +28,9 @@ struct HomeView: View {
             ScrollView {
                 LazyVStack(spacing: 14) {
                     HeroParallaxCard(title: "NOCTO", subtitle: "Интелигентен гид за нощна София")
-                        .equatable()
                         .padding(.horizontal, 16)
 
-                    ForEach(venues) { venue in
-                        NavigationLink {
-                            VenueDetailView(venue: venue, favorites: favorites)
-                        } label: {
-                            VenueCard(
-                                venue: venue,
-                                isFavorite: favorites.isFavorite(venue.id),
-                                badge: VenueSignalResolver.badge(for: venue),
-                                onToggleFavorite: {
-                                    favorites.toggle(venue.id)
-                                    Haptics.tap()
-                                }
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.horizontal, 16)
-                    }
+                    catalogueRows
                 }
                 .padding(.vertical, 10)
             }
@@ -61,11 +54,65 @@ struct HomeView: View {
             }
             .background(NoctoTheme.background.ignoresSafeArea())
             .navigationTitle("Начало")
+            .toolbar {
+                if let location {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(location.wantsNearby ? "По подбор" : "Наблизо", action: location.toggle)
+                            .accessibilityIdentifier("nearby-order")
+                    }
+                }
+            }
+            .onChange(of: location?.sample, initial: true) { _, _ in
+                ranked = (location?.sample).map { origin in
+                    ProximityRanker.rank(venues: venues.filter(\.isMapVisible), from: origin.coordinate).map(\.venue)
+                }
+            }
         }
     }
 }
 
 private extension HomeView {
+    @ViewBuilder
+    var catalogueRows: some View {
+        if let ranked, location?.sample != nil {
+            section("По разстояние до ориентирите")
+            rows(ranked)
+            let hidden = venues.filter { !$0.isMapVisible }
+            if !hidden.isEmpty {
+                section("Без потвърден ориентир")
+                rows(hidden)
+            }
+        } else {
+            if let notice = location?.notice { section(notice) }
+            rows(venues)
+        }
+    }
+
+    func section(_ title: String) -> some View {
+        Text(title)
+            .font(.subheadline)
+            .foregroundStyle(NoctoTheme.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+    }
+
+    func rows(_ items: [Venue]) -> some View {
+        ForEach(items) { venue in
+            VenueCard(
+                venue: venue,
+                favorites: favorites,
+                rowIdentifier: "venue-row-\(venue.id.uuidString)",
+                isFavorite: favorites.isFavorite(venue.id),
+                badge: VenueSignalResolver.badge(for: venue),
+                onToggleFavorite: {
+                    favorites.toggle(venue.id)
+                    Haptics.tap()
+                }
+            )
+            .padding(.horizontal, 16)
+        }
+    }
+
     func handleScrollInteractionChange(_ isInteracting: Bool) {
         #if DEBUG
         if isInteracting {
@@ -124,7 +171,9 @@ private final class DebugScrollHitchMonitor: NSObject {
         let frameDelta = displayLink.timestamp - previousTimestamp
         previousTimestamp = displayLink.timestamp
 
-        let hitchThreshold: CFTimeInterval = 0.024
+        let expected = displayLink.targetTimestamp - displayLink.timestamp
+        guard expected > 0 else { return }
+        let hitchThreshold = expected * 1.5
         guard frameDelta >= hitchThreshold else { return }
 
         let throttlingWindow: CFTimeInterval = 0.5

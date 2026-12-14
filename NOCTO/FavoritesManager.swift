@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import NOCTOCore
 
 @MainActor
 final class FavoritesManager: ObservableObject {
@@ -21,6 +22,10 @@ final class FavoritesManager: ObservableObject {
         favoriteIDs.contains(venueID)
     }
 
+    func favoriteVenues(in venues: [Venue]) -> [Venue] {
+        venues.filter { favoriteIDs.contains($0.id) }
+    }
+
     func toggle(_ venueID: UUID) {
         if favoriteIDs.contains(venueID) {
             favoriteIDs.remove(venueID)
@@ -28,6 +33,11 @@ final class FavoritesManager: ObservableObject {
             favoriteIDs.insert(venueID)
         }
         save()
+    }
+
+    func removeAll() {
+        favoriteIDs.removeAll()
+        defaults.removeObject(forKey: storageKey)
     }
 
     private func save() {

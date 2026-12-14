@@ -2,15 +2,17 @@ import SwiftUI
 import NOCTOCore
 
 struct ContentView: View {
+    private enum Phase {
+        case loading
+        case failed(String)
+        case ready([Venue], OperationalSnapshot)
+    }
+
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var favorites = FavoritesManager()
     @StateObject private var locationManager = LocationManager()
-    @State private var venues: [Venue] = []
-    @State private var loadError: String?
-    @State private var isLoading = true
-    @State private var loadLatencyMs = 0
-    @State private var lastLoadSucceeded = false
-
+    @State private var phase = Phase.loading
+    @State private var generation = UUID()
     private let repository: VenueRepository
 
     init(repository: VenueRepository = VenueRepository()) {
@@ -20,94 +22,84 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             NoctoTheme.background.ignoresSafeArea()
-
-            if isLoading {
-                ProgressView("Зареждане...")
-                    .tint(NoctoTheme.accent)
-            } else if let loadError {
-                ContentUnavailableView(
-                    "Неуспешно зареждане",
-                    systemImage: "exclamationmark.triangle",
-                    description: Text(loadError)
-                )
-                .padding()
-            } else {
-                TabView {
-                    HomeView(venues: displayedVenues, favorites: favorites)
-                        .tabItem { Label("Начало", systemImage: "house") }
-
-                    AllVenuesMapView(venues: venues)
-                        .tabItem { Label("Карта", systemImage: "map") }
-
-                    FavoritesView(venues: venues, favorites: favorites)
-                        .tabItem { Label("Любими", systemImage: "heart") }
-
-                    NightPulseView(snapshot: snapshot)
-                        .tabItem { Label("Пулс", systemImage: "waveform.path.ecg") }
-
-                    ProfileView(
-                        favoritesCount: favorites.favoriteIDs.count,
-                        snapshot: snapshot,
-                        venues: venues,
-                        favorites: favorites
-                    )
-                    .tabItem { Label("Профил", systemImage: "person.crop.circle") }
+            switch phase {
+            case .loading:
+                ProgressView("Зареждане...").tint(NoctoTheme.accent)
+            case .failed(let reason):
+                ContentUnavailableView {
+                    Label("Неуспешно зареждане", systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text(reason)
+                } actions: {
+                    Button("Опитай отново") { generation = UUID() }
                 }
-                .tint(NoctoTheme.accent)
+            case .ready(let venues, let snapshot):
+                tabs(venues, snapshot: snapshot)
             }
         }
-        .task {
-            let startedAt = Date()
-            isLoading = true
-            loadError = nil
-            do {
-                venues = try await repository.loadVenues()
-                lastLoadSucceeded = true
-                locationManager.requestAccess()
-            } catch is CancellationError {
-                isLoading = false
-                return
-            } catch {
-                loadError = error.localizedDescription
-                lastLoadSucceeded = false
-            }
-            loadLatencyMs = Int(Date().timeIntervalSince(startedAt) * 1000)
-            isLoading = false
-
-        }
+        .task(id: generation) { await load(generation) }
         .onChange(of: scenePhase, initial: true) { _, newPhase in
-            guard newPhase == .active, !isLoading else { return }
-            Task {
-                if #available(iOS 16.1, *) {
-                    await NoctoLiveActivityHandler.shared.sync(with: snapshot)
-                }
-            }
+            if newPhase == .background { locationManager.enterBackground() }
+            if newPhase == .active { locationManager.enterForeground() }
         }
-        .onChange(of: isLoading, initial: false) { _, loading in
-            guard loading == false, scenePhase == .active else { return }
-            Task {
-                if #available(iOS 16.1, *) {
-                    await NoctoLiveActivityHandler.shared.sync(with: snapshot)
-                }
+        .task(id: scenePhase) {
+            if scenePhase == .active {
+                await NoctoLiveActivityHandler.shared.endLegacyActivities()
             }
         }
         .preferredColorScheme(.dark)
     }
 
-    private var displayedVenues: [Venue] {
-        guard let location = locationManager.lastKnownLocation else {
-            return venues
+    private func load(_ token: UUID) async {
+        let startedAt = Date()
+        phase = .loading
+        do {
+            let venues = try await repository.loadVenues()
+            try Task.checkCancellation()
+            guard token == generation else { return }
+            guard !venues.isEmpty, venues.allSatisfy({ $0.editorial != nil }) else {
+                throw VenueDataSourceError.local(.invalidData)
+            }
+            let snapshot = OperationalSnapshot(
+                loadLatencyMs: Int(Date().timeIntervalSince(startedAt) * 1000),
+                didLoadSucceed: true, lastErrorMessage: nil, venues: venues
+            )
+            phase = .ready(venues, snapshot)
+        } catch {
+            guard token == generation, !Task.isCancelled else { return }
+            phase = .failed(error.localizedDescription)
         }
-
-        return ProximityRanker.rank(venues: venues, from: location).map(\.venue)
     }
 
-    private var snapshot: OperationalSnapshot {
-        OperationalSnapshot(
-            loadLatencyMs: loadLatencyMs,
-            didLoadSucceed: lastLoadSucceeded,
-            lastErrorMessage: loadError,
-            venues: venues
+    private var nearby: HomeView.Nearby {
+        HomeView.Nearby(
+            sample: locationManager.lastKnownLocation == nil ? nil : locationManager.sample,
+            wantsNearby: locationManager.wantsNearby,
+            notice: locationManager.notice,
+            toggle: {
+                if locationManager.wantsNearby {
+                    locationManager.useEditorialOrder()
+                } else {
+                    locationManager.requestAccess()
+                }
+            }
         )
+    }
+
+    private func tabs(_ venues: [Venue], snapshot: OperationalSnapshot) -> some View {
+        TabView {
+            HomeView(venues: venues, favorites: favorites, location: nearby)
+                .tabItem { Label("Начало", systemImage: "house") }
+            AllVenuesMapView(venues: venues)
+                .tabItem { Label("Карта", systemImage: "map") }
+            FavoritesView(venues: venues, favorites: favorites)
+                .tabItem { Label("Любими", systemImage: "heart") }
+            ProfileView(
+                favoritesCount: favorites.favoriteVenues(in: venues).count,
+                snapshot: snapshot, venues: venues, favorites: favorites
+            )
+            .tabItem { Label("Профил", systemImage: "person.crop.circle") }
+        }
+        .tint(NoctoTheme.accent)
     }
 }

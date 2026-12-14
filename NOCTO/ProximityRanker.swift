@@ -24,10 +24,11 @@ enum ProximityRanker {
         now: Date = Date()
     ) -> [ProximityRankedVenue] {
         guard CLLocationCoordinate2DIsValid(location) else { return [] }
+        let origin = CLLocation(latitude: location.latitude, longitude: location.longitude)
         return venues
             .filter(\.isValid)
             .map { venue in
-                let distance = distanceMeters(from: location, to: venue)
+                let distance = origin.distance(from: CLLocation(latitude: venue.latitude, longitude: venue.longitude))
                 return ProximityRankedVenue(
                     venue: venue,
                     distanceMeters: distance,
@@ -44,21 +45,14 @@ enum ProximityRanker {
             }
     }
 
-    private static func distanceMeters(
-        from location: CLLocationCoordinate2D,
-        to venue: Venue
-    ) -> CLLocationDistance {
-        let userLocation = CLLocation(latitude: location.latitude, longitude: location.longitude)
-        let venueLocation = CLLocation(latitude: venue.latitude, longitude: venue.longitude)
-        return userLocation.distance(from: venueLocation)
-    }
-
     private static func score(
         venue: Venue,
         distanceMeters: CLLocationDistance,
         now: Date
     ) -> Double {
         let proximityScore = max(0, 100 - min(distanceMeters / 100, 100))
+        // A published schedule does not establish live availability.
+        if venue.editorial != nil { return -distanceMeters }
         let typeScore: Double = venue.type == .club ? 6 : 0
         let availabilityScore = isOpenNow(venue, now: now) ? 10.0 : 0
 
