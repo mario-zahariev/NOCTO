@@ -80,7 +80,9 @@ final class LocationManager: NSObject, ObservableObject {
         guard !inFlight, lastKnownLocation == nil else { return }
         clearLocation()
         inFlight = true
-        manager.requestLocation()
+        // The first callback can contain a cached fix from before authorization.
+        // Listen only until one valid fix arrives or the 15-second deadline expires.
+        manager.startUpdatingLocation()
         timeout = Task { [weak self] in
             try? await Task.sleep(for: .seconds(15))
             guard !Task.isCancelled else { return }
@@ -105,9 +107,9 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func receive(_ location: CLLocation) {
-        guard wantsNearby, !inBackground, isAuthorized else { return }
+        guard inFlight, wantsNearby, !inBackground, isAuthorized else { return }
         guard location.timestamp >= earliestSampleDate, Self.isFresh(location) else { return }
-        if let sample, sample.timestamp > location.timestamp { return }
+        manager.stopUpdatingLocation()
         inFlight = false
         timeout?.cancel()
         timeout = nil
@@ -145,6 +147,8 @@ extension LocationManager: CLLocationManagerDelegate {
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        // A temporary inability to determine location can resolve before the deadline.
+        guard (error as? CLError)?.code != .locationUnknown else { return }
         Task { @MainActor in requestFailed() }
     }
 }

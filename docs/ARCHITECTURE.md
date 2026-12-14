@@ -11,7 +11,7 @@ NOCTO is a local-first Swift/iOS app. The code remains the source of truth; this
 - `OperationalSnapshot` computes local dataset diagnostics. `Пулс` is hidden and the associated Live Activity is suppressed with editorial data. The debug admin surface is not consumer navigation.
 
 - The bundled release contract requires exactly 50 valid editorial records with unique IDs. Mixed or incomplete data shows a retry screen. Legacy fixtures remain in the core tests.
-- Home defaults to editorial order. Only an explicit “Наблизо” asks for location. The transient fix expires after five minutes and is cleared in background or on revocation. A fresh fix ranks map references by distance. Unmapped venues follow separately.
+- Home defaults to editorial order. Only an explicit “Наблизо” asks for location. Updates stop on the first valid post-request fix, cancellation, failure or a 15-second timeout. The transient fix expires after five minutes and is cleared in background or on revocation. A fresh fix ranks map references by distance. Unmapped venues follow separately.
 - MapKit clusters the 44 eligible points. A cluster opens its member list. No entrance has been verified on site. All 50 details offer named address search only, including the operator reference for Club Conte.
 - Profile counts only available favorites. Clearing all favorites requires confirmation and also clears retained IDs. See [privacy](../PRIVACY.md).
 - On activation the app ends legacy activities even if catalogue loading fails. NightPulseView remains a snapshot fixture.

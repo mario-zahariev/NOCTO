@@ -112,8 +112,9 @@ private final class TestLocationProvider: CLLocationManager {
     var testStatus: CLAuthorizationStatus = .authorizedWhenInUse
     override var authorizationStatus: CLAuthorizationStatus { testStatus }
     private(set) var requests = 0
-    override func requestLocation() { requests += 1 }
-    override func stopUpdatingLocation() {}
+    private(set) var stops = 0
+    override func startUpdatingLocation() { requests += 1 }
+    override func stopUpdatingLocation() { stops += 1 }
 }
 
 extension ScreenSnapshotTests {
@@ -134,6 +135,31 @@ extension ScreenSnapshotTests {
         model.useEditorialOrder()
         model.receive(CLLocation(latitude: 42, longitude: 23))
         XCTAssertNil(model.lastKnownLocation)
+    }
+
+    func testCachedUpdateCannotConsumeTheSingleFreshFix() {
+        let provider = TestLocationProvider()
+        let model = LocationManager(manager: provider)
+        model.requestAccess()
+        let stale = CLLocation(coordinate: .init(latitude: 42, longitude: 23), altitude: 0,
+                               horizontalAccuracy: 10, verticalAccuracy: 0, timestamp: Date().addingTimeInterval(-30))
+        model.receive(stale)
+        XCTAssertNil(model.lastKnownLocation)
+        XCTAssertEqual(provider.requests, 1)
+        XCTAssertEqual(provider.stops, 0)
+        model.receive(CLLocation(coordinate: .init(latitude: 42.6, longitude: 23.3), altitude: 0,
+                                 horizontalAccuracy: 10, verticalAccuracy: 0, timestamp: Date()))
+        XCTAssertEqual(provider.stops, 1)
+        XCTAssertEqual(model.lastKnownLocation?.latitude, 42.6)
+        model.receive(CLLocation(coordinate: .init(latitude: 42.7, longitude: 23.3), altitude: 0,
+                                 horizontalAccuracy: 10, verticalAccuracy: 0, timestamp: Date()))
+        XCTAssertEqual(model.lastKnownLocation?.latitude, 42.6)
+        model.enterBackground()
+        XCTAssertNil(model.lastKnownLocation)
+        model.enterForeground()
+        model.enterBackground()
+        XCTAssertEqual(provider.requests, 2)
+        XCTAssertEqual(provider.stops, 2)
     }
 
     func testRegrantAndForegroundRequireNewLocation() {

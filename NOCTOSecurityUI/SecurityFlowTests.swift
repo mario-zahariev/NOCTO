@@ -1,3 +1,4 @@
+import CoreLocation
 import XCTest
 
 final class SecurityFlowTests: XCTestCase {
@@ -46,6 +47,7 @@ final class SecurityFlowTests: XCTestCase {
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'venue-row-'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 20))
         let nearby = app.buttons["nearby-order"]
+        let editorialID = row.identifier
         XCTAssertTrue(nearby.waitForExistence(timeout: 5))
         XCTAssertEqual(nearby.label, "Наблизо")
         nearby.tap()
@@ -53,9 +55,14 @@ final class SecurityFlowTests: XCTestCase {
             XCTAssertTrue(app.staticTexts["Локацията е изключена. Можеш да я разрешиш от Настройки."].waitForExistence(timeout: 10))
             XCTAssertEqual(row.identifier, "venue-row-" + firstID)
         } else {
+            // Supply a new fix after opt-in, including after regrant. A pre-launch fix may have expired.
+            XCUIDevice.shared.location = XCUILocation(location: CLLocation(latitude: 42.6978, longitude: 23.3220))
+            defer { XCUIDevice.shared.location = nil }
             XCTAssertTrue(app.staticTexts["По разстояние до ориентирите"].waitForExistence(timeout: 20))
+            XCTAssertNotEqual(row.identifier, editorialID)
             nearby.tap()
             XCTAssertTrue(nearby.wait(for: \.label, toEqual: "Наблизо", timeout: 5))
+            XCTAssertEqual(row.identifier, editorialID)
         }
         app.tabBars.buttons["Карта"].tap()
         XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 15))
