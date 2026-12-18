@@ -3,7 +3,8 @@ import NOCTOCore
 
 struct LightAxis: View {
     @EnvironmentObject private var session: NightSession
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var glowing = false
     var compact = false

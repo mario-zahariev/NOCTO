@@ -29,7 +29,8 @@ struct HorizonTabBar: View {
     @State private var trackSize = CGSize.zero
     @GestureState private var preview = Optional<NoctoTab>.none
     let activate: (NoctoTab) -> Void
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
     @Environment(\.nightOpaque) private var opaque
     @Environment(\.colorSchemeContrast) private var contrast
     @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 56

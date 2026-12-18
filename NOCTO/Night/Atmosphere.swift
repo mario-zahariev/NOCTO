@@ -14,7 +14,8 @@ extension EnvironmentValues {
 
 struct Atmosphere: View {
     @EnvironmentObject private var session: NightSession
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
     @Environment(\.nightOpaque) private var opaque
 
     private var levels: [Double] {

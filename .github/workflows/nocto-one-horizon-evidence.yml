@@ -74,6 +74,21 @@ jobs:
             test -s "$capture/journey.mov" || failed=1
             xcrun xcresulttool get test-results summary --path "$result" > "$capture/test-summary.json" || failed=1
             xcrun xcresulttool export attachments --path "$result" --output-path "$capture" || failed=1
+            if ! python3 - "$capture" <<'PY'
+          import json, pathlib, sys
+          directory = pathlib.Path(sys.argv[1])
+          manifest = json.loads((directory / 'manifest.json').read_text())
+          images = [a for item in manifest for a in item['attachments']
+                    if not a.get('isAssociatedWithFailure') and a['exportedFileName'].endswith('.png')]
+          for layout in ('Control', 'Prototype'):
+              for stage in ('01-Home', '02-Map', '03-Detail', '04-Back'):
+                  found = [a for a in images if f'-{layout}-{stage}_' in a['suggestedHumanReadableName']]
+                  assert len(found) == 1, (layout, stage, len(found))
+                  assert (directory / found[0]['exportedFileName']).stat().st_size > 0
+          PY
+            then
+              failed=1
+            fi
           done
           exit "$failed"
       - name: Store paired visual evidence

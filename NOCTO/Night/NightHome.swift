@@ -185,7 +185,8 @@ private struct StreetPattern: View {
 }
 
 struct SignalDot: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
     @State private var radiating = false
 
     var body: some View {
@@ -211,7 +212,8 @@ struct NightHeart: View {
     var removed: ((Venue) -> Void)?
     @EnvironmentObject private var favorites: FavoritesManager
     @AppStorage("night.haptics") private var haptics = true
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
 
     var body: some View {
         let saved = favorites.isFavorite(venue.id)
