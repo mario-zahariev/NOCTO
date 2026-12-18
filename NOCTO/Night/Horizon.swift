@@ -27,7 +27,7 @@ enum NoctoTab: CaseIterable, Hashable {
 struct HorizonTabBar: View {
     let selection: NoctoTab
     @State private var trackSize = CGSize.zero
-    @GestureState private var preview: NoctoTab? = nil
+    @GestureState private var preview = Optional<NoctoTab>.none
     let activate: (NoctoTab) -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.nightOpaque) private var opaque
