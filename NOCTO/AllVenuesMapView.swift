@@ -119,8 +119,11 @@ struct AllVenuesMapView: View {
     }
 
     private var cameraDiagnostic: String {
-        guard OneHorizon.journey, let r = lastRegion else { return "" }
-        return [r.center.latitude, r.center.longitude, r.span.latitudeDelta, r.span.longitudeDelta]
+        guard OneHorizon.journey, let mapRegion = lastRegion else { return "" }
+        return [
+            mapRegion.center.latitude, mapRegion.center.longitude,
+            mapRegion.span.latitudeDelta, mapRegion.span.longitudeDelta
+        ]
             .map { String($0) }.joined(separator: "|")
     }
 
