@@ -213,13 +213,22 @@ final class CatalogueEvidenceTests: XCTestCase {
         let mapReady = expectation(description: "Allow MapKit to render after its accessibility element appears")
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { mapReady.fulfill() }
         wait(for: [mapReady], timeout: 8)
-        if !accessibility {
-            let details = app.buttons["Детайли →"]
-            let mapTab = v4Tab("map", "Карта", in: app, accessibility: false)
-            XCTAssertTrue(details.isHittable, "The expanded map card must expose its Details action")
-            XCTAssertLessThanOrEqual(details.frame.maxY, mapTab.frame.minY)
-        }
+        let details = app.buttons["map-preview-details"]
+        let mapTab = v4Tab("map", "Карта", in: app, accessibility: accessibility)
+        XCTAssertTrue(details.waitForExistence(timeout: 10))
+        XCTAssertTrue(details.isHittable, "The map card must expose its Details action")
+        XCTAssertLessThanOrEqual(details.frame.maxY, mapTab.frame.minY)
+        let preview = app.buttons["map-preview-name"]
+        let selectedName = preview.label
+        let mapTime = app.staticTexts["map-time"].label
         capture("V4-02-Map")
+        details.tap()
+        XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts[selectedName].exists)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(preview.waitForExistence(timeout: 10))
+        XCTAssertEqual(preview.label, selectedName)
+        XCTAssertEqual(app.staticTexts["map-time"].label, mapTime)
 
         v4Tab("favorites", "Любими", in: app, accessibility: accessibility).tap()
         let saved = app.buttons["favorite-row-" + illuzionID]

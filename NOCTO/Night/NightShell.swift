@@ -79,15 +79,16 @@ struct NightShell: View {
     private var systemTabs: Bool { voiceOver || typeSize >= .accessibility3 }
 
     var body: some View {
-        TabView(selection: $session.tab) {
-            ForEach(NoctoTab.allCases, id: \.self) { tab in
-                stack(tab)
-                    .tag(tab)
-                    .tabItem { Label(tab.title, systemImage: tab.symbol) }
-                    .toolbar(systemTabs ? .visible : .hidden, for: .tabBar)
+        VStack(spacing: 0) {
+            TabView(selection: $session.tab) {
+                ForEach(NoctoTab.allCases, id: \.self) { tab in
+                    stack(tab)
+                        .tag(tab)
+                        .tabItem { Label(tab.title, systemImage: tab.symbol) }
+                        .toolbar(systemTabs ? .visible : .hidden, for: .tabBar)
+                }
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+            // Reserve real layout height outside TabView; its map can extend through a safe-area inset.
             if !systemTabs {
                 HorizonTabBar(selection: session.tab, activate: session.activate)
             }

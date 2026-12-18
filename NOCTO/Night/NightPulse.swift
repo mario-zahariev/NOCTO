@@ -34,6 +34,8 @@ struct NightPulse: View {
         }
     }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         let results = venues.filter(matches)
         let active = venues.map { session.status($0) }.filter(\.isOpen)
@@ -48,7 +50,10 @@ struct NightPulse: View {
                     .font(.subheadline.bold()).foregroundStyle(NoctoTheme.accent)
                 Text(active.isEmpty ? "Няма потвърдени отворени места" : "Отворени в \(moment.time)")
                     .font(.title3.bold())
-                HStack(alignment: .top) {
+                let metrics = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                    : AnyLayout(HStackLayout(alignment: .top))
+                metrics {
                     metric(active.count, "Отворени")
                     metric(active.filter { status in
                         if case let .open(_, left) = status { return left <= 45 }

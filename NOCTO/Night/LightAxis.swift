@@ -45,22 +45,28 @@ struct LightAxis: View {
             } else {
                 if !compact { wave.frame(height: 32).accessibilityHidden(true) }
                 track
-                HStack {
-                    Text("19:00")
-                    Spacer()
-                    Text("06:00")
+                if !typeSize.isAccessibilitySize {
+                    tickLabels
                 }
-                .overlay {
-                    GeometryReader { proxy in
-                        Text("00:00").position(x: 7 + (proxy.size.width - 14) * 20 / 44, y: proxy.size.height / 2)
-                    }
-                }
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(NoctoTheme.textSecondary)
-                .accessibilityHidden(true)
             }
         }
         .nightPanel(glass: true)
+    }
+
+    private var tickLabels: some View {
+        HStack {
+            Text("19:00")
+            Spacer()
+            Text("06:00")
+        }
+        .overlay {
+            GeometryReader { proxy in
+                Text("00:00").position(x: 7 + (proxy.size.width - 14) * 20 / 44, y: proxy.size.height / 2)
+            }
+        }
+        .font(.caption.monospacedDigit())
+        .foregroundStyle(NoctoTheme.textSecondary)
+        .accessibilityHidden(true)
     }
 
     private var heading: some View {
@@ -71,7 +77,10 @@ struct LightAxis: View {
     }
 
     private var readout: some View {
-        HStack(spacing: 6) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 6))
+        return layout {
             Text(phase).font(.caption.bold()).foregroundStyle(NoctoTheme.accent)
             Text(moment.time).font(.headline.monospacedDigit())
                 .contentTransition(reduceMotion ? .identity : .numericText())

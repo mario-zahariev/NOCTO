@@ -5,6 +5,7 @@ struct FavoritesView: View {
     let venues: [Venue]
     @ObservedObject var favorites: FavoritesManager
     @EnvironmentObject private var session: NightSession
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var onlyOpen = false
     @State private var recent: Venue?
 
@@ -12,9 +13,12 @@ struct FavoritesView: View {
         let saved = favorites.favoriteVenues(in: venues)
         let filtered = saved.filter { !onlyOpen || session.status($0).isOpen }
         NightPage {
-            HStack {
+            let header = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout())
+            header {
                 Text("Любими").font(.title.bold())
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 Text("\(saved.count) запазени").font(.caption).foregroundStyle(NoctoTheme.textSecondary)
             }
             if saved.isEmpty {
@@ -69,6 +73,6 @@ struct FavoritesView: View {
         .padding(.vertical, 24)
         .frame(maxWidth: .infinity)
         .nightPanel(glass: true)
-        .padding(.top, 70)
+        .padding(.top, typeSize.isAccessibilitySize ? 12 : 70)
     }
 }

@@ -119,7 +119,11 @@ struct AllVenuesMapView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Button { session.open(venue) } label: {
-                    Text(venue.name).font(.headline).lineLimit(2).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    Text(venue.name)
+                        .font(.headline)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
                 .foregroundStyle(.white)
                 .accessibilityIdentifier("map-preview-name")
@@ -135,12 +139,14 @@ struct AllVenuesMapView: View {
                         Image(systemName: "arrow.right").frame(width: 44, height: 44)
                     }
                     .accessibilityLabel("Детайли")
+                    .accessibilityIdentifier("map-preview-details")
                 }
             }
             if !collapsed && !compact {
                 NightStatus(status: session.status(venue))
                 Text(venue.address).font(.footnote).foregroundStyle(NoctoTheme.textSecondary)
                 Button("Детайли →") { session.open(venue) }
+                    .accessibilityIdentifier("map-preview-details")
                     .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.large)
             }
         }

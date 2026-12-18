@@ -8,6 +8,7 @@ struct NightProfile: View {
     let venues: [Venue]
     let snapshot: OperationalSnapshot
     @EnvironmentObject private var favorites: FavoritesManager
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage("night.name") private var displayName = ""
     @AppStorage("night.rhythm") private var rhythm = "Без предпочитание"
     @AppStorage("night.opaque") private var opaque = false
@@ -21,7 +22,10 @@ struct NightProfile: View {
             Text("Профил").font(.title.bold())
             VStack(alignment: .leading, spacing: 16) {
                 Text("NOCTO  NIGHT PASS").font(.caption.bold()).tracking(1.6).foregroundStyle(NoctoTheme.accent)
-                HStack(spacing: 14) {
+                let identity = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                    : AnyLayout(HStackLayout(spacing: 14))
+                identity {
                     NightPortrait(image: avatar)
                         .frame(width: 76, height: 76)
                     VStack(alignment: .leading, spacing: 5) {
@@ -31,8 +35,8 @@ struct NightProfile: View {
                     }
                 }
                 Divider()
-                LabeledContent("Нощен ритъм", value: rhythm)
-                LabeledContent("Запазени места", value: "\(favorites.favoriteVenues(in: venues).count)")
+                profileValue("Нощен ритъм", value: rhythm)
+                profileValue("Запазени места", value: "\(favorites.favoriteVenues(in: venues).count)")
             }
             .font(.subheadline)
             .nightPanel(glass: true)
@@ -59,6 +63,19 @@ struct NightProfile: View {
                 rhythm = choice
                 avatar = image
             }
+        }
+    }
+
+    @ViewBuilder
+    private func profileValue(_ label: String, value: String) -> some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(label)
+                Text(value).foregroundStyle(NoctoTheme.textSecondary)
+            }
+            .accessibilityElement(children: .combine)
+        } else {
+            LabeledContent(label, value: value)
         }
     }
 
