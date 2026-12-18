@@ -2,18 +2,22 @@ name: NOCTO One Horizon Experiment
 on:
   push:
     branches: [codex/nocto-one-horizon-experiment]
+  pull_request:
+    branches: [codex/nocto-v4-night-in-motion]
 
 permissions:
   contents: read
 
 jobs:
   paired-simulator:
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/nocto-one-horizon-experiment')
     runs-on: macos-26
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Record paired native journeys on one simulator
         shell: bash
         env:
