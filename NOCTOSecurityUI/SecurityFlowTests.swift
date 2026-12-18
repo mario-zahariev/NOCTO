@@ -6,7 +6,7 @@ final class SecurityFlowTests: XCTestCase {
     func testFavoritesAndForeground() {
         let app = XCUIApplication()
         app.launch()
-        let favoritesTab = app.tabBars.buttons["Любими"]
+        let favoritesTab = app.buttons["night-tab-favorites"]
         XCTAssertTrue(favoritesTab.waitForExistence(timeout: 20))
         let venue = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'venue-row-'")).firstMatch
         XCTAssertTrue(venue.waitForExistence(timeout: 10))
@@ -33,7 +33,7 @@ final class SecurityFlowTests: XCTestCase {
         XCTAssertTrue(favoritesTab.waitForExistence(timeout: 20))
         favoritesTab.tap()
         XCTAssertTrue(app.staticTexts["Няма запазени места"].waitForExistence(timeout: 10))
-        app.tabBars.buttons["Карта"].tap()
+        app.buttons["night-tab-map"].tap()
         XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 15))
         XCUIDevice.shared.press(.home)
         app.activate()
@@ -64,7 +64,7 @@ final class SecurityFlowTests: XCTestCase {
             XCTAssertTrue(nearby.wait(for: \.label, toEqual: "Наблизо", timeout: 5))
             XCTAssertEqual(row.identifier, editorialID)
         }
-        app.tabBars.buttons["Карта"].tap()
+        app.buttons["night-tab-map"].tap()
         XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 15))
     }
 }

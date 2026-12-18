@@ -87,19 +87,7 @@ struct ContentView: View {
     }
 
     private func tabs(_ venues: [Venue], snapshot: OperationalSnapshot) -> some View {
-        TabView {
-            HomeView(venues: venues, favorites: favorites, location: nearby)
-                .tabItem { Label("Начало", systemImage: "house") }
-            AllVenuesMapView(venues: venues)
-                .tabItem { Label("Карта", systemImage: "map") }
-            FavoritesView(venues: venues, favorites: favorites)
-                .tabItem { Label("Любими", systemImage: "heart") }
-            ProfileView(
-                favoritesCount: favorites.favoriteVenues(in: venues).count,
-                snapshot: snapshot, venues: venues, favorites: favorites
-            )
-            .tabItem { Label("Профил", systemImage: "person.crop.circle") }
-        }
-        .tint(NoctoTheme.accent)
+        NightShell(venues: venues, snapshot: snapshot, nearby: nearby)
+            .environmentObject(favorites)
     }
 }

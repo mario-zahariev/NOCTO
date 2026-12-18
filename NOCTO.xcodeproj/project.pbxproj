@@ -22,6 +22,13 @@
 		B9E5C65B2EF95E39005FA51F /* NoctoTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E5C6512EF95E39005FA51F /* NoctoTheme.swift */; };
 		B9E5C65C2EF95E39005FA51F /* AllVenuesMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E5C6462EF95E39005FA51F /* AllVenuesMapView.swift */; };
 		B9E5C65D2EF95E39005FA51F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E5C6482EF95E39005FA51F /* ContentView.swift */; };
+		C12D3FB193C33E9B0EE263ED /* NightShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1993464B6B021261A1FAA920 /* NightShell.swift */; };
+		FD97474E70FC41AC640219F5 /* NightPulse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5959F429E510021F0D8C6C90 /* NightPulse.swift */; };
+		125DE12CE8D11F8AD2C99EB9 /* NightProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3DB4E78A8C981DE3C91D54 /* NightProfile.swift */; };
+		03C2460AC8496E19A7A61263 /* NightHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6178ECA1371CA17CCEE8DB04 /* NightHome.swift */; };
+		3D0FBC79090CA7E1CB44A2F8 /* LightAxis.swift in Sources */ = {isa = PBXBuildFile; fileRef = D519786F47F889D526F6D7CA /* LightAxis.swift */; };
+		48CAEE4ED1E06CA32041F2D6 /* Horizon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FCCC7097E239DD724FECDA7 /* Horizon.swift */; };
+		1BA18A208A16A93D83C28235 /* Atmosphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECC23A9567CBD46165655CE4 /* Atmosphere.swift */; };
 		B9E5C65E2EF95E39005FA51F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E5C64C2EF95E39005FA51F /* HomeView.swift */; };
 		B9E5C65F2EF95E39005FA51F /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E5C64A2EF95E39005FA51F /* FavoritesView.swift */; };
 		B9E5C6602EF95E39005FA51F /* AdminDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E5C6452EF95E39005FA51F /* AdminDashboardView.swift */; };
@@ -100,6 +107,13 @@
 		B9E5C6462EF95E39005FA51F /* AllVenuesMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllVenuesMapView.swift; sourceTree = "<group>"; };
 		B9E5C6472EF95E39005FA51F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B9E5C6482EF95E39005FA51F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1993464B6B021261A1FAA920 /* NightShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night/NightShell.swift; sourceTree = "<group>"; };
+		5959F429E510021F0D8C6C90 /* NightPulse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night/NightPulse.swift; sourceTree = "<group>"; };
+		BD3DB4E78A8C981DE3C91D54 /* NightProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night/NightProfile.swift; sourceTree = "<group>"; };
+		6178ECA1371CA17CCEE8DB04 /* NightHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night/NightHome.swift; sourceTree = "<group>"; };
+		D519786F47F889D526F6D7CA /* LightAxis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night/LightAxis.swift; sourceTree = "<group>"; };
+		7FCCC7097E239DD724FECDA7 /* Horizon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night/Horizon.swift; sourceTree = "<group>"; };
+		ECC23A9567CBD46165655CE4 /* Atmosphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night/Atmosphere.swift; sourceTree = "<group>"; };
 		B9E5C6492EF95E39005FA51F /* FavoritesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesManager.swift; sourceTree = "<group>"; };
 		B9E5C64A2EF95E39005FA51F /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
 		B9E5C64C2EF95E39005FA51F /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -214,6 +228,13 @@
 				B9E5C6462EF95E39005FA51F /* AllVenuesMapView.swift */,
 				B9E5C6472EF95E39005FA51F /* Assets.xcassets */,
 				B9E5C6482EF95E39005FA51F /* ContentView.swift */,
+				1993464B6B021261A1FAA920 /* NightShell.swift */,
+				5959F429E510021F0D8C6C90 /* NightPulse.swift */,
+				BD3DB4E78A8C981DE3C91D54 /* NightProfile.swift */,
+				6178ECA1371CA17CCEE8DB04 /* NightHome.swift */,
+				D519786F47F889D526F6D7CA /* LightAxis.swift */,
+				7FCCC7097E239DD724FECDA7 /* Horizon.swift */,
+				ECC23A9567CBD46165655CE4 /* Atmosphere.swift */,
 				B9E5C6782F001001005FA51F /* OperationalSnapshot.swift */,
 				CD0400010000000000000002 /* PrivacyInfo.xcprivacy */,
 				B9E5C6492EF95E39005FA51F /* FavoritesManager.swift */,
@@ -417,6 +438,13 @@
 				B9E5C65C2EF95E39005FA51F /* AllVenuesMapView.swift in Sources */,
 				B9E5C67D2F030001005FA51F /* NoctoAttributes.swift in Sources */,
 				B9E5C65D2EF95E39005FA51F /* ContentView.swift in Sources */,
+				C12D3FB193C33E9B0EE263ED /* NightShell.swift in Sources */,
+				FD97474E70FC41AC640219F5 /* NightPulse.swift in Sources */,
+				125DE12CE8D11F8AD2C99EB9 /* NightProfile.swift in Sources */,
+				03C2460AC8496E19A7A61263 /* NightHome.swift in Sources */,
+				3D0FBC79090CA7E1CB44A2F8 /* LightAxis.swift in Sources */,
+				48CAEE4ED1E06CA32041F2D6 /* Horizon.swift in Sources */,
+				1BA18A208A16A93D83C28235 /* Atmosphere.swift in Sources */,
 				B9E5C6762F001001005FA51F /* OperationalSnapshot.swift in Sources */,
 				B9E5C65E2EF95E39005FA51F /* HomeView.swift in Sources */,
 				B9E5C66D2EF97782005FA51F /* ParallaxCard.swift in Sources */,

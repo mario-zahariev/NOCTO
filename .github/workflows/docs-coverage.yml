@@ -26,7 +26,7 @@ permissions:
 jobs:
   swift-coverage:
     name: Swift Coverage
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -61,7 +61,7 @@ jobs:
 
   docc-archive:
     name: DocC Archive
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 15
     steps:
       - name: Checkout
