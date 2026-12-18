@@ -107,7 +107,7 @@ struct VenueDetailView: View {
             if let source = info.scheduleSource, source != info.source {
                 Link("Източник за работното време", destination: source).frame(minHeight: 44)
             }
-            Text("Графика на NOCTO · без потвърдена снимка")
+            Text("Няма потвърдена снимка на заведението")
                 .font(.caption).foregroundStyle(NoctoTheme.textSecondary)
         }
     }

@@ -2,7 +2,7 @@ import XCTest
 
 final class CatalogueEvidenceTests: XCTestCase {
     private let illuzionID = "40FB42F5-05C4-5111-BC87-3900EB5D9665"
-    private let fallback = "Графика на NOCTO · без потвърдена снимка"
+    private let fallback = "Няма потвърдена снимка на заведението"
 
     @MainActor
     func testRealCatalogueScreens() {
@@ -213,6 +213,12 @@ final class CatalogueEvidenceTests: XCTestCase {
         let mapReady = expectation(description: "Allow MapKit to render after its accessibility element appears")
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { mapReady.fulfill() }
         wait(for: [mapReady], timeout: 8)
+        if !accessibility {
+            let details = app.buttons["Детайли →"]
+            let mapTab = v4Tab("map", "Карта", in: app, accessibility: false)
+            XCTAssertTrue(details.isHittable, "The expanded map card must expose its Details action")
+            XCTAssertLessThanOrEqual(details.frame.maxY, mapTab.frame.minY)
+        }
         capture("V4-02-Map")
 
         v4Tab("favorites", "Любими", in: app, accessibility: accessibility).tap()

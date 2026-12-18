@@ -42,8 +42,11 @@ struct AllVenuesMapView: View {
                              save: { lastRegion = $0 }, select: select)
                     if let selection {
                         preview(selection, compact: compact)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, 14)
-                            .padding(.vertical, 12)
+                            .padding(.top, 12)
+                            .padding(.bottom, 20)
+                            .layoutPriority(1)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
