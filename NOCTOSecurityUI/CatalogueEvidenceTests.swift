@@ -26,7 +26,7 @@ final class CatalogueEvidenceTests: XCTestCase {
         XCTAssertEqual(favorite.label, "Добави в любими")
         XCTAssertGreaterThanOrEqual(favorite.frame.width, 44)
         XCTAssertGreaterThanOrEqual(favorite.frame.height, 44)
-        XCTAssertTrue(app.staticTexts["Графикът се разминава"].exists)
+        XCTAssertTrue(app.staticTexts["Графикът се разминава"].firstMatch.exists)
         capture("NOCTO-02-Detail")
         favorite.tap()
         XCTAssertTrue(favorite.wait(for: \.label, toEqual: "Премахни от любими", timeout: 8))
@@ -116,6 +116,37 @@ final class CatalogueEvidenceTests: XCTestCase {
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<12 where !element.isHittable { app.swipeUp() }
         XCTAssertTrue(element.exists)
+    }
+
+    @MainActor
+    func testMapReturnKeepsVenueAndEditedTime() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["Планиране"].waitForExistence(timeout: 25))
+        app.buttons["Планиране"].tap()
+        let mapTab = app.buttons["night-tab-map"]
+        mapTab.tap()
+        let preview = app.buttons["map-preview-name"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 15))
+        let name = preview.label
+        if app.buttons["Свий"].exists { app.buttons["Свий"].tap() }
+        for useTab in [false, true] {
+            preview.tap()
+            XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+            let slider = app.descendants(matching: .any)["night-axis"].firstMatch
+            XCTAssertTrue(slider.waitForExistence(timeout: 5))
+            let step = useTab ? 29.0 : 28.0
+            let fraction = (7 + (slider.frame.width - 14) * CGFloat(step) / 44) / slider.frame.width
+            slider.coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
+            let expected = useTab ? "02:15" : "02:00"
+            XCTAssertEqual(app.staticTexts["night-time"].firstMatch.label, expected)
+            if useTab { mapTab.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
+            XCTAssertTrue(preview.waitForExistence(timeout: 10))
+            XCTAssertEqual(preview.label, name)
+            XCTAssertEqual(app.staticTexts["map-time"].label, expected)
+        }
+        capture("NOCTO-12-Map-Return")
     }
 
     @MainActor

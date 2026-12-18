@@ -4,6 +4,7 @@ import NOCTOCore
 struct LightAxis: View {
     @EnvironmentObject private var session: NightSession
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var glowing = false
     var compact = false
 
@@ -47,9 +48,12 @@ struct LightAxis: View {
                 HStack {
                     Text("19:00")
                     Spacer()
-                    Text("00:00")
-                    Spacer()
                     Text("06:00")
+                }
+                .overlay {
+                    GeometryReader { proxy in
+                        Text("00:00").position(x: 7 + (proxy.size.width - 14) * 20 / 44, y: proxy.size.height / 2)
+                    }
                 }
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(NoctoTheme.textSecondary)
@@ -60,8 +64,9 @@ struct LightAxis: View {
     }
 
     private var heading: some View {
-        Text("Светлинна ос на нощта")
+        Text(typeSize.isAccessibilitySize ? "Светлинна ос на нощта" : "Светлинна ос · \(moment.weekday.shortLabel)")
             .font(.caption.weight(.medium))
+            .accessibilityLabel("Светлинна ос на нощта")
             .foregroundStyle(NoctoTheme.textSecondary)
     }
 
@@ -129,6 +134,7 @@ struct LightAxis: View {
         }
         .frame(height: 44)
         .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("night-axis")
         .accessibilityLabel("Час за вечерта")
         .accessibilityValue(moment.time)
         .accessibilityAdjustableAction { direction in
@@ -136,8 +142,9 @@ struct LightAxis: View {
             case .increment: session.move(to: moment.step + 1)
             case .decrement:
                 guard moment.step > 0 else { return }
-                let earlier = moment.selecting(moment.step - 1)
-                session.move(to: earlier.step == moment.step ? 31 : moment.step - 1)
+                var earlier = moment.step - 1
+                while earlier > 0 && moment.selecting(earlier).step == moment.step { earlier -= 1 }
+                session.move(to: earlier)
             @unknown default: break
             }
         }

@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import NOCTOCore
 
 final class NightSession: ObservableObject {
@@ -14,17 +15,13 @@ final class NightSession: ObservableObject {
     @Published private(set) var mode = Mode.now
     @Published private(set) var moment = SofiaNight(now: Date())
 
-    init() { refresh() }
+    init() {
+        if moment.isDaytime { choose(.plan) }
+    }
 
     func refresh() {
-        let clock = SofiaNight(now: Date())
         guard mode == .now else { return }
-        if clock.isDaytime {
-            mode = .plan
-            moment = clock.selecting(0)
-        } else {
-            moment = clock
-        }
+        moment = SofiaNight(now: Date())
     }
 
     func choose(_ next: Mode) {
@@ -34,13 +31,15 @@ final class NightSession: ObservableObject {
         case .chosen: moment = moment.selecting(moment.step)
         case .plan:
             let now = SofiaNight(now: Date())
-            let tonight = now.minute >= 1440 ? SofiaNight(now: Date().addingTimeInterval(43200)) : now
+            let today = SofiaNight.calendar.startOfDay(for: Date())
+            let noon = SofiaNight.calendar.date(byAdding: .hour, value: 12, to: today) ?? Date()
+            let tonight = now.minute >= 1440 ? SofiaNight(now: noon) : now
             moment = tonight.selecting(15)
         }
     }
 
     func move(to step: Int) {
-        if mode == .now { mode = .chosen }
+        if mode == .now { mode = moment.isDaytime ? .plan : .chosen }
         moment = moment.selecting(step)
     }
 
@@ -90,7 +89,7 @@ struct NightShell: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if !systemTabs {
-                HorizonTabBar(selection: $session.tab, activate: session.activate)
+                HorizonTabBar(selection: session.tab, activate: session.activate)
             }
         }
         .environmentObject(session)

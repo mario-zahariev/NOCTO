@@ -25,10 +25,12 @@ enum NoctoTab: CaseIterable, Hashable {
 }
 
 struct HorizonTabBar: View {
-    @Binding var selection: NoctoTab
+    let selection: NoctoTab
+    @State private var trackSize = CGSize.zero
+    @GestureState private var preview: NoctoTab? = nil
     let activate: (NoctoTab) -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.accessibilityReduceTransparency) private var opaque
+    @Environment(\.nightOpaque) private var opaque
     @Environment(\.colorSchemeContrast) private var contrast
     @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 56
 
@@ -36,11 +38,13 @@ struct HorizonTabBar: View {
         ViewThatFits(in: .horizontal) {
             row(NoctoTab.allCases, compact: false)
                 .frame(minWidth: max(columnWidth, 48) * CGFloat(NoctoTab.allCases.count))
+                .onGeometryChange(for: CGSize.self) { $0.size } action: { trackSize = $0 }
+                .highPriorityGesture(scrub)
                 .background {
                     HorizonTrack(position: selectedPosition, highContrast: contrast == .increased)
                         .animation(
                             reduceMotion ? nil : .timingCurve(0.22, 1, 0.36, 1, duration: 0.27),
-                            value: selection
+                            value: preview ?? selection
                         )
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
@@ -71,9 +75,24 @@ struct HorizonTabBar: View {
         }
     }
 
+    private func tab(at point: CGPoint) -> NoctoTab? {
+        guard trackSize.width > 0, CGRect(origin: .zero, size: trackSize).contains(point) else { return nil }
+        let tabs = NoctoTab.allCases
+        let index = Int(point.x / trackSize.width * CGFloat(tabs.count))
+        return tabs.indices.contains(index) ? tabs[index] : nil
+    }
+
+    private var scrub: some Gesture {
+        DragGesture(minimumDistance: 9)
+            .updating($preview) { value, state, _ in state = tab(at: value.location) }
+            .onEnded { value in
+                if let target = tab(at: value.location) { activate(target) }
+            }
+    }
+
     private var selectedPosition: CGFloat {
         let tabs = NoctoTab.allCases
-        let index = tabs.firstIndex(of: selection) ?? 0
+        let index = tabs.firstIndex(of: preview ?? selection) ?? 0
         return (CGFloat(index) + 0.5) / CGFloat(tabs.count)
     }
 
@@ -90,6 +109,12 @@ struct HorizonTabBar: View {
                             .font(.system(size: 20, weight: .medium))
                             .frame(width: 24, height: 24)
                             .foregroundStyle(active ? NoctoTheme.accent : secondary)
+                            .overlay(alignment: .top) {
+                                if preview == tab && !reduceMotion {
+                                    ContactLight().stroke(.white, lineWidth: 1.4)
+                                        .frame(width: 18, height: 7).offset(y: -5)
+                                }
+                            }
                             .offset(y: active && !compact ? -4 : 0)
                             .animation(reduceMotion ? nil : .easeOut(duration: 0.21), value: active)
                         Text(tab.title)
@@ -171,6 +196,18 @@ private struct HorizonTrack: View, Animatable {
                 .frame(width: width * 0.152, height: 6)
                 .shadow(color: NoctoTheme.accent.opacity(0.45), radius: 4)
                 .position(x: markerX, y: markerY)
+        }
+    }
+}
+
+private struct ContactLight: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            for index in -1...1 {
+                let side = CGFloat(index)
+                path.move(to: CGPoint(x: rect.midX + side * 4, y: rect.maxY))
+                path.addLine(to: CGPoint(x: rect.midX + side * 7, y: 1 + abs(side) * 2))
+            }
         }
     }
 }

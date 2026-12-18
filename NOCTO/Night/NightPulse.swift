@@ -28,8 +28,9 @@ struct NightPulse: View {
         case .late: return moment.selecting(29).status(schedule).isOpen
         case .morning: return moment.selecting(43).status(schedule).isOpen
         case .cocktail:
-            return venue.type == .bar && (venue.name + venue.description).localizedCaseInsensitiveContains("коктейл")
-                || venue.name.localizedCaseInsensitiveContains("cocktail")
+            let description = venue.name + " " + venue.description
+            return venue.type == .bar && (description.localizedCaseInsensitiveContains("коктейл") ||
+                description.localizedCaseInsensitiveContains("cocktail"))
         }
     }
 

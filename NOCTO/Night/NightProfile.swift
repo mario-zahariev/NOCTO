@@ -1,6 +1,7 @@
 import SwiftUI
 import NOCTOCore
 import PhotosUI
+import UIKit
 import ImageIO
 
 struct NightProfile: View {
@@ -131,8 +132,8 @@ private enum PortraitStore {
 
 private struct PassEditor: View {
     @Environment(\.dismiss) private var dismiss
-    @State var name: String
-    @State var rhythm: String
+    @State private var name: String
+    @State private var rhythm: String
     let initial: UIImage?
     let commit: (String, String, UIImage?) -> Void
     @State private var selection: PhotosPickerItem?
@@ -145,6 +146,13 @@ private struct PassEditor: View {
     @GestureState private var translation = CGSize.zero
     private let side: CGFloat = 216
     private var source: UIImage? { changed ? draft : initial }
+
+    init(name: String, rhythm: String, initial: UIImage?, commit: @escaping (String, String, UIImage?) -> Void) {
+        _name = State(initialValue: name)
+        _rhythm = State(initialValue: rhythm)
+        self.initial = initial
+        self.commit = commit
+    }
 
     var body: some View {
         NavigationStack {

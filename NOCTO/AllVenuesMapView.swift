@@ -9,7 +9,6 @@ extension VenueCore {
     }
 }
 
-
 private struct MapFocus {
     let id = UUID()
     let region: MKCoordinateRegion
@@ -25,6 +24,7 @@ struct AllVenuesMapView: View {
     @EnvironmentObject private var session: NightSession
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var started = false
     @State private var cluster: [Venue] = []
     @State private var selection: Venue?
     @State private var focus = MapFocus()
@@ -36,7 +36,7 @@ struct AllVenuesMapView: View {
         VStack(spacing: 0) {
             header
             GeometryReader { proxy in
-                let compact = proxy.size.height < 330 || typeSize.isAccessibilitySize
+                let compact = proxy.size.height < 375 || typeSize.isAccessibilitySize
                 VStack(spacing: 0) {
                     VenueMap(venues: venues.filter(\.isMapVisible), focus: focus, initialRegion: lastRegion,
                              save: { lastRegion = $0 }, select: select)
@@ -51,6 +51,19 @@ struct AllVenuesMapView: View {
         }
         .background { Atmosphere() }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: collapsed)
+        .onAppear {
+            guard !started else { return }
+            started = true
+            guard session.mapTarget == nil, nearby.sample == nil else { return }
+            let center = focus.region.center
+            let central = venues.filter {
+                $0.isMapVisible && abs($0.coordinate.latitude - center.latitude) < 0.008 &&
+                    abs($0.coordinate.longitude - center.longitude) < 0.01
+            }
+            if let place = central.first(where: { session.status($0).isOpen }) ?? central.first {
+                reveal(place)
+            }
+        }
         .onChange(of: session.mapTarget, initial: true) { _, target in
             guard let target, let place = venues.first(where: { $0.id == target && $0.isMapVisible }) else { return }
             reveal(place)
@@ -65,8 +78,11 @@ struct AllVenuesMapView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                Text("Карта").font(.title.bold())
-                Text(session.moment.time).font(.footnote.bold().monospacedDigit()).foregroundStyle(NoctoTheme.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Карта").font(.title.bold())
+                    Text(session.moment.time).font(.footnote.bold().monospacedDigit()).foregroundStyle(NoctoTheme.accent)
+                        .accessibilityIdentifier("map-time")
+                }
                 Spacer()
                 Button {
                     if let sample = nearby.sample { focus = MapFocus(sample.coordinate) } else { nearby.toggle() }
@@ -103,6 +119,7 @@ struct AllVenuesMapView: View {
                     Text(venue.name).font(.headline).lineLimit(2).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
                 .foregroundStyle(.white)
+                .accessibilityIdentifier("map-preview-name")
                 if !compact {
                     NightHeart(venue: venue)
                     Button { collapsed.toggle() } label: {
@@ -180,6 +197,7 @@ private struct VenueMap: UIViewRepresentable {
         map.overrideUserInterfaceStyle = .dark
         map.preferredConfiguration = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
         map.pointOfInterestFilter = .excludingAll
+        map.showsCompass = true
         map.setRegion(initialRegion ?? focus.region, animated: false)
         context.coordinator.focusID = focus.id
         return map

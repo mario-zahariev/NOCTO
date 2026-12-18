@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreLocation
 import NOCTOCore
 
 struct NightHome: View {
@@ -120,6 +121,7 @@ struct NightRow: View {
 
     var body: some View {
         let status = session.status(venue)
+        let prefix = saved ? "favorite-row-" : (featured ? "featured-row-" : "venue-row-")
         HStack(alignment: .top, spacing: 6) {
             Button { session.open(venue) } label: {
                 VStack(alignment: .leading, spacing: 6) {
@@ -135,7 +137,7 @@ struct NightRow: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(CardPressStyle())
-            .accessibilityIdentifier((saved ? "favorite-row-" : "venue-row-") + venue.id.uuidString)
+            .accessibilityIdentifier(prefix + venue.id.uuidString)
             .accessibilityLabel(venue.name)
             .accessibilityValue("\(venue.address), \(status.label)")
             VStack(spacing: 10) {
@@ -143,7 +145,33 @@ struct NightRow: View {
                 if featured { SignalDot() }
             }
         }
+        .background(alignment: .trailing) {
+            if featured {
+                StreetPattern()
+                    .frame(width: 125)
+                    .mask(LinearGradient(colors: [.clear, .white], startPoint: .leading, endPoint: .trailing))
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
         .nightPanel(glass: featured)
+    }
+}
+
+private struct StreetPattern: View {
+    var body: some View {
+        Canvas { context, size in
+            let grid = Path { path in
+                for index in 0...3 {
+                    let offset = CGFloat(index) * 41
+                    path.move(to: CGPoint(x: offset, y: 0))
+                    path.addLine(to: CGPoint(x: offset - 6, y: size.height))
+                    path.move(to: CGPoint(x: 0, y: offset))
+                    path.addLine(to: CGPoint(x: size.width, y: offset - 7))
+                }
+            }
+            context.stroke(grid, with: .color(.white.opacity(0.13)), lineWidth: 0.8)
+        }
     }
 }
 
