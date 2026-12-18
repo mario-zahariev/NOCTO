@@ -9,59 +9,189 @@ extension VenueCore {
     }
 }
 
+
+private struct MapFocus {
+    let id = UUID()
+    let region: MKCoordinateRegion
+
+    init(_ point: CLLocationCoordinate2D = .init(latitude: 42.694, longitude: 23.324), zoom: Double = 0.027) {
+        region = MKCoordinateRegion(center: point, span: MKCoordinateSpan(latitudeDelta: zoom, longitudeDelta: zoom))
+    }
+}
+
 struct AllVenuesMapView: View {
     let venues: [Venue]
-    @State private var selection: [Venue] = []
+    let nearby: HomeView.Nearby
+    @EnvironmentObject private var session: NightSession
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var cluster: [Venue] = []
+    @State private var selection: Venue?
+    @State private var focus = MapFocus()
+    @State private var lastRegion: MKCoordinateRegion?
+    @State private var collapsed = false
+    @State private var showList = false
 
     var body: some View {
-        NavigationStack {
-            VenueMap(venues: venues.filter(\.isMapVisible)) { members in
-                selection = members
-            }
-            .navigationTitle("Карта")
-            .sheet(isPresented: Binding(
-                get: { !selection.isEmpty },
-                set: { if !$0 { selection = [] } }
-            )) {
-                NavigationStack {
-                    List(selection) { place in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(place.mapLabel).font(.headline)
-                            Text(place.address).font(.subheadline)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-                    .navigationTitle("Места в района")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        Button("Готово") { selection = [] }
+        VStack(spacing: 0) {
+            header
+            GeometryReader { proxy in
+                let compact = proxy.size.height < 330 || typeSize.isAccessibilitySize
+                VStack(spacing: 0) {
+                    VenueMap(venues: venues.filter(\.isMapVisible), focus: focus, initialRegion: lastRegion,
+                             save: { lastRegion = $0 }, select: select)
+                    if let selection {
+                        preview(selection, compact: compact)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 12)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
-                .presentationDetents([.medium, .large])
             }
         }
+        .background { Atmosphere() }
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: collapsed)
+        .onChange(of: session.mapTarget, initial: true) { _, target in
+            guard let target, let place = venues.first(where: { $0.id == target && $0.isMapVisible }) else { return }
+            reveal(place)
+            session.mapTarget = nil
+        }
+        .onChange(of: nearby.sample) { _, sample in
+            if let sample { focus = MapFocus(sample.coordinate) }
+        }
+        .sheet(isPresented: $showList) { list }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                Text("Карта").font(.title.bold())
+                Text(session.moment.time).font(.footnote.bold().monospacedDigit()).foregroundStyle(NoctoTheme.accent)
+                Spacer()
+                Button {
+                    if let sample = nearby.sample { focus = MapFocus(sample.coordinate) } else { nearby.toggle() }
+                } label: {
+                    Image(systemName: "location").frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Наблизо")
+                Button {
+                    cluster = []
+                    showList = true
+                } label: {
+                    Image(systemName: "list.bullet").frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Списък с места")
+            }
+            if let notice = nearby.notice {
+                Text(notice).font(.caption)
+            } else {
+                Button("София · Център") {
+                    focus = MapFocus()
+                    selection = nil
+                }
+                .font(.subheadline.bold()).frame(minHeight: 44)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+    }
+
+    private func preview(_ venue: Venue, compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Button { session.open(venue) } label: {
+                    Text(venue.name).font(.headline).lineLimit(2).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .foregroundStyle(.white)
+                if !compact {
+                    NightHeart(venue: venue)
+                    Button { collapsed.toggle() } label: {
+                        Image(systemName: collapsed ? "chevron.up" : "chevron.down").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(collapsed ? "Покажи" : "Свий")
+                }
+                if compact || collapsed {
+                    Button { session.open(venue) } label: {
+                        Image(systemName: "arrow.right").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel("Детайли")
+                }
+            }
+            if !collapsed && !compact {
+                NightStatus(status: session.status(venue))
+                Text(venue.address).font(.footnote).foregroundStyle(NoctoTheme.textSecondary)
+                Button("Детайли →") { session.open(venue) }
+                    .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.large)
+            }
+        }
+        .nightPanel(glass: true)
+    }
+
+    private var list: some View {
+        NavigationStack {
+            List(cluster.isEmpty ? venues : cluster) { place in
+                Button {
+                    showList = false
+                    if place.isMapVisible { reveal(place) } else { session.open(place) }
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(place.mapLabel).font(.headline).foregroundStyle(.white)
+                        Text(place.address).font(.footnote).foregroundStyle(NoctoTheme.textSecondary)
+                        NightStatus(status: session.status(place))
+                    }
+                }
+            }
+            .navigationTitle(cluster.isEmpty ? "Всички места" : "Места в района")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { Button("Готово") { showList = false } }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func select(_ members: [Venue]) {
+        if members.count == 1, let first = members.first {
+            reveal(first)
+        } else {
+            cluster = members
+            showList = true
+        }
+    }
+
+    private func reveal(_ place: Venue) {
+        selection = place
+        collapsed = false
+        focus = MapFocus(place.coordinate, zoom: 0.009)
+        lastRegion = focus.region
     }
 }
 
 private struct VenueMap: UIViewRepresentable {
     let venues: [Venue]
+    let focus: MapFocus
+    let initialRegion: MKCoordinateRegion?
+    let save: (MKCoordinateRegion) -> Void
     let select: ([Venue]) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(select: select) }
+    func makeCoordinator() -> Coordinator { Coordinator(select: select, save: save) }
 
     func makeUIView(context: Context) -> MKMapView {
         let map = MKMapView()
         map.delegate = context.coordinator
-        map.setRegion(MKCoordinateRegion(
-            center: CLLocationCoordinate2D(latitude: 42.6977, longitude: 23.3219),
-            span: MKCoordinateSpan(latitudeDelta: 0.14, longitudeDelta: 0.14)
-        ), animated: false)
+        map.overrideUserInterfaceStyle = .dark
+        map.preferredConfiguration = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
+        map.pointOfInterestFilter = .excludingAll
+        map.setRegion(initialRegion ?? focus.region, animated: false)
+        context.coordinator.focusID = focus.id
         return map
     }
 
     func updateUIView(_ map: MKMapView, context: Context) {
         let coordinator = context.coordinator
         coordinator.select = select
+        if focus.id != coordinator.focusID {
+            coordinator.focusID = focus.id
+            map.setRegion(focus.region, animated: !UIAccessibility.isReduceMotionEnabled)
+        }
         guard coordinator.venues != venues else { return }
         map.removeAnnotations(map.annotations.compactMap { $0 as? Pin })
         coordinator.venues = venues
@@ -84,8 +214,17 @@ private struct VenueMap: UIViewRepresentable {
         var venues: [Venue] = []
         var select: ([Venue]) -> Void
 
-        init(select: @escaping ([Venue]) -> Void) {
+        var focusID: UUID?
+        let save: (MKCoordinateRegion) -> Void
+
+        init(select: @escaping ([Venue]) -> Void, save: @escaping (MKCoordinateRegion) -> Void) {
             self.select = select
+            self.save = save
+        }
+
+        func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
+            let region = mapView.region
+            DispatchQueue.main.async { [weak self] in self?.save(region) }
         }
 
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
@@ -97,18 +236,24 @@ private struct VenueMap: UIViewRepresentable {
             view.annotation = annotation
             view.markerTintColor = UIColor(NoctoTheme.accent)
             view.clusteringIdentifier = cluster == nil ? "venues" : nil
-            view.canShowCallout = cluster == nil
+            view.canShowCallout = false
             if let cluster {
                 view.glyphText = String(cluster.memberAnnotations.count)
                 view.accessibilityLabel = "Места в района, \(cluster.memberAnnotations.count)"
                 view.titleVisibility = .hidden
             } else if let pin = annotation as? Pin {
+                view.glyphImage = UIImage(systemName: "moon.stars.fill")
                 view.accessibilityLabel = pin.venue.mapLabel
             }
             return view
         }
 
         func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+            if let pin = view.annotation as? Pin {
+                mapView.deselectAnnotation(pin, animated: false)
+                select([pin.venue])
+                return
+            }
             guard let cluster = view.annotation as? MKClusterAnnotation else { return }
             let members = cluster.memberAnnotations.compactMap { ($0 as? Pin)?.venue }
             mapView.deselectAnnotation(cluster, animated: false)

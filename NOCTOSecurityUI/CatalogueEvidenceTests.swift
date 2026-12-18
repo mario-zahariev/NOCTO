@@ -8,39 +8,39 @@ final class CatalogueEvidenceTests: XCTestCase {
     func testRealCatalogueScreens() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        let tabs = app.tabBars
         app.launch()
-        XCTAssertTrue(tabs.buttons["Начало"].waitForExistence(timeout: 25))
-        XCTAssertFalse(tabs.buttons["Пулс"].exists)
+        XCTAssertTrue(app.buttons["night-tab-home"].waitForExistence(timeout: 25))
+        XCTAssertTrue(app.buttons["night-tab-pulse"].exists)
         let homeCard = app.buttons.matching(identifier: "venue-row-" + illuzionID).firstMatch
-        XCTAssertTrue(homeCard.waitForExistence(timeout: 15))
+        reveal(homeCard, in: app)
         XCTAssertEqual(homeCard.label, "Illuzion")
         let unknown = app.buttons["venue-row-637B2483-EBF7-51F2-83AA-B05FD7B77090"]
-        XCTAssertTrue(unknown.waitForExistence(timeout: 10))
+        reveal(unknown, in: app)
         XCTAssertTrue((unknown.value as? String)?.contains("Работното време не е потвърдено") == true)
         capture("NOCTO-01-Home")
 
+        if !homeCard.isHittable { app.swipeDown() }
         homeCard.tap()
         let favorite = app.buttons["detail-favorite"]
         XCTAssertTrue(favorite.waitForExistence(timeout: 10))
         XCTAssertEqual(favorite.label, "Добави в любими")
         XCTAssertGreaterThanOrEqual(favorite.frame.width, 44)
         XCTAssertGreaterThanOrEqual(favorite.frame.height, 44)
-        XCTAssertTrue(app.staticTexts[fallback].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Графикът се разминава"].exists)
         capture("NOCTO-02-Detail")
         favorite.tap()
         XCTAssertTrue(favorite.wait(for: \.label, toEqual: "Премахни от любими", timeout: 8))
         checkAddressLookup(in: app)
+        reveal(app.staticTexts[fallback].firstMatch, in: app)
 
-        tabs.buttons["Карта"].tap()
+        app.buttons["night-tab-map"].tap()
         XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 25))
         let ready = expectation(description: "MapKit renderer settles")
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { ready.fulfill() }
         wait(for: [ready], timeout: 7)
         capture("NOCTO-03-Map")
         checkPersistedFavorite(in: app)
-        tabs.buttons["Профил"].tap()
+        app.buttons["night-tab-profile"].tap()
         let privacy = app.buttons["Поверителност"]
         XCTAssertTrue(privacy.waitForExistence(timeout: 10))
         if !privacy.isHittable { app.swipeUp() }
@@ -59,15 +59,15 @@ final class CatalogueEvidenceTests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["Начало"].waitForExistence(timeout: 25))
         let link = app.buttons.matching(identifier: "venue-row-" + illuzionID).firstMatch
-        XCTAssertTrue(link.waitForExistence(timeout: 20))
-        let subtitle = app.staticTexts["Интелигентен гид за нощна София"].firstMatch
+        let subtitle = app.staticTexts["Светлинна ос на нощта"].firstMatch
         XCTAssertTrue(subtitle.exists)
         XCTAssertGreaterThan(subtitle.frame.height, 45, "Accessibility subtitle should use multiple lines")
         capture("NOCTO-05-Large-Type-Home")
+        reveal(link, in: app)
         link.tap()
-        XCTAssertTrue(app.staticTexts[fallback].waitForExistence(timeout: 12))
         XCTAssertTrue(app.buttons["detail-favorite"].exists)
         capture("NOCTO-06-Large-Type-Detail")
+        reveal(app.staticTexts[fallback].firstMatch, in: app)
     }
 
     @MainActor
@@ -75,7 +75,7 @@ final class CatalogueEvidenceTests: XCTestCase {
         app.terminate()
         app.launch()
         let first = app.buttons["venue-row-" + illuzionID]
-        XCTAssertTrue(first.waitForExistence(timeout: 20))
+        reveal(first, in: app)
         let conte = app.buttons["venue-row-00CA334D-77A9-5E18-BF35-C8BCBFD0CFAB"]
         for _ in 0..<4 where !conte.isHittable { app.swipeUp() }
         XCTAssertTrue(conte.isHittable)
@@ -98,7 +98,7 @@ final class CatalogueEvidenceTests: XCTestCase {
     private func checkPersistedFavorite(in app: XCUIApplication) {
         app.terminate()
         app.launch()
-        let tab = app.tabBars.buttons["Любими"]
+        let tab = app.buttons["night-tab-favorites"]
         XCTAssertTrue(tab.waitForExistence(timeout: 25))
         tab.tap()
         let row = app.buttons.matching(identifier: "favorite-row-" + illuzionID).firstMatch
@@ -110,6 +110,32 @@ final class CatalogueEvidenceTests: XCTestCase {
         remove.tap()
         XCTAssertTrue(app.staticTexts["Няма запазени места"].waitForExistence(timeout: 8))
         XCTAssertFalse(row.exists)
+    }
+
+    @MainActor
+    private func reveal(_ element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<12 where !element.isHittable { app.swipeUp() }
+        XCTAssertTrue(element.exists)
+    }
+
+    @MainActor
+    func testNightState() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["night-tab-home"].waitForExistence(timeout: 25))
+        app.buttons["Планиране"].tap()
+        let clock = app.staticTexts["night-time"].firstMatch
+        XCTAssertEqual(clock.label, "22:45")
+        app.buttons["night-tab-pulse"].tap()
+        XCTAssertTrue(app.staticTexts["По публикуван график"].waitForExistence(timeout: 8))
+        XCTAssertEqual(clock.label, "22:45")
+        capture("NOCTO-10-Pulse")
+        app.buttons["night-tab-profile"].tap()
+        XCTAssertTrue(app.buttons["Редактирай"].waitForExistence(timeout: 8))
+        capture("NOCTO-11-Pass")
+        app.buttons["Редактирай"].tap()
+        XCTAssertTrue(app.buttons["Избери снимка"].waitForExistence(timeout: 8))
+        app.buttons["Отказ"].tap()
     }
 
     @MainActor

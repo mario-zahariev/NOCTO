@@ -17,6 +17,7 @@ let package = Package(
             dependencies: ["NOCTOCore"],
             path: "NOCTO",
             exclude: [
+                "Night",
                 "AdminDashboardView.swift",
                 "AllVenuesMapView.swift",
                 "Assets.xcassets",

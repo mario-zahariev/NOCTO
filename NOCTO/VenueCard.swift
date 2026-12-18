@@ -147,7 +147,7 @@ private struct VenueMetaRow: View {
     }
 }
 
-private extension VenueCore.VenueType {
+extension VenueCore.VenueType {
     var cardLabel: String {
         switch self {
         case .club: return "КЛУБ"
