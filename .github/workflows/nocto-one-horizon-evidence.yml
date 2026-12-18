@@ -1,0 +1,86 @@
+name: NOCTO One Horizon Experiment
+on:
+  push:
+    branches: [codex/nocto-one-horizon-experiment]
+
+permissions:
+  contents: read
+
+jobs:
+  paired-simulator:
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record paired native journeys on one simulator
+        shell: bash
+        env:
+          TZ: Europe/Sofia
+          LC_ALL: en_US.UTF-8
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+          work="$RUNNER_TEMP/one-horizon"
+          mkdir -p "$work"
+          xcrun simctl list devices available -j > "$work/available-devices.json"
+          uid="$(python3 - "$work/available-devices.json" <<'PY'
+          import json, sys
+          runtime = 'com.apple.CoreSimulator.SimRuntime.iOS-26-5'
+          available = json.load(open(sys.argv[1]))['devices'][runtime]
+          print(next(item['udid'] for item in available if item['name'] == 'iPhone 17e'))
+          PY
+          )"
+          {
+            printf 'Source SHA: %s\nControl source: bb53e33015dda0c6a66efc79ca41b61f2ba12d0c\n' "$(git rev-parse HEAD)"
+            printf 'Same binary, separate launch flags. Both use a fixed Friday and pick 22:45.\n'
+            printf 'iPhone 17e simulator · iOS 26.5 · 50 venues · location denied\n'
+            printf 'Accessibility and monochrome passes are app/test modes, not physical-device certification.\n'
+            xcodebuild -version
+          } > "$work/provenance.txt"
+          xcrun simctl boot "$uid" || xcrun simctl bootstatus "$uid" -b
+          xcrun simctl bootstatus "$uid" -b
+          xcrun simctl ui "$uid" appearance dark
+          common=(-project NOCTO.xcodeproj -scheme NOCTOSecurityUI -destination "id=$uid" -derivedDataPath "$RUNNER_TEMP/one-horizon-build" -parallel-testing-enabled NO -disableAutomaticPackageResolution)
+          xcodebuild -quiet "${common[@]}" build-for-testing
+          app="$RUNNER_TEMP/one-horizon-build/Build/Products/Debug-iphonesimulator/NOCTO.app"
+          xcrun simctl install "$uid" "$app"
+          cmp venues.json "$app/venues.json"
+          python3 -c 'import json; assert len(json.load(open("venues.json"))) == 50'
+          plutil -lint "$app/PrivacyInfo.xcprivacy"
+          xcrun simctl privacy "$uid" grant location com.mario.NOCTO
+          xcrun simctl privacy "$uid" revoke location com.mario.NOCTO
+          recorder=""
+          stop_recording() {
+            if [[ -n "$recorder" ]]; then
+              kill -INT "$recorder" 2>/dev/null || true
+              wait "$recorder" || true
+              recorder=""
+            fi
+          }
+          trap stop_recording EXIT
+          failed=0
+          for variant in Color Monochrome ReducedMaximumType MonochromeReducedMaximumType; do
+            result="$RUNNER_TEMP/horizon-$variant.xcresult"
+            capture="$work/$variant"
+            mkdir -p "$capture"
+            xcrun simctl io "$uid" recordVideo --codec=h264 --force "$capture/journey.mov" > "$capture/video.log" 2>&1 &
+            recorder=$!
+            sleep 2
+            if ! kill -0 "$recorder" 2>/dev/null; then failed=1; fi
+            xcodebuild "${common[@]}" -only-testing:"NOCTOSecurityUI/CatalogueEvidenceTests/testHorizon$variant" -resultBundlePath "$result" test-without-building || failed=1
+            stop_recording
+            test -s "$capture/journey.mov" || failed=1
+            xcrun xcresulttool get test-results summary --path "$result" > "$capture/test-summary.json" || failed=1
+            xcrun xcresulttool export attachments --path "$result" --output-path "$capture" || failed=1
+          done
+          exit "$failed"
+      - name: Store paired visual evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nocto-one-horizon-${{ github.sha }}
+          path: ${{ runner.temp }}/one-horizon/
+          if-no-files-found: error
+          retention-days: 14
