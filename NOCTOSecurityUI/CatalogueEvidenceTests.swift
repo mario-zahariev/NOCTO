@@ -170,6 +170,79 @@ final class CatalogueEvidenceTests: XCTestCase {
     }
 
     @MainActor
+    func testV4VisualTour() {
+        let app = XCUIApplication()
+        app.launch()
+        captureV4Tour(in: app, accessibility: false)
+    }
+
+    @MainActor
+    func testV4VisualTourAtMaximumTextSize() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        captureV4Tour(in: app, accessibility: true)
+    }
+
+    @MainActor
+    private func captureV4Tour(in app: XCUIApplication, accessibility: Bool) {
+        continueAfterFailure = false
+        let home = v4Tab("home", "Начало", in: app, accessibility: accessibility)
+        XCTAssertTrue(home.waitForExistence(timeout: 25))
+        let plan = app.buttons["Планиране"]
+        reveal(plan, in: app)
+        XCTAssertTrue(plan.isHittable)
+        plan.tap()
+        XCTAssertTrue(app.staticTexts["night-time"].firstMatch.wait(for: \.label, toEqual: "22:45", timeout: 10))
+        capture("V4-01-Home")
+
+        let row = app.buttons.matching(identifier: "venue-row-" + illuzionID).firstMatch
+        reveal(row, in: app)
+        XCTAssertTrue(row.isHittable)
+        row.tap()
+        let favorite = app.buttons["detail-favorite"]
+        XCTAssertTrue(favorite.waitForExistence(timeout: 10))
+        capture("V4-06-Detail")
+        reveal(favorite, in: app)
+        XCTAssertTrue(favorite.isHittable)
+        if favorite.label == "Добави в любими" { favorite.tap() }
+        XCTAssertTrue(favorite.wait(for: \.label, toEqual: "Премахни от любими", timeout: 10))
+
+        v4Tab("map", "Карта", in: app, accessibility: accessibility).tap()
+        XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 25))
+        let mapReady = expectation(description: "Allow MapKit to render after its accessibility element appears")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { mapReady.fulfill() }
+        wait(for: [mapReady], timeout: 8)
+        capture("V4-02-Map")
+
+        v4Tab("favorites", "Любими", in: app, accessibility: accessibility).tap()
+        let saved = app.buttons["favorite-row-" + illuzionID]
+        XCTAssertTrue(saved.waitForExistence(timeout: 12))
+        capture("V4-03-Favorites")
+        let remove = app.buttons["favorite-toggle-" + illuzionID]
+        reveal(remove, in: app)
+        XCTAssertTrue(remove.isHittable)
+        remove.tap()
+        XCTAssertTrue(app.staticTexts["Няма запазени места"].waitForExistence(timeout: 10))
+        capture("V4-07-Favorites-Empty")
+
+        v4Tab("pulse", "Пулс", in: app, accessibility: accessibility).tap()
+        XCTAssertTrue(app.staticTexts["По публикуван график"].waitForExistence(timeout: 10))
+        capture("V4-04-Pulse")
+
+        v4Tab("profile", "Профил", in: app, accessibility: accessibility).tap()
+        XCTAssertTrue(app.buttons["Редактирай"].waitForExistence(timeout: 10))
+        capture("V4-05-Profile")
+    }
+
+    @MainActor
+    private func v4Tab(
+        _ id: String, _ label: String, in app: XCUIApplication, accessibility: Bool
+    ) -> XCUIElement {
+        accessibility ? app.tabBars.buttons[label] : app.buttons["night-tab-" + id]
+    }
+
+    @MainActor
     private func capture(_ name: String) {
         let photo = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         photo.name = name
