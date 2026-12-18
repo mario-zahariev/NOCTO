@@ -169,6 +169,124 @@ final class CatalogueEvidenceTests: XCTestCase {
         app.buttons["Отказ"].tap()
     }
 
+
+    @MainActor
+    func testHorizonColor() {
+        compareHorizon(mode: "Color", flags: [], accessibility: false)
+    }
+
+    @MainActor
+    func testHorizonMonochrome() {
+        compareHorizon(mode: "Mono", flags: ["--horizon-mono"], accessibility: false)
+    }
+
+    @MainActor
+    func testHorizonReducedMaximumType() {
+        compareHorizon(
+            mode: "AX5-ReduceMotion",
+            flags: [
+                "--horizon-reduce-motion", "-UIPreferredContentSizeCategoryName",
+                "UICTContentSizeCategoryAccessibilityXXXL"
+            ],
+            accessibility: true
+        )
+    }
+
+    @MainActor
+    func testHorizonMonochromeReducedMaximumType() {
+        compareHorizon(
+            mode: "AX5-Mono-ReduceMotion",
+            flags: ["--horizon-mono", "--horizon-reduce-motion",
+                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"],
+            accessibility: true
+        )
+    }
+
+    @MainActor
+    private func compareHorizon(mode: String, flags: [String], accessibility: Bool) {
+        continueAfterFailure = false
+        for prototype in [false, true] {
+            let app = XCUIApplication()
+            app.launchArguments += ["--horizon-journey"] + flags + (prototype ? ["--one-horizon"] : [])
+            app.launch()
+            let prefix = mode + (prototype ? "-Prototype" : "-Control")
+            let home = v4Tab("home", "Начало", in: app, accessibility: accessibility)
+            XCTAssertTrue(home.waitForExistence(timeout: 25))
+            let plan = app.buttons["Планиране"]
+            reveal(plan, in: app)
+            XCTAssertTrue(plan.isHittable)
+            plan.tap()
+            let homeTime = app.staticTexts["night-time"].firstMatch
+            XCTAssertTrue(homeTime.wait(for: \.label, toEqual: "22:45", timeout: 10))
+            if accessibility { XCTAssertGreaterThan(homeTime.frame.height, 22) }
+            capture(prefix + "-01-Home")
+
+            let featured = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "featured-row-")).firstMatch
+            reveal(featured, in: app)
+            let expectedVenue = featured.label
+            let mapLink = app.buttons["home-show-map"]
+            reveal(mapLink, in: app)
+            XCTAssertTrue(mapLink.isHittable)
+            mapLink.tap()
+            let map = app.maps.firstMatch
+            XCTAssertTrue(map.waitForExistence(timeout: 25))
+            let mapTime = app.staticTexts["map-time"]
+            let preview = app.buttons["map-preview-name"]
+            XCTAssertTrue(preview.wait(for: \.label, toEqual: expectedVenue, timeout: 12))
+            XCTAssertEqual(mapTime.label, "22:45")
+            settleHorizonMap()
+            let beforePan = camera(in: mapTime)
+            if !accessibility {
+                let left = map.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.55))
+                let right = map.coordinate(withNormalizedOffset: CGVector(dx: 0.68, dy: 0.55))
+                left.press(forDuration: 0.10, thenDragTo: right)
+                settleHorizonMap()
+            }
+            let before = camera(in: mapTime)
+            if !accessibility {
+                XCTAssertGreaterThan(abs(before[1] - beforePan[1]), 0.00025, "Map camera must have moved")
+            }
+            let detailAction = app.buttons["map-preview-details"]
+            XCTAssertTrue(detailAction.isHittable)
+            XCTAssertLessThanOrEqual(
+                detailAction.frame.maxY, v4Tab("map", "Карта", in: app, accessibility: accessibility).frame.minY
+            )
+            capture(prefix + "-02-Map")
+            detailAction.tap()
+            XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts[expectedVenue].exists)
+            XCTAssertTrue(app.staticTexts["night-time"].firstMatch.wait(for: \.label, toEqual: "22:45", timeout: 10))
+            capture(prefix + "-03-Detail")
+
+            let back = app.navigationBars.buttons.firstMatch
+            XCTAssertTrue(back.isHittable)
+            back.tap()
+            XCTAssertTrue(preview.wait(for: \.label, toEqual: expectedVenue, timeout: 10))
+            XCTAssertEqual(mapTime.label, "22:45")
+            settleHorizonMap()
+            let after = camera(in: mapTime)
+            for i in 0..<4 {
+                XCTAssertEqual(after[i], before[i], accuracy: i < 2 ? 0.00015 : 0.0004)
+            }
+            capture(prefix + "-04-Back")
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    private func camera(in element: XCUIElement) -> [Double] {
+        let state = (element.value as? String ?? "").split(separator: "|").compactMap { Double($0) }
+        XCTAssertEqual(state.count, 4)
+        return state.count == 4 ? state : Array(repeating: .nan, count: 4)
+    }
+
+    @MainActor
+    private func settleHorizonMap() {
+        let settled = expectation(description: "MapKit camera and imagery settle")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { settled.fulfill() }
+        wait(for: [settled], timeout: 5)
+    }
+
     @MainActor
     func testV4VisualTour() {
         let app = XCUIApplication()

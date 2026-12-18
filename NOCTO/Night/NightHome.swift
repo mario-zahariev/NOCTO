@@ -28,6 +28,9 @@ struct NightHome: View {
                     Text("\(available.count) отворени по график")
                         .foregroundStyle(NoctoTheme.textSecondary).font(.caption)
                 }
+                if OneHorizon.enabled {
+                    HorizonEdge()
+                }
                 NightRow(venue: featured, featured: true)
             } else {
                 Text("Няма потвърдени отворени места за този час.")
@@ -36,8 +39,12 @@ struct NightHome: View {
             HStack {
                 Text("Тази вечер в София").font(.headline)
                 Spacer()
-                Button("Виж картата") { session.showMap() }
-                    .font(.footnote.weight(.semibold)).frame(minHeight: 44)
+                Button("Виж картата") {
+                    let mapped = featured.flatMap { $0.isMapVisible ? $0 : nil }
+                    session.showMap(OneHorizon.enabled || OneHorizon.journey ? mapped : nil)
+                }
+                .font(.footnote.weight(.semibold)).frame(minHeight: 44)
+                .accessibilityIdentifier("home-show-map")
             }
             ForEach(places.filter { $0.id != featured?.id }) { place in
                 NightRow(venue: place)
@@ -70,7 +77,9 @@ struct NightHome: View {
 
     private var title: some View {
         HStack(spacing: 8) {
-            NightMark().frame(width: 30, height: 30).accessibilityHidden(true)
+            if !OneHorizon.enabled && !OneHorizon.journey {
+                NightMark().frame(width: 30, height: 30).accessibilityHidden(true)
+            }
             Text("Начало").font(.title.bold()).accessibilityAddTraits(.isHeader)
         }
     }
@@ -142,11 +151,11 @@ struct NightRow: View {
             .accessibilityValue("\(venue.address), \(status.label)")
             VStack(spacing: 10) {
                 NightHeart(venue: venue, removed: removed)
-                if featured { SignalDot() }
+                if featured && !OneHorizon.enabled { SignalDot() }
             }
         }
         .background(alignment: .trailing) {
-            if featured {
+            if featured && !OneHorizon.enabled {
                 StreetPattern()
                     .frame(width: 125)
                     .mask(LinearGradient(colors: [.clear, .white], startPoint: .leading, endPoint: .trailing))
@@ -154,7 +163,7 @@ struct NightRow: View {
                     .accessibilityHidden(true)
             }
         }
-        .nightPanel(glass: featured)
+        .modifier(HomeRowSurface(experiment: OneHorizon.enabled && !saved, featured: featured))
     }
 }
 
@@ -176,7 +185,8 @@ private struct StreetPattern: View {
 }
 
 struct SignalDot: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
     @State private var radiating = false
 
     var body: some View {
@@ -202,7 +212,8 @@ struct NightHeart: View {
     var removed: ((Venue) -> Void)?
     @EnvironmentObject private var favorites: FavoritesManager
     @AppStorage("night.haptics") private var haptics = true
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
 
     var body: some View {
         let saved = favorites.isFavorite(venue.id)
@@ -222,5 +233,22 @@ struct NightHeart: View {
         .accessibilityIdentifier(detail ? "detail-favorite" : "favorite-toggle-\(venue.id.uuidString)")
         .accessibilityLabel(saved ? "Премахни от любими" : "Добави в любими")
         .accessibilityValue(venue.name)
+    }
+}
+
+private struct HomeRowSurface: ViewModifier {
+    let experiment: Bool
+    let featured: Bool
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if experiment {
+            content
+                .padding(.vertical, featured ? 12 : 8)
+                .overlay(alignment: .bottom) {
+                    Rectangle().fill(.white.opacity(0.13)).frame(height: 1).allowsHitTesting(false)
+                }
+        } else {
+            content.nightPanel(glass: featured)
+        }
     }
 }

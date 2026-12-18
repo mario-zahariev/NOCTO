@@ -29,7 +29,8 @@ struct HorizonTabBar: View {
     @State private var trackSize = CGSize.zero
     @GestureState private var preview = Optional<NoctoTab>.none
     let activate: (NoctoTab) -> Void
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || OneHorizon.lessMotion }
     @Environment(\.nightOpaque) private var opaque
     @Environment(\.colorSchemeContrast) private var contrast
     @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 56
@@ -58,21 +59,43 @@ struct HorizonTabBar: View {
         .padding(.top, 6)
         .padding(.bottom, 8)
         .background {
-            NoctoTheme.background
-                .overlay(alignment: .top) {
-                    if !opaque {
-                        LinearGradient(
-                            colors: [NoctoTheme.background.opacity(0), NoctoTheme.background],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                        .frame(height: 18)
-                        .offset(y: -18)
-                    }
-                }
-                .ignoresSafeArea(edges: .bottom)
-                .allowsHitTesting(false)
+            if OneHorizon.enabled && [.home, .map].contains(selection) {
+                dockMaterial
+            } else {
+                legacyDockBackground
+            }
         }
+    }
+
+    @ViewBuilder private var dockMaterial: some View {
+        let shell = RoundedRectangle(cornerRadius: 28)
+        if #available(iOS 26, *), !opaque {
+            Color.clear.glassEffect(.regular, in: shell)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        } else {
+            shell.fill(NoctoTheme.background)
+                .overlay { shell.strokeBorder(.white.opacity(0.26)) }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var legacyDockBackground: some View {
+        NoctoTheme.background
+            .overlay(alignment: .top) {
+                if !opaque {
+                    LinearGradient(
+                        colors: [NoctoTheme.background.opacity(0), NoctoTheme.background],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 18)
+                    .offset(y: -18)
+                }
+            }
+            .ignoresSafeArea(edges: .bottom)
+            .allowsHitTesting(false)
     }
 
     private func tab(at point: CGPoint) -> NoctoTab? {

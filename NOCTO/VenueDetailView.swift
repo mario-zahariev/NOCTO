@@ -21,6 +21,9 @@ struct VenueDetailView: View {
                 Spacer()
                 NightHeart(venue: venue, detail: true)
             }
+            if OneHorizon.enabled && [.home, .map].contains(session.tab) {
+                HorizonEdge(reach: 120)
+            }
             LightAxis(compact: true)
             Text("За мястото").font(.headline)
             Text(venue.description).font(.subheadline)
@@ -67,7 +70,7 @@ struct VenueDetailView: View {
                 Text(info.schedule.status.label).font(.subheadline.bold())
             }
         }
-        .nightPanel(glass: true)
+        .nightPanel(glass: !(OneHorizon.enabled && [.home, .map].contains(session.tab)))
     }
 
     @ViewBuilder private func location(_ info: VenueEditorial) -> some View {

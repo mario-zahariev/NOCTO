@@ -31,6 +31,7 @@ struct AllVenuesMapView: View {
     @State private var lastRegion: MKCoordinateRegion?
     @State private var collapsed = false
     @State private var showList = false
+    private var lessMotion: Bool { reduceMotion || OneHorizon.lessMotion }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -39,7 +40,8 @@ struct AllVenuesMapView: View {
                 let compact = proxy.size.height < 375 || typeSize.isAccessibilitySize
                 VStack(spacing: 0) {
                     VenueMap(venues: venues.filter(\.isMapVisible), focus: focus, initialRegion: lastRegion,
-                             save: { lastRegion = $0 }, select: select)
+                             highlighted: OneHorizon.enabled ? selection?.id : nil,
+                             lessMotion: lessMotion, save: { lastRegion = $0 }, select: select)
                     if let selection {
                         preview(selection, compact: compact)
                             .fixedSize(horizontal: false, vertical: true)
@@ -47,13 +49,13 @@ struct AllVenuesMapView: View {
                             .padding(.top, 12)
                             .padding(.bottom, 20)
                             .layoutPriority(1)
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                            .transition(lessMotion ? .identity : .move(edge: .bottom).combined(with: .opacity))
                     }
                 }
             }
         }
         .background { Atmosphere() }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: collapsed)
+        .animation(lessMotion ? nil : .easeInOut(duration: 0.22), value: collapsed)
         .onAppear {
             guard !started else { return }
             started = true
@@ -85,6 +87,7 @@ struct AllVenuesMapView: View {
                     Text("Карта").font(.title.bold())
                     Text(session.moment.time).font(.footnote.bold().monospacedDigit()).foregroundStyle(NoctoTheme.accent)
                         .accessibilityIdentifier("map-time")
+                        .accessibilityValue(cameraDiagnostic)
                 }
                 Spacer()
                 Button {
@@ -115,8 +118,18 @@ struct AllVenuesMapView: View {
         .padding(.top, 8)
     }
 
+    private var cameraDiagnostic: String {
+        guard OneHorizon.journey, let mapRegion = lastRegion else { return "" }
+        return [
+            mapRegion.center.latitude, mapRegion.center.longitude,
+            mapRegion.span.latitudeDelta, mapRegion.span.longitudeDelta
+        ]
+            .map { String($0) }.joined(separator: "|")
+    }
+
     private func preview(_ venue: Venue, compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 6) {
+            if OneHorizon.enabled { HorizonEdge(reach: 104) }
             HStack {
                 Button { session.open(venue) } label: {
                     Text(venue.name)
@@ -150,7 +163,7 @@ struct AllVenuesMapView: View {
                     .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.large)
             }
         }
-        .nightPanel(glass: true)
+        .nightPanel(glass: !OneHorizon.enabled)
     }
 
     private var list: some View {
@@ -195,6 +208,8 @@ private struct VenueMap: UIViewRepresentable {
     let venues: [Venue]
     let focus: MapFocus
     let initialRegion: MKCoordinateRegion?
+    let highlighted: UUID?
+    let lessMotion: Bool
     let save: (MKCoordinateRegion) -> Void
     let select: ([Venue]) -> Void
 
@@ -202,6 +217,7 @@ private struct VenueMap: UIViewRepresentable {
 
     func makeUIView(context: Context) -> MKMapView {
         let map = MKMapView()
+        context.coordinator.highlighted = highlighted
         map.delegate = context.coordinator
         map.overrideUserInterfaceStyle = .dark
         map.preferredConfiguration = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
@@ -217,7 +233,15 @@ private struct VenueMap: UIViewRepresentable {
         coordinator.select = select
         if focus.id != coordinator.focusID {
             coordinator.focusID = focus.id
-            map.setRegion(focus.region, animated: !UIAccessibility.isReduceMotionEnabled)
+            map.setRegion(focus.region, animated: !(lessMotion || UIAccessibility.isReduceMotionEnabled))
+        }
+        if coordinator.highlighted != highlighted {
+            coordinator.highlighted = highlighted
+            for case let pin as Pin in map.annotations {
+                if let marker = map.view(for: pin) as? MKMarkerAnnotationView {
+                    coordinator.style(pin, marker)
+                }
+            }
         }
         guard coordinator.venues != venues else { return }
         map.removeAnnotations(map.annotations.compactMap { $0 as? Pin })
@@ -242,6 +266,7 @@ private struct VenueMap: UIViewRepresentable {
         var select: ([Venue]) -> Void
 
         var focusID: UUID?
+        var highlighted: UUID?
         let save: (MKCoordinateRegion) -> Void
 
         init(select: @escaping ([Venue]) -> Void, save: @escaping (MKCoordinateRegion) -> Void) {
@@ -269,10 +294,22 @@ private struct VenueMap: UIViewRepresentable {
                 view.accessibilityLabel = "Места в района, \(cluster.memberAnnotations.count)"
                 view.titleVisibility = .hidden
             } else if let pin = annotation as? Pin {
-                view.glyphImage = UIImage(systemName: "moon.stars.fill")
+                style(pin, view)
                 view.accessibilityLabel = pin.venue.mapLabel
             }
             return view
+        }
+
+        func style(_ pin: Pin, _ marker: MKMarkerAnnotationView) {
+            if OneHorizon.enabled {
+                let active = pin.venue.id == highlighted
+                marker.markerTintColor = active ? UIColor(NoctoTheme.accent) : .darkGray
+                marker.glyphImage = UIImage(systemName: active ? "circle.dashed.inset.filled" : "moon.stars.fill")
+                marker.displayPriority = active ? .required : .defaultHigh
+            } else {
+                marker.markerTintColor = UIColor(NoctoTheme.accent)
+                marker.glyphImage = UIImage(systemName: "moon.stars.fill")
+            }
         }
 
         func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
