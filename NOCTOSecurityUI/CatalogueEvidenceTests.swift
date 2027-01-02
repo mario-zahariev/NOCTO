@@ -264,4 +264,169 @@ final class CatalogueEvidenceTests: XCTestCase {
         photo.lifetime = .keepAlways
         add(photo)
     }
+
+    @MainActor
+    func testRepeatDetailAndEdgeBack() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["Планиране"].waitForExistence(timeout: 25))
+        app.buttons["Планиране"].tap()
+        let row = app.buttons["venue-row-" + illuzionID]
+        reveal(row, in: app)
+        let y = row.frame.midY
+        for pass in 1...4 {
+            XCTAssertTrue(row.isHittable)
+            row.tap()
+            XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Illuzion"].firstMatch.exists)
+            if pass.isMultiple(of: 2) {
+                let left = app.coordinate(withNormalizedOffset: CGVector(dx: 0.004, dy: 0.46))
+                left.press(forDuration: 0.08, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.88, dy: 0.46)))
+            } else {
+                app.navigationBars.buttons.firstMatch.tap()
+            }
+            XCTAssertTrue(row.waitForExistence(timeout: 10))
+            XCTAssertTrue(row.isHittable)
+            print("NOCTO_RETURN pass=\(pass) offsetDelta=\(row.frame.midY - y)")
+        }
+    }
+
+    @MainActor
+    func testListFiltersAndUndo() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        func tap(_ id: String) {
+            let item = app.buttons[id].firstMatch
+            reveal(item, in: app)
+            XCTAssertTrue(item.isHittable)
+            item.tap()
+        }
+        XCTAssertTrue(app.buttons["Планиране"].waitForExistence(timeout: 25))
+        tap("Планиране")
+        tap("venue-row-" + illuzionID)
+        let heart = app.buttons["detail-favorite"]
+        XCTAssertTrue(heart.waitForExistence(timeout: 10))
+        if heart.label == "Добави в любими" { heart.tap() }
+        tap("night-tab-favorites")
+        let row = app.buttons["favorite-row-" + illuzionID]
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        tap("favorite-toggle-" + illuzionID)
+        XCTAssertTrue(app.buttons["Отмени"].waitForExistence(timeout: 4))
+        app.buttons["Отмени"].tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        row.tap()
+        XCTAssertTrue(heart.waitForExistence(timeout: 10))
+        XCTAssertEqual(heart.label, "Премахни от любими")
+        heart.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Няма запазени места"].waitForExistence(timeout: 8))
+        tap("Открий места за вечерта")
+        XCTAssertTrue(app.buttons["night-tab-home"].isSelected)
+        tap("night-tab-map")
+        XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 20))
+        tap("Списък с места")
+        XCTAssertTrue(app.buttons["Готово"].waitForExistence(timeout: 8))
+        capture("V4-08-MapList")
+        tap("Готово")
+        tap("night-tab-pulse")
+        for title in ["След 02:00", "До сутринта", "Коктейл и разговор"] {
+            tap(title)
+            XCTAssertTrue(app.buttons[title].firstMatch.isSelected)
+        }
+        capture("V4-09-PulseFilter")
+        let result = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'venue-row-'")).firstMatch
+        reveal(result, in: app)
+        let selected = result.label
+        result.tap()
+        XCTAssertTrue(heart.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts[selected].firstMatch.exists)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["Коктейл и разговор"].firstMatch.isSelected)
+    }
+
+    @MainActor
+    func testProfileSheetsAndPrivacy() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        let profile = app.buttons["night-tab-profile"]
+        XCTAssertTrue(profile.waitForExistence(timeout: 25))
+        profile.tap()
+        let edit = app.buttons["Редактирай"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 8))
+        edit.tap()
+        let field = app.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        capture("V4-10-Editor")
+        field.tap()
+        field.typeText("Test")
+        app.buttons["Запази"].tap()
+        XCTAssertTrue(app.staticTexts["Test"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(profile.waitForExistence(timeout: 25))
+        profile.tap()
+        XCTAssertTrue(app.staticTexts["Test"].waitForExistence(timeout: 10))
+        let privacy = app.buttons["Поверителност"]
+        reveal(privacy, in: app)
+        privacy.tap()
+        XCTAssertTrue(app.staticTexts["Локация"].waitForExistence(timeout: 10))
+        capture("V4-11-Privacy")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(privacy.waitForExistence(timeout: 8))
+    }
+
+    @MainActor
+    func testScrollPerformance() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["night-tab-home"].waitForExistence(timeout: 25))
+        let options = XCTMeasureOptions()
+        options.iterationCount = 3
+        measure(metrics: [XCTOSSignpostMetric.scrollingAndDecelerationMetric], options: options) {
+            app.swipeUp(velocity: .fast)
+            app.swipeDown(velocity: .fast)
+        }
+    }
+
+    @MainActor
+    func testEveryVenueRoundTrip() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["Планиране"].waitForExistence(timeout: 25))
+        app.buttons["Планиране"].tap()
+        let places = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'venue-row-' OR identifier BEGINSWITH 'featured-row-'"))
+        let heart = app.buttons["detail-favorite"]
+        var visited = Set<String>()
+        var stale = 0
+        for _ in 0..<55 {
+            let before = visited.count
+            let candidates = places.allElementsBoundByIndex.filter {
+                $0.frame.midY > 60 && $0.frame.midY < app.frame.height - 120 && $0.isHittable
+            }.map { $0.identifier }
+            for id in candidates where !visited.contains(id) {
+                let row = app.buttons[id].firstMatch
+                if !row.isHittable { continue }
+                let name = row.label
+                row.tap()
+                XCTAssertTrue(heart.waitForExistence(timeout: 10))
+                XCTAssertEqual(heart.value as? String, name)
+                XCTAssertTrue(app.staticTexts[name].firstMatch.exists)
+                app.navigationBars.buttons.firstMatch.tap()
+                XCTAssertTrue(row.waitForExistence(timeout: 10))
+                visited.insert(id)
+                print("NOCTO_ROUNDTRIP \(visited.count) \(id) \(name)")
+            }
+            if visited.count == 50 { break }
+            stale = before == visited.count ? stale + 1 : 0
+            if stale >= 3 { break }
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.73))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.29))
+            start.press(forDuration: 0.12, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.25)
+        }
+        XCTAssertEqual(visited.count, 50)
+    }
 }
