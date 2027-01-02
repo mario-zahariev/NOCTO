@@ -4,10 +4,32 @@ on:
   schedule:
     - cron: '23 5 * * 1'
   workflow_dispatch:
+  # Exercise the alternate runner pool when this workflow changes.
+  pull_request:
+    paths:
+      - '.github/workflows/weekly-venue-validation.yml'
 
 permissions:
   contents: read
 
 jobs:
+  # Report catalogue integrity even if no Mac picks up the full CI jobs.
+  catalogue:
+    name: Venue catalogue (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate bundled venues
+        run: python3 scripts/validate_venues_json.py
+
+      - name: Run Python regressions
+        run: python3 -m unittest discover -s scripts/tests -v
+
   validate:
     uses: ./.github/workflows/ci.yml
+    with:
+      use_intel_macos: true
