@@ -392,21 +392,26 @@ final class CatalogueEvidenceTests: XCTestCase {
     }
 
     @MainActor
-    func testEveryVenueRoundTrip() {
+    func testEveryVenueRoundTrip() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
         XCTAssertTrue(app.buttons["Планиране"].waitForExistence(timeout: 25))
         app.buttons["Планиране"].tap()
-        let places = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'venue-row-' OR identifier BEGINSWITH 'featured-row-'"))
+        // Use a single accessibility snapshot per scroll rather than dozens of remote frame queries.
+        let height = app.frame.height
+        func visibleRows(_ item: XCUIElementSnapshot) -> [String] {
+            if item.identifier.hasPrefix("venue-row-") || item.identifier.hasPrefix("featured-row-") {
+                return item.frame.midY > 66 && item.frame.midY < height - 122 ? [item.identifier] : []
+            }
+            return item.children.flatMap { visibleRows($0) }
+        }
         let heart = app.buttons["detail-favorite"]
         var visited = Set<String>()
         var stale = 0
         for _ in 0..<55 {
             let before = visited.count
-            let candidates = places.allElementsBoundByIndex.filter {
-                $0.frame.midY > 60 && $0.frame.midY < app.frame.height - 120 && $0.isHittable
-            }.map { $0.identifier }
+            let candidates = visibleRows(try app.snapshot())
             for id in candidates where !visited.contains(id) {
                 let row = app.buttons[id].firstMatch
                 if !row.isHittable { continue }

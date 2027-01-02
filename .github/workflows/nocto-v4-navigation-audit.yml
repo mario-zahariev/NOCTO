@@ -1,11 +1,5 @@
 name: NOCTO V4 navigation audit
 on:
-  workflow_dispatch:
-    inputs:
-      catalogue:
-        type: boolean
-        default: false
-        description: Run the exhaustive catalogue walk instead of the interaction tests
   push:
     branches: [NOCTO/v4-navigation-audit]
 permissions:
@@ -18,12 +12,14 @@ jobs:
       matrix:
         include:
           - suite: journeys
-            runner: macos-26-intel
+            runner: macos-26
+          - suite: catalogue
+            runner: macos-26
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 55
     env:
       AUDIT_PROFILE: standard
-      SUITE: ${{ inputs.catalogue && 'catalogue' || matrix.suite }}
+      SUITE: ${{ matrix.suite }}
       TZ: Europe/Sofia
       LC_ALL: en_US.UTF-8
     steps:
