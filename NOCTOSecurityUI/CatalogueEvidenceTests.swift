@@ -429,4 +429,82 @@ final class CatalogueEvidenceTests: XCTestCase {
         }
         XCTAssertEqual(visited.count, 50)
     }
+
+    @MainActor
+    func testAxisDirectionAndDragBetweenTabs() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["Планиране"].waitForExistence(timeout: 25))
+        app.buttons["Планиране"].tap()
+        let axis = app.descendants(matching: .any)["night-axis"].firstMatch
+        XCTAssertTrue(axis.waitForExistence(timeout: 8))
+        let y = axis.frame.midY
+        let start = axis.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.50))
+        let end = start.withOffset(CGVector(dx: 0, dy: -140))
+        start.press(forDuration: 0.08, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.15)
+        let clock = app.staticTexts["night-time"].firstMatch
+        print("NOCTO_VERTICAL axisBefore=\(y) after=\(axis.frame.midY) time=\(clock.label)")
+        capture("V4-12-VerticalGesture")
+        let home = app.buttons["night-tab-home"]
+        let pulse = app.buttons["night-tab-pulse"]
+        home.press(forDuration: 0.12, thenDragTo: pulse)
+        XCTAssertTrue(app.staticTexts["По публикуван график"].waitForExistence(timeout: 10))
+        if clock.exists { XCTAssertEqual(clock.label, "22:45", "A vertical scroll should not select a different time") }
+    }
+
+    @MainActor
+    func testDeniedLocationAndMapHandoff() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        let nearby = app.buttons["nearby-order"]
+        XCTAssertTrue(nearby.waitForExistence(timeout: 25))
+        nearby.tap()
+        let notice = app.staticTexts["Локацията е изключена. Можеш да я разрешиш от Настройки."]
+        XCTAssertTrue(notice.waitForExistence(timeout: 12))
+        let first = app.buttons["venue-row-" + illuzionID]
+        reveal(first, in: app)
+        first.tap()
+        XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+        let show = app.buttons["Виж на картата"]
+        reveal(show, in: app)
+        show.tap()
+        let title = app.buttons["map-preview-name"]
+        XCTAssertTrue(title.wait(for: \.label, toEqual: "Illuzion", timeout: 15))
+        capture("V4-13-MapDenied")
+        if app.buttons["Свий"].exists {
+            app.buttons["Свий"].tap()
+            XCTAssertTrue(app.buttons["Покажи"].waitForExistence(timeout: 8))
+            app.buttons["Покажи"].tap()
+        }
+        app.buttons["night-tab-home"].tap()
+        XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+        app.buttons["night-tab-home"].tap()
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testFeaturedVenueChangesTimeAndReturns() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["Планиране"].waitForExistence(timeout: 25))
+        app.buttons["Планиране"].tap()
+        let featured = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'featured-row-'")).firstMatch
+        XCTAssertTrue(featured.waitForExistence(timeout: 10))
+        let old = featured.label
+        featured.tap()
+        XCTAssertTrue(app.buttons["detail-favorite"].waitForExistence(timeout: 10))
+        let axis = app.descendants(matching: .any)["night-axis"].firstMatch
+        XCTAssertTrue(axis.waitForExistence(timeout: 8))
+        let fraction = (7 + (axis.frame.width - 14) * 29 / 44) / axis.frame.width
+        axis.coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
+        XCTAssertEqual(app.staticTexts["night-time"].firstMatch.label, "02:15")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(featured.waitForExistence(timeout: 8))
+        print("NOCTO_FEATURE before=\(old) after=\(featured.label)")
+        XCTAssertEqual(app.staticTexts["night-time"].firstMatch.label, "02:15")
+        capture("V4-14-FeaturedReturn")
+    }
 }

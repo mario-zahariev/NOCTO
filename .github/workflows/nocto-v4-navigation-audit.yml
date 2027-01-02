@@ -1,5 +1,11 @@
 name: NOCTO V4 navigation audit
 on:
+  workflow_dispatch:
+    inputs:
+      catalogue:
+        type: boolean
+        default: false
+        description: Run the exhaustive catalogue walk instead of the interaction tests
   push:
     branches: [NOCTO/v4-navigation-audit]
 permissions:
@@ -12,14 +18,12 @@ jobs:
       matrix:
         include:
           - suite: journeys
-            runner: macos-26
-          - suite: catalogue
             runner: macos-26-intel
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 55
     env:
       AUDIT_PROFILE: standard
-      SUITE: ${{ matrix.suite }}
+      SUITE: ${{ inputs.catalogue && 'catalogue' || matrix.suite }}
       TZ: Europe/Sofia
       LC_ALL: en_US.UTF-8
     steps:
@@ -67,7 +71,7 @@ jobs:
           if [[ "$SUITE" == 'catalogue' ]]; then
             tests=(EveryVenueRoundTrip)
           else
-            tests=(V4VisualTour RepeatDetailAndEdgeBack MapReturnKeepsVenueAndEditedTime NightState ListFiltersAndUndo ProfileSheetsAndPrivacy ScrollPerformance)
+            tests=(V4VisualTour RepeatDetailAndEdgeBack MapReturnKeepsVenueAndEditedTime NightState ListFiltersAndUndo ProfileSheetsAndPrivacy ScrollPerformance AxisDirectionAndDragBetweenTabs DeniedLocationAndMapHandoff FeaturedVenueChangesTimeAndReturns)
           fi
           selectors=()
           for name in "${tests[@]}"; do selectors+=("-only-testing:NOCTOSecurityUI/CatalogueEvidenceTests/test$name"); done
@@ -87,7 +91,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: v4-navigation-${{ matrix.suite }}
+          name: v4-navigation-${{ env.SUITE }}
           path: ${{ runner.temp }}/nocto-audit/
           if-no-files-found: error
           retention-days: 7
